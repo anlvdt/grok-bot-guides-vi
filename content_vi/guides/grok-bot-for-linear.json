@@ -1,0 +1,335 @@
+{
+  "slug": "grok-bot-for-linear",
+  "source_url": "https://x.ai/bot/guides/grok-bot-for-linear",
+  "category_slug": "product",
+  "category_name_en": "Product",
+  "category_name_vi": "Sản phẩm",
+  "date_iso": "2026-11-02",
+  "date_display": "02/11/2026",
+  "date_display_vi": "02/11/2026",
+  "title": "Grok Bot cho Linear",
+  "title_vi": "Grok Bot cho Linear",
+  "subtitle": "Kết nối Linear và Grok Bot để điều tra vấn đề sản phẩm, lập kế hoạch công việc và điều phối các tác tử lập trình. Mọi quyết định đều giữ nguyên lý do đi kèm.",
+  "subtitle_vi": "Kết nối Linear và Grok Bot để điều tra vấn đề sản phẩm, lập kế hoạch công việc và điều phối các tác tử lập trình. Mọi quyết định đều giữ nguyên lý do đi kèm.",
+  "author_name": "Cristina Cordova",
+  "author_avatar_url": "",
+  "word_count_raw": 1084,
+  "word_count_extracted": 1137,
+  "word_diff_pct": 4.89,
+  "blocks": [
+    {
+      "type": "image",
+      "src": "https://media.x.ai/v1/website/grok_bot_for_linear-91ade7a5.png",
+      "orig_filename": "grok_bot_for_linear-91ade7a5.png",
+      "alt": "Grok Bot cho Linear",
+      "caption": "",
+      "image_id": "grok-bot-for-linear__01",
+      "local_orig": "source/images_orig/grok-bot-for-linear__01_grok_bot_for_linear-91ade7a5.png",
+      "localized_filename": "grok-bot-for-linear__01_grok_bot_for_linear-91ade7a5.png"
+    },
+    {
+      "type": "paragraph",
+      "text": "Đưa một ý tưởng sản phẩm tới lúc phát hành đồng nghĩa với việc phải giữ trọn ngữ cảnh xuyên suốt từng bước. Phản hồi của khách hàng định hình bản đặc tả, các quyết định sản phẩm và thiết kế định hình cách triển khai, còn đội ngũ kỹ thuật lại phát hiện ra những giới hạn thực tế. Cần có người giữ cho kế hoạch luôn cập nhật và thông báo kịp thời cho cả nhóm khi công việc thay đổi.",
+      "html": "Đưa một ý tưởng sản phẩm tới lúc phát hành đồng nghĩa với việc phải giữ trọn ngữ cảnh xuyên suốt từng bước. Phản hồi của khách hàng định hình bản đặc tả, các quyết định sản phẩm và thiết kế định hình cách triển khai, còn đội ngũ kỹ thuật lại phát hiện ra những giới hạn thực tế. Cần có người giữ cho kế hoạch luôn cập nhật và thông báo kịp thời cho cả nhóm khi công việc thay đổi."
+    },
+    {
+      "type": "paragraph",
+      "text": "Linear gom toàn bộ ngữ cảnh đó về một nơi. Grok Bot có thể tận dụng nó để điều tra vấn đề, sắp xếp công việc, điều phối triển khai và theo sát kết quả đầu ra. Lý do đằng sau mỗi thay đổi luôn gắn liền với những con người và tác tử trực tiếp xây dựng nó.",
+      "html": "Linear gom toàn bộ ngữ cảnh đó về một nơi. Grok Bot có thể tận dụng nó để điều tra vấn đề, sắp xếp công việc, điều phối triển khai và theo sát kết quả đầu ra. Lý do đằng sau mỗi thay đổi luôn gắn liền với những con người và tác tử trực tiếp xây dựng nó."
+    },
+    {
+      "type": "paragraph",
+      "text": "Bot vận hành dự án Linear mang lại cho Grok Bot một phương pháp thực tế cho quy trình này. Bot được thiết lập sẵn cùng Linear, các chỉ dẫn và routine (tác vụ định kỳ), giúp Grok Bot hiểu rõ trước khi hành động, tuân thủ quy ước của nhóm, giao việc đúng phạm vi, kiểm chứng kết quả và viết các bản cập nhật dự án hữu ích. Đội ngũ của bạn định hướng chiến lược. Grok Bot đảm nhận phần điều tra và điều phối mà bạn đã ủy quyền.",
+      "html": "Bot vận hành dự án Linear mang lại cho Grok Bot một phương pháp thực tế cho quy trình này. Bot được thiết lập sẵn cùng Linear, các chỉ dẫn và routine (tác vụ định kỳ), giúp Grok Bot hiểu rõ trước khi hành động, tuân thủ quy ước của nhóm, giao việc đúng phạm vi, kiểm chứng kết quả và viết các bản cập nhật dự án hữu ích. Đội ngũ của bạn định hướng chiến lược. Grok Bot đảm nhận phần điều tra và điều phối mà bạn đã ủy quyền."
+    },
+    {
+      "type": "bot_banner",
+      "title": "Bot vận hành dự án Linear",
+      "description": "Điều tra vấn đề sản phẩm, lập kế hoạch trên Linear, điều phối tác tử lập trình và cập nhật thông tin cho cả nhóm — tất cả chỉ từ một bot.",
+      "cta_text": "Thêm vào Grok Bot",
+      "href": "https://x.ai/bot/dvSLUPpnEJLOuTiNMSvRu"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Những gì bạn có thể làm với Grok Bot và Linear",
+      "id": "what-you-can-do-with-grok-bot-and-linear"
+    },
+    {
+      "type": "image",
+      "src": "https://media.x.ai/v1/website/grok_bot_for_linear_launch_blue2-e170542e.png",
+      "orig_filename": "grok_bot_for_linear_launch_blue2-e170542e.png",
+      "alt": "Grok Bot làm việc với các dự án trên Linear",
+      "caption": "",
+      "image_id": "grok-bot-for-linear__02",
+      "local_orig": "source/images_orig/grok-bot-for-linear__02_grok_bot_for_linear_launch_blue2-e170542e.png",
+      "localized_filename": "grok-bot-for-linear__02_grok_bot_for_linear_launch_blue2-e170542e.png"
+    },
+    {
+      "type": "table",
+      "headers": [
+        {
+          "text": "Tình huống sử dụng",
+          "html": "Tình huống sử dụng"
+        },
+        {
+          "text": "Ví dụ với Grok Bot",
+          "html": "Ví dụ với Grok Bot"
+        }
+      ],
+      "rows": [
+        [
+          {
+            "text": "Thấu hiểu vấn đề sản phẩm",
+            "html": "Thấu hiểu vấn đề sản phẩm"
+          },
+          {
+            "text": "Đọc các issue liên quan, yêu cầu của khách hàng, tài liệu và thảo luận để lý giải người dùng thực sự cần gì và phần nào đang được triển khai.",
+            "html": "Đọc các issue liên quan, yêu cầu của khách hàng, tài liệu và thảo luận để lý giải người dùng thực sự cần gì và phần nào đang được triển khai."
+          }
+        ],
+        [
+          {
+            "text": "Định hình dự án",
+            "html": "Định hình dự án"
+          },
+          {
+            "text": "Chuyển hóa hướng đi đã thống nhất thành bản tóm tắt dự án và các issue cụ thể kèm tiêu chí nghiệm thu và quan hệ phụ thuộc.",
+            "html": "Chuyển hóa hướng đi đã thống nhất thành bản tóm tắt dự án và các issue cụ thể kèm tiêu chí nghiệm thu và quan hệ phụ thuộc."
+          }
+        ],
+        [
+          {
+            "text": "Điều phối các tác tử lập trình",
+            "html": "Điều phối các tác tử lập trình"
+          },
+          {
+            "text": "Bàn giao công việc cho tác tử đã kết nối mà bạn chọn cùng đầy đủ ngữ cảnh liên quan, ràng buộc và các bước kiểm tra bắt buộc.",
+            "html": "Bàn giao công việc cho tác tử đã kết nối mà bạn chọn cùng đầy đủ ngữ cảnh liên quan, ràng buộc và các bước kiểm tra bắt buộc."
+          }
+        ],
+        [
+          {
+            "text": "Theo sát quá trình bàn giao",
+            "html": "Theo sát quá trình bàn giao"
+          },
+          {
+            "text": "Theo dõi PR được liên kết, làm nổi bật các điểm nghẽn và tiếp tục phần việc đã thống nhất sau khi merge.",
+            "html": "Theo dõi PR được liên kết, làm nổi bật các điểm nghẽn và tiếp tục phần việc đã thống nhất sau khi merge."
+          }
+        ],
+        [
+          {
+            "text": "Cập nhật thông tin cho cả nhóm",
+            "html": "Cập nhật thông tin cho cả nhóm"
+          },
+          {
+            "text": "Soạn bản cập nhật dự án dựa trên tiến độ thực tế, rủi ro, các quyết định và bước tiếp theo.",
+            "html": "Soạn bản cập nhật dự án dựa trên tiến độ thực tế, rủi ro, các quyết định và bước tiếp theo."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Từ phản hồi khách hàng đến một thay đổi đã được rà soát",
+      "id": "from-customer-feedback-to-a-reviewed-change"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hãy hình dung nhiều khách hàng báo lỗi rằng khi tải tệp lên thất bại rất khó khôi phục lại. Một số người xin thêm nút thử lại. Số khác cho biết họ bị mất sạch các tệp đã chọn và phải làm lại từ đầu. Đây là cách Grok Bot có thể giúp một đội ngũ xử lý trọn vẹn bài toán đó thông qua Linear.",
+      "html": "Hãy hình dung nhiều khách hàng báo lỗi rằng khi tải tệp lên thất bại rất khó khôi phục lại. Một số người xin thêm nút thử lại. Số khác cho biết họ bị mất sạch các tệp đã chọn và phải làm lại từ đầu. Đây là cách Grok Bot có thể giúp một đội ngũ xử lý trọn vẹn bài toán đó thông qua Linear."
+    },
+    {
+      "type": "paragraph",
+      "text": "Thấu hiểu phản hồi. Grok Bot đọc các yêu cầu khách hàng, issue và thảo luận dự án liên quan. Nó kiểm tra xem có đầu việc nào đang làm sẵn chưa, giữ nguyên liên kết nguồn và tách bạch rõ vấn đề quan sát được với giải pháp được đề xuất.",
+      "html": "<strong>Thấu hiểu phản hồi.</strong> Grok Bot đọc các yêu cầu khách hàng, issue và thảo luận dự án liên quan. Nó kiểm tra xem có đầu việc nào đang làm sẵn chưa, giữ nguyên liên kết nguồn và tách bạch rõ vấn đề quan sát được với giải pháp được đề xuất."
+    },
+    {
+      "type": "paragraph",
+      "text": "Thống nhất hướng tiếp cận. Grok Bot tóm tắt bằng chứng và các câu hỏi còn bỏ ngỏ. Cả nhóm quyết định bổ sung nút thử lại đồng thời giữ nguyên các tệp đã chọn, và tách phần tải lên tiếp tục từ đoạn gián đoạn (resumable upload) ra ngoài phạm vi đợt thay đổi này.",
+      "html": "<strong>Thống nhất hướng tiếp cận.</strong> Grok Bot tóm tắt bằng chứng và các câu hỏi còn bỏ ngỏ. Cả nhóm quyết định bổ sung nút thử lại đồng thời giữ nguyên các tệp đã chọn, và tách phần tải lên tiếp tục từ đoạn gián đoạn (resumable upload) ra ngoài phạm vi đợt thay đổi này."
+    },
+    {
+      "type": "paragraph",
+      "text": "Lập kế hoạch trên Linear. Grok Bot ghi nhận phạm vi đã chốt vào dự án hiện có, đồng thời tạo mới hoặc cập nhật các issue cần thiết kèm tiêu chí nghiệm thu và các quan hệ phụ thuộc thực tế.",
+      "html": "<strong>Lập kế hoạch trên Linear.</strong> Grok Bot ghi nhận phạm vi đã chốt vào dự án hiện có, đồng thời tạo mới hoặc cập nhật các issue cần thiết kèm tiêu chí nghiệm thu và các quan hệ phụ thuộc thực tế."
+    },
+    {
+      "type": "paragraph",
+      "text": "Điều phối triển khai. Khi được cấp phép, Grok Bot giao một tác vụ gọn nhẹ, dễ rà soát cho tác tử lập trình đã kết nối mà nhóm lựa chọn, sử dụng đúng repository và ngữ cảnh dự án liên quan.",
+      "html": "<strong>Điều phối triển khai.</strong> Khi được cấp phép, Grok Bot giao một tác vụ gọn nhẹ, dễ rà soát cho tác tử lập trình đã kết nối mà nhóm lựa chọn, sử dụng đúng repository và ngữ cảnh dự án liên quan."
+    },
+    {
+      "type": "paragraph",
+      "text": "Theo dõi PR. Grok Bot theo sát issue đã giao để bắt PR liên kết—bao gồm cả PR nháp—và chia sẻ liên kết rà soát trên Linear ngay khi PR xuất hiện. Khi bật tính năng theo dõi merge được hỗ trợ, bot có thể tự chuyển tiếp sang issue đã thống nhất kế tiếp sau khi PR được merge.",
+      "html": "<strong>Theo dõi PR.</strong> Grok Bot theo sát issue đã giao để bắt PR liên kết—bao gồm cả PR nháp—và chia sẻ liên kết rà soát trên Linear ngay khi PR xuất hiện. Khi bật tính năng theo dõi merge được hỗ trợ, bot có thể tự chuyển tiếp sang issue đã thống nhất kế tiếp sau khi PR được merge."
+    },
+    {
+      "type": "paragraph",
+      "text": "Rà soát và cập nhật. Grok Bot kiểm tra phần thay đổi mã nguồn (diff) và các bài kiểm tra sẵn có đối chiếu với hành vi dự kiến, gắn cờ bất kỳ phần nào chưa được kiểm chứng, rồi soạn bản cập nhật dự án giải thích tiến độ và các bước tiếp theo.",
+      "html": "<strong>Rà soát và cập nhật.</strong> Grok Bot kiểm tra phần thay đổi mã nguồn (diff) và các bài kiểm tra sẵn có đối chiếu với hành vi dự kiến, gắn cờ bất kỳ phần nào chưa được kiểm chứng, rồi soạn bản cập nhật dự án giải thích tiến độ và các bước tiếp theo."
+    },
+    {
+      "type": "paragraph",
+      "text": "Đội ngũ vẫn nắm quyền kiểm soát phạm vi và phê duyệt cuối cùng. Grok Bot giữ công việc kết nối liền mạch qua các khâu bàn giao. Một PR đã merge được ghi nhận là đã merge; việc phát hành và kiểm chứng thực tế vẫn là các bước tách biệt.",
+      "html": "Đội ngũ vẫn nắm quyền kiểm soát phạm vi và phê duyệt cuối cùng. Grok Bot giữ công việc kết nối liền mạch qua các khâu bàn giao. Một PR đã merge được ghi nhận là đã merge; việc phát hành và kiểm chứng thực tế vẫn là các bước tách biệt."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Các tình huống xây dựng sản phẩm với Grok Bot và Linear",
+      "id": "product-building-use-cases-with-grok-bot-and-linear"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hãy bắt đầu từ nơi đội ngũ của bạn vốn đã có sẵn ngữ cảnh hữu ích trong Linear. Bot có thể hỗ trợ từ một issue đơn lẻ cho tới cả một dự án phối hợp phức tạp, mà không biến mọi ý tưởng thành một backlog dài dằng dặc.",
+      "html": "Hãy bắt đầu từ nơi đội ngũ của bạn vốn đã có sẵn ngữ cảnh hữu ích trong Linear. Bot có thể hỗ trợ từ một issue đơn lẻ cho tới cả một dự án phối hợp phức tạp, mà không biến mọi ý tưởng thành một backlog dài dằng dặc."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Khám phá sản phẩm: Tổng hợp các phản hồi liên quan thành vấn đề cốt lõi, phác thảo các dự án ứng viên và làm rõ các đánh đổi để cả nhóm cân nhắc.",
+          "html": "<strong>Khám phá sản phẩm:</strong> Tổng hợp các phản hồi liên quan thành vấn đề cốt lõi, phác thảo các dự án ứng viên và làm rõ các đánh đổi để cả nhóm cân nhắc."
+        },
+        {
+          "text": "Lập kế hoạch dự án: Giữ các bản đặc tả, quyết định, tiêu chí nghiệm thu và quan hệ phụ thuộc luôn liên kết chặt chẽ khi phạm vi dần sáng tỏ.",
+          "html": "<strong>Lập kế hoạch dự án:</strong> Giữ các bản đặc tả, quyết định, tiêu chí nghiệm thu và quan hệ phụ thuộc luôn liên kết chặt chẽ khi phạm vi dần sáng tỏ."
+        },
+        {
+          "text": "Điều phối kỹ thuật: Chuẩn bị gói bàn giao đầy đủ cho tác tử, theo dõi PR cùng các điểm nghẽn và triển khai tuần tự theo kế hoạch đã thống nhất.",
+          "html": "<strong>Điều phối kỹ thuật:</strong> Chuẩn bị gói bàn giao đầy đủ cho tác tử, theo dõi PR cùng các điểm nghẽn và triển khai tuần tự theo kế hoạch đã thống nhất."
+        },
+        {
+          "text": "Rà soát thiết kế và sản phẩm: Kiểm tra hành vi hiển thị với người dùng đối chiếu theo kết quả đã chốt, bao gồm cả các trạng thái đang tải, dữ liệu trống, báo lỗi và khôi phục.",
+          "html": "<strong>Rà soát thiết kế và sản phẩm:</strong> Kiểm tra hành vi hiển thị với người dùng đối chiếu theo kết quả đã chốt, bao gồm cả các trạng thái đang tải, dữ liệu trống, báo lỗi và khôi phục."
+        },
+        {
+          "text": "Phân loại đầu việc (Triage): Rà soát các issue mới gửi về để kiểm tra độ rõ ràng, trùng lặp, người phụ trách và phân bổ đúng chỗ theo quy tắc hiện hành của nhóm.",
+          "html": "<strong>Phân loại đầu việc (Triage):</strong> Rà soát các issue mới gửi về để kiểm tra độ rõ ràng, trùng lặp, người phụ trách và phân bổ đúng chỗ theo quy tắc hiện hành của nhóm."
+        },
+        {
+          "text": "Truyền thông dự án: Duy trì các tài liệu dùng chung và soạn bản cập nhật súc tích về kết quả, rủi ro cũng như các quyết định cần chú ý.",
+          "html": "<strong>Truyền thông dự án:</strong> Duy trì các tài liệu dùng chung và soạn bản cập nhật súc tích về kết quả, rủi ro cũng như các quyết định cần chú ý."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Cách thiết lập Linear trong Grok Bot",
+      "id": "how-to-set-up-linear-in-grok-bot"
+    },
+    {
+      "type": "image",
+      "src": "https://media.x.ai/v1/website/grok_bot_for_linear_message_builder-3ed3ad00.png",
+      "orig_filename": "grok_bot_for_linear_message_builder-3ed3ad00.png",
+      "alt": "Bot vận hành dự án Linear trong Grok Bot",
+      "caption": "",
+      "image_id": "grok-bot-for-linear__03",
+      "local_orig": "source/images_orig/grok-bot-for-linear__03_grok_bot_for_linear_message_builder-3ed3ad00.png",
+      "localized_filename": "grok-bot-for-linear__03_grok_bot_for_linear_message_builder-3ed3ad00.png"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "text": "Thêm Bot vận hành dự án Linear. Xem lại các chỉ dẫn và tích hợp đi kèm trước khi thêm bot.",
+          "html": "<strong>Thêm Bot vận hành dự án Linear.</strong> Xem lại các chỉ dẫn và tích hợp đi kèm trước khi thêm bot."
+        },
+        {
+          "text": "Kết nối Linear. Cấp quyền truy cập vào workspace bạn muốn sử dụng, tuân theo các yêu cầu phê duyệt của tổ chức bạn.",
+          "html": "<strong>Kết nối Linear.</strong> Cấp quyền truy cập vào workspace bạn muốn sử dụng, tuân theo các yêu cầu phê duyệt của tổ chức bạn."
+        },
+        {
+          "text": "Kết nối các công cụ lập trình. Để triển khai mã nguồn, hãy kết nối tác tử lập trình bạn ưa dùng và cấp quyền truy cập vào repository cùng các bước kiểm tra liên quan. Grok Bot sẽ hỏi bạn muốn dùng tác tử khả dụng nào nếu bạn chưa chọn sẵn.",
+          "html": "<strong>Kết nối các công cụ lập trình.</strong> Để triển khai mã nguồn, hãy kết nối tác tử lập trình bạn ưa dùng và cấp quyền truy cập vào repository cùng các bước kiểm tra liên quan. Grok Bot sẽ hỏi bạn muốn dùng tác tử khả dụng nào nếu bạn chưa chọn sẵn."
+        },
+        {
+          "text": "Cung cấp điểm xuất phát cho Grok Bot. Chia sẻ một issue hoặc dự án trên Linear và giải thích kết quả bạn mong muốn. Yêu cầu bot đọc ngữ cảnh hiện có và tuân thủ quy ước của nhóm.",
+          "html": "<strong>Cung cấp điểm xuất phát cho Grok Bot.</strong> Chia sẻ một issue hoặc dự án trên Linear và giải thích kết quả bạn mong muốn. Yêu cầu bot đọc ngữ cảnh hiện có và tuân thủ quy ước của nhóm."
+        },
+        {
+          "text": "Chọn phạm vi hành động. Bắt đầu từ khâu điều tra hoặc lập kế hoạch. Chỉ cấp quyền triển khai khi bạn đã sẵn sàng, và thiết lập các kiểm tra định kỳ hoặc thông báo bạn muốn nhận.",
+          "html": "<strong>Chọn phạm vi hành động.</strong> Bắt đầu từ khâu điều tra hoặc lập kế hoạch. Chỉ cấp quyền triển khai khi bạn đã sẵn sàng, và thiết lập các kiểm tra định kỳ hoặc thông báo bạn muốn nhận."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Bạn vẫn có thể dùng Bot cho việc khám phá vấn đề, lập kế hoạch và viết cập nhật mà không cần kết nối tác tử lập trình. Khả năng triển khai và giám sát phụ thuộc vào các công cụ và quyền hạn có sẵn trong thiết lập của bạn.",
+      "html": "Bạn vẫn có thể dùng Bot cho việc khám phá vấn đề, lập kế hoạch và viết cập nhật mà không cần kết nối tác tử lập trình. Khả năng triển khai và giám sát phụ thuộc vào các công cụ và quyền hạn có sẵn trong thiết lập của bạn."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Bot vận hành dự án Linear mở khóa những gì",
+      "id": "what-the-linear-project-operations-bot-unlocks"
+    },
+    {
+      "type": "paragraph",
+      "text": "Bot vận hành dự án Linear cung cấp cho Grok Bot bộ chỉ dẫn để làm việc hiệu quả với ngữ cảnh và các thao tác khả dụng thông qua những công cụ bạn đã kết nối:",
+      "html": "Bot vận hành dự án Linear cung cấp cho Grok Bot bộ chỉ dẫn để làm việc hiệu quả với ngữ cảnh và các thao tác khả dụng thông qua những công cụ bạn đã kết nối:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Đọc và điều tra: Hình thành bức tranh tổng thể từ các issue, tài liệu, thảo luận và các bản cập nhật dự án gần đây. Luôn tìm kiếm thông tin có sẵn trước khi tạo đầu việc mới.",
+          "html": "<strong>Đọc và điều tra:</strong> Hình thành bức tranh tổng thể từ các issue, tài liệu, thảo luận và các bản cập nhật dự án gần đây. Luôn tìm kiếm thông tin có sẵn trước khi tạo đầu việc mới."
+        },
+        {
+          "text": "Tổ chức công việc: Đặt dự án, issue hành động, bản đặc tả hoặc thảo luận vào đúng chỗ. Giữ nguyên ngữ cảnh nguồn và tuân thủ quy ước của workspace.",
+          "html": "<strong>Tổ chức công việc:</strong> Đặt dự án, issue hành động, bản đặc tả hoặc thảo luận vào đúng chỗ. Giữ nguyên ngữ cảnh nguồn và tuân thủ quy ước của workspace."
+        },
+        {
+          "text": "Ủy quyền kèm đầy đủ ngữ cảnh: Cung cấp cho tác tử lập trình bạn chọn mục tiêu đầu ra, phạm vi, ràng buộc, tài liệu nguồn và các kiểm tra kỳ vọng.",
+          "html": "<strong>Ủy quyền kèm đầy đủ ngữ cảnh:</strong> Cung cấp cho tác tử lập trình bạn chọn mục tiêu đầu ra, phạm vi, ràng buộc, tài liệu nguồn và các kiểm tra kỳ vọng."
+        },
+        {
+          "text": "Theo dõi tiến độ: Bám sát phần việc đã giao xuyên suốt quá trình tạo PR đến lúc merge thông qua cơ chế giám sát được hỗ trợ. Báo cáo ngay các điểm nghẽn và quyết định nằm ngoài kế hoạch đã chốt.",
+          "html": "<strong>Theo dõi tiến độ:</strong> Bám sát phần việc đã giao xuyên suốt quá trình tạo PR đến lúc merge thông qua cơ chế giám sát được hỗ trợ. Báo cáo ngay các điểm nghẽn và quyết định nằm ngoài kế hoạch đã chốt."
+        },
+        {
+          "text": "Đánh giá kết quả: Kiểm tra các thay đổi thực tế và kết quả chạy check, phân biệt rõ hành vi đã được kiểm chứng với những khoảng trống còn lại, và giữ quyền quyết định cuối cùng về sản phẩm cho đội ngũ.",
+          "html": "<strong>Đánh giá kết quả:</strong> Kiểm tra các thay đổi thực tế và kết quả chạy check, phân biệt rõ hành vi đã được kiểm chứng với những khoảng trống còn lại, và giữ quyền quyết định cuối cùng về sản phẩm cho đội ngũ."
+        },
+        {
+          "text": "Duy trì nhận thức chung: Cập nhật các tài liệu và mô tả hiện có, lưu lại các quyết định và truyền đạt tiến độ thực chất.",
+          "html": "<strong>Duy trì nhận thức chung:</strong> Cập nhật các tài liệu và mô tả hiện có, lưu lại các quyết định và truyền đạt tiến độ thực chất."
+        },
+        {
+          "text": "Xây dựng quy trình làm việc lặp lại được: Biến một tác vụ đã kiểm chứng hiệu quả thành một routine có giới hạn rõ ràng, với người phụ trách, điều kiện kích hoạt, hành động được phép, lộ trình báo cáo vượt cấp và điều kiện dừng.",
+          "html": "<strong>Xây dựng quy trình làm việc lặp lại được:</strong> Biến một tác vụ đã kiểm chứng hiệu quả thành một routine có giới hạn rõ ràng, với người phụ trách, điều kiện kích hoạt, hành động được phép, lộ trình báo cáo vượt cấp và điều kiện dừng."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Hãy bắt đầu với một dự án và một yêu cầu đơn giản:",
+      "html": "Hãy bắt đầu với một dự án và một yêu cầu đơn giản:"
+    },
+    {
+      "type": "code",
+      "text": "Hãy dùng Bot vận hành dự án Linear để rà soát [liên kết dự án]. Giải thích vấn đề chúng ta đang giải quyết, những phần nào đang được triển khai và các quyết định hoặc điểm nghẽn nào cần chú ý. Đề xuất bước tiếp theo trước khi bắt đầu lập trình.",
+      "text_en": "Use the Linear project operations Bot to review [project link]. Explain the problem we're solving, what's already underway, and the decisions or blockers needing attention. Recommend the next step before starting implementation."
+    },
+    {
+      "type": "paragraph",
+      "text": "Khi công việc tiến triển, chính ngữ cảnh đó sẽ dẫn dắt từ khâu lập kế hoạch, thực thi của tác tử, rà soát cho tới cập nhật tiến độ. Đội ngũ của bạn sẽ tốn ít thời gian hơn hẳn cho việc lắp ghép lại bối cảnh dự án sau mỗi lần bàn giao.",
+      "html": "Khi công việc tiến triển, chính ngữ cảnh đó sẽ dẫn dắt từ khâu lập kế hoạch, thực thi của tác tử, rà soát cho tới cập nhật tiến độ. Đội ngũ của bạn sẽ tốn ít thời gian hơn hẳn cho việc lắp ghép lại bối cảnh dự án sau mỗi lần bàn giao."
+    },
+    {
+      "type": "bot_banner",
+      "title": "Bot vận hành dự án Linear",
+      "description": "Điều tra vấn đề sản phẩm, lập kế hoạch trên Linear, điều phối tác tử lập trình và cập nhật thông tin cho cả nhóm — tất cả chỉ từ một bot.",
+      "cta_text": "Thêm vào Grok Bot",
+      "href": "https://x.ai/bot/dvSLUPpnEJLOuTiNMSvRu"
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "slug": "grok-bot-for-marketing",
+  "source_url": "https://x.ai/bot/guides/grok-bot-for-marketing",
+  "category_slug": "marketing",
+  "category_name_en": "Marketing",
+  "category_name_vi": "Marketing",
+  "date_iso": "2026-09-24",
+  "date_display": "24/09/2026",
+  "title": "Grok Bot dành cho Marketing",
+  "subtitle": "Sáu con bot marketing tự nghiên cứu đối thủ, soạn thảo định vị trên Google Docs, dựng bộ khung chiến dịch Google Ads và mở PR trên trang web marketing.",
+  "author_name": "Josh Kim",
+  "author_avatar_url": "",
+  "word_count_raw": 1034,
+  "word_count_extracted": 1076,
+  "word_diff_pct": 4.06,
+  "blocks": [
+    {
+      "type": "image",
+      "src": "https://media.x.ai/v1/website/grok_bot_for_marketing-4b741aaf.png",
+      "orig_filename": "grok_bot_for_marketing-4b741aaf.png",
+      "alt": "Grok Bot dành cho Marketing",
+      "caption": "",
+      "image_id": "grok-bot-for-marketing__01",
+      "local_orig": "source/images_orig/grok-bot-for-marketing__01_grok_bot_for_marketing-4b741aaf.png",
+      "localized_filename": "grok-bot-for-marketing__01_grok_bot_for_marketing-4b741aaf.png"
+    },
+    {
+      "type": "paragraph",
+      "text": "Trước đây tôi từng coi AI làm marketing giống như một thực tập sinh thông minh nhưng không bao giờ bước ra khỏi cửa sổ chat. Rất hữu ích để brainstorm, nhưng tệ hại trong việc hoàn thành công việc tới nơi tới chốn.",
+      "html": "Trước đây tôi từng coi AI làm marketing giống như một thực tập sinh thông minh nhưng không bao giờ bước ra khỏi cửa sổ chat. Rất hữu ích để brainstorm, nhưng tệ hại trong việc hoàn thành công việc tới nơi tới chốn."
+    },
+    {
+      "type": "paragraph",
+      "text": "Vài tháng trước, tôi vẫn là người phải tự tay đẩy từng bước một: dán kết quả nghiên cứu vào Doc, tự viết lại bản tóm tắt chiến dịch (brief), chạy theo giục ai đó làm trang web, dựng thủ công các khung quảng cáo, rồi nhìn chằm chằm vào bảng tính và cầu mong mọi thứ đều đúng. Giờ đây, tôi điều phối một đội ngũ nhỏ các Grok Bot chạy xuyên suốt vòng lặp đó. Chúng tự soạn thảo, bàn giao, mở PR và dựng khung chiến dịch, còn tôi giữ lại phần ra quyết định chuyên môn.",
+      "html": "Vài tháng trước, tôi vẫn là người phải tự tay đẩy từng bước một: dán kết quả nghiên cứu vào Doc, tự viết lại bản tóm tắt chiến dịch (brief), chạy theo giục ai đó làm trang web, dựng thủ công các khung quảng cáo, rồi nhìn chằm chằm vào bảng tính và cầu mong mọi thứ đều đúng. Giờ đây, tôi điều phối một đội ngũ nhỏ các Grok Bot chạy xuyên suốt vòng lặp đó. Chúng tự soạn thảo, bàn giao, mở PR và dựng khung chiến dịch, còn tôi giữ lại phần ra quyết định chuyên môn."
+    },
+    {
+      "type": "paragraph",
+      "text": "Có rất nhiều tài liệu hướng dẫn dùng AI để tự động hóa bài đăng mạng xã hội hoặc viết nhanh hơn. Tôi muốn cho bạn thấy sáu con bot đã thực sự thay đổi cách tôi triển khai công việc marketing.",
+      "html": "Có rất nhiều tài liệu hướng dẫn dùng AI để tự động hóa bài đăng mạng xã hội hoặc viết nhanh hơn. Tôi muốn cho bạn thấy sáu con bot đã thực sự thay đổi cách tôi triển khai công việc marketing."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Gặp gỡ các bot marketing",
+      "id": "meet-the-marketing-bots"
+    },
+    {
+      "type": "image",
+      "src": "https://media.x.ai/v1/website/02-meet-the-bots-63172012.png",
+      "orig_filename": "02-meet-the-bots-63172012.png",
+      "alt": "Sáu con bot marketing",
+      "caption": "",
+      "image_id": "grok-bot-for-marketing__02",
+      "local_orig": "source/images_orig/grok-bot-for-marketing__02_02-meet-the-bots-63172012.png",
+      "localized_filename": "grok-bot-for-marketing__02_02-meet-the-bots-63172012.png"
+    },
+    {
+      "type": "paragraph",
+      "text": "Một đợt ra mắt marketing hiếm khi nằm trọn trong đầu một người. Nghiên cứu thị trường là một vai trò. Định vị sản phẩm là vai trò khác. Làm web, chạy quảng cáo trả phí và phân tích số liệu thường lại do những người khác nữa phụ trách. Giữ cho công việc trôi chảy qua các vị trí đó mà không bị rơi rớt ngữ cảnh luôn là phần khó nhất.",
+      "html": "Một đợt ra mắt marketing hiếm khi nằm trọn trong đầu một người. Nghiên cứu thị trường là một vai trò. Định vị sản phẩm là vai trò khác. Làm web, chạy quảng cáo trả phí và phân tích số liệu thường lại do những người khác nữa phụ trách. Giữ cho công việc trôi chảy qua các vị trí đó mà không bị rơi rớt ngữ cảnh luôn là phần khó nhất."
+    },
+    {
+      "type": "paragraph",
+      "text": "Tôi bố trí nhân sự cho quy trình đó bằng sáu bot chuyên trách:",
+      "html": "Tôi bố trí nhân sự cho quy trình đó bằng sáu bot chuyên trách:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Bot Nghiên cứu Thị trường (Market Researcher) nghiên cứu các trang sản phẩm và đối thủ cạnh tranh, chỉ ra các khoảng trống và viết bản nhận định chiến lược.",
+      "html": "<a href=\"/bot/marketplace/bots/market-researcher\"><strong>Bot Nghiên cứu Thị trường (Market Researcher)</strong></a> nghiên cứu các trang sản phẩm và đối thủ cạnh tranh, chỉ ra các khoảng trống và viết bản nhận định chiến lược."
+    },
+    {
+      "type": "paragraph",
+      "text": "Bot Product Marketing (Product Marketer) chuyển hóa nghiên cứu đó thành bản brief định vị, dàn ý trang đích (landing page) và các biến thể quảng cáo tìm kiếm trong Google Docs.",
+      "html": "<a href=\"/bot/marketplace/bots/product-marketer\"><strong>Bot Product Marketing (Product Marketer)</strong></a> chuyển hóa nghiên cứu đó thành bản brief định vị, dàn ý trang đích (landing page) và các biến thể quảng cáo tìm kiếm trong Google Docs."
+    },
+    {
+      "type": "paragraph",
+      "text": "Bot Performance Marketing (Performance Marketer) dựng các bộ khung chiến dịch Google Ads và đưa nội dung đã được duyệt vào đó.",
+      "html": "<a href=\"/bot/marketplace/bots/performance-marketer\"><strong>Bot Performance Marketing (Performance Marketer)</strong></a> dựng các bộ khung chiến dịch Google Ads và đưa nội dung đã được duyệt vào đó."
+    },
+    {
+      "type": "paragraph",
+      "text": "Bot Website Ops nhận dàn ý trang đích, lập trình trang web với Cursor ở tầng bên dưới, và mở một PR lên trang marketing.",
+      "html": "<a href=\"/bot/marketplace/bots/website-ops\"><strong>Bot Website Ops</strong></a> nhận dàn ý trang đích, lập trình trang web với Cursor ở tầng bên dưới, và mở một PR lên trang marketing."
+    },
+    {
+      "type": "paragraph",
+      "text": "Bot Phân tích Marketing (Marketing Analyst) kéo dữ liệu Google Ads, lập bảng điểm hiệu quả và đề xuất nên mở rộng, cắt giảm hay thử nghiệm gì tiếp theo. Nó không tự ý thay đổi quảng cáo đang chạy, giá thầu hay ngân sách.",
+      "html": "<a href=\"/bot/marketplace/bots/marketing-analyst\"><strong>Bot Phân tích Marketing (Marketing Analyst)</strong></a> kéo dữ liệu Google Ads, lập bảng điểm hiệu quả và đề xuất nên mở rộng, cắt giảm hay thử nghiệm gì tiếp theo. Nó không tự ý thay đổi quảng cáo đang chạy, giá thầu hay ngân sách."
+    },
+    {
+      "type": "paragraph",
+      "text": "Bot Quản lý Dự án (Project Manager) nắm bắt hoạt động của các bot khác, điều phối các bước bàn giao và đóng vai trò đầu mối duy nhất cho tôi, nhờ vậy tôi không phải tự mình chạy qua lại giữa năm luồng chat chuyên biệt.",
+      "html": "<a href=\"/bot/marketplace/bots/marketing-project-manager\"><strong>Bot Quản lý Dự án (Project Manager)</strong></a> nắm bắt hoạt động của các bot khác, điều phối các bước bàn giao và đóng vai trò đầu mối duy nhất cho tôi, nhờ vậy tôi không phải tự mình chạy qua lại giữa năm luồng chat chuyên biệt."
+    },
+    {
+      "type": "paragraph",
+      "text": "Mỗi con bot đều có bản mô tả công việc rõ ràng. Đó chính là điểm mấu chốt. Một khung chat tổng quát cố làm cả nghiên cứu, quảng cáo lẫn lập trình trong cùng một luồng sẽ nhanh chóng bị phình to và quên mất lý do ban đầu bạn tuyển nó vào việc gì.",
+      "html": "Mỗi con bot đều có bản mô tả công việc rõ ràng. Đó chính là điểm mấu chốt. Một khung chat tổng quát cố làm cả nghiên cứu, quảng cáo lẫn lập trình trong cùng một luồng sẽ nhanh chóng bị phình to và quên mất lý do ban đầu bạn tuyển nó vào việc gì."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "X-Air, từ đầu đến cuối",
+      "id": "x-air-start-to-finish"
+    },
+    {
+      "type": "image",
+      "src": "https://media.x.ai/v1/website/03-campaign-workflow-fa1d5125.png",
+      "orig_filename": "03-campaign-workflow-fa1d5125.png",
+      "alt": "Sáu đầu việc trong một đợt ra mắt chiến dịch marketing",
+      "caption": "",
+      "image_id": "grok-bot-for-marketing__03",
+      "local_orig": "source/images_orig/grok-bot-for-marketing__03_03-campaign-workflow-fa1d5125.png",
+      "localized_filename": "grok-bot-for-marketing__03_03-campaign-workflow-fa1d5125.png"
+    },
+    {
+      "type": "paragraph",
+      "text": "X-Air là một hãng hàng không đường dài giả định. Tôi dùng nó ở đây như một ví dụ độc lập minh họa trọn vẹn vòng lặp, từ khâu nghiên cứu cho đến trang web, quảng cáo và bản phân tích số liệu.",
+      "html": "<a href=\"https://x-airways.com/\">X-Air</a> là một hãng hàng không đường dài giả định. Tôi dùng nó ở đây như một ví dụ độc lập minh họa trọn vẹn vòng lặp, từ khâu nghiên cứu cho đến trang web, quảng cáo và bản phân tích số liệu."
+    },
+    {
+      "type": "paragraph",
+      "text": "Tôi trỏ Bot Nghiên cứu Thị trường vào website của X-Air và một nhóm đối thủ cạnh tranh. Nó tự mở trình duyệt riêng, đọc các trang web và quay lại với một khoảng trống cụ thể giữa các đối thủ: nhấn mạnh vào khoảng thời gian hữu ích trên không, chứ không phải sự xa xỉ thuần túy để phô trương. Đó là kiểu đầu ra mà người làm marketing dùng được ngay, và đủ cụ thể để Bot Product Marketing tiếp nhận triển khai.",
+      "html": "Tôi trỏ Bot Nghiên cứu Thị trường vào website của X-Air và một nhóm đối thủ cạnh tranh. Nó tự mở trình duyệt riêng, đọc các trang web và quay lại với một khoảng trống cụ thể giữa các đối thủ: nhấn mạnh vào khoảng thời gian hữu ích trên không, chứ không phải sự xa xỉ thuần túy để phô trương. Đó là kiểu đầu ra mà người làm marketing dùng được ngay, và đủ cụ thể để Bot Product Marketing tiếp nhận triển khai."
+    },
+    {
+      "type": "paragraph",
+      "text": "Bot Product Marketing nhận yêu cầu tiếp theo. Ở chế độ nền, nó tự nhắn tin hỏi Bot Nghiên cứu Thị trường để lấy ngữ cảnh, rồi soạn một bản brief định vị trong Google Docs gồm các mô tả ngắn, tuyên bố giá trị và cách thông điệp đó nên xuất hiện trên một vài điểm chạm. Tôi duyệt file Doc hệt như cách duyệt bản nháp của đồng nghiệp. Tôi để lại bình luận vào một câu viết đắt giá và bảo con bot đào sâu theo hướng đó. Lần xử lý tiếp theo cập nhật bản brief, lên dàn ý trang đích và viết sẵn các biến thể Google Search cho thử nghiệm thông điệp.",
+      "html": "Bot Product Marketing nhận yêu cầu tiếp theo. Ở chế độ nền, nó tự nhắn tin hỏi Bot Nghiên cứu Thị trường để lấy ngữ cảnh, rồi soạn một bản brief định vị trong Google Docs gồm các mô tả ngắn, tuyên bố giá trị và cách thông điệp đó nên xuất hiện trên một vài điểm chạm. Tôi duyệt file Doc hệt như cách duyệt bản nháp của đồng nghiệp. Tôi để lại bình luận vào một câu viết đắt giá và bảo con bot đào sâu theo hướng đó. Lần xử lý tiếp theo cập nhật bản brief, lên dàn ý trang đích và viết sẵn các biến thể Google Search cho thử nghiệm thông điệp."
+    },
+    {
+      "type": "paragraph",
+      "text": "Tôi để lại góp ý trong Docs, bot tự chỉnh sửa, và tôi vẫn nắm giữ tầng phán đoán quyết định. Ban đầu tôi bảo một con bot tự trao đổi với con bot kia. Nó báo cho tôi biết mình sắp làm gì, rồi thực hiện. Khi các bước bàn giao đã vào guồng, tôi tốn ít thời gian điều phối hơn và dành được nhiều thời gian hơn cho các quyết định quan trọng.",
+      "html": "Tôi để lại góp ý trong Docs, bot tự chỉnh sửa, và tôi vẫn nắm giữ tầng phán đoán quyết định. Ban đầu tôi bảo một con bot tự trao đổi với con bot kia. Nó báo cho tôi biết mình sắp làm gì, rồi thực hiện. Khi các bước bàn giao đã vào guồng, tôi tốn ít thời gian điều phối hơn và dành được nhiều thời gian hơn cho các quyết định quan trọng."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Trang web, quảng cáo và phân tích số liệu",
+      "id": "pages-ads-analyst"
+    },
+    {
+      "type": "paragraph",
+      "text": "Bot Performance Marketing lấy nội dung đã được duyệt và dựng các bộ khung Google Ads hướng tới lượt nhấp chuột cho thử nghiệm thông điệp. Nó được kết nối trực tiếp vào tài khoản Ads, nên bộ khung này là cấu trúc thật, chứ không phải bảng tính mô phỏng để rồi sau đó tôi phải ngồi dựng lại từ đầu.",
+      "html": "Bot Performance Marketing lấy nội dung đã được duyệt và dựng các bộ khung Google Ads hướng tới lượt nhấp chuột cho thử nghiệm thông điệp. Nó được kết nối trực tiếp vào tài khoản Ads, nên bộ khung này là cấu trúc thật, chứ không phải bảng tính mô phỏng để rồi sau đó tôi phải ngồi dựng lại từ đầu."
+    },
+    {
+      "type": "paragraph",
+      "text": "Bot Website Ops nhận dàn ý trang đích, viết code trang web bằng Cursor và mở một PR trên trang marketing thông qua GitHub. Tôi nhận được ảnh chụp màn hình trong lúc nó làm việc. Sau khi merge, tôi mở thẳng trang web thực tế thay vì ngồi tranh luận về một bản thiết kế mẫu chẳng bao giờ lên sóng.",
+      "html": "Bot Website Ops nhận dàn ý trang đích, viết code trang web bằng Cursor và mở một PR trên trang marketing thông qua GitHub. Tôi nhận được ảnh chụp màn hình trong lúc nó làm việc. Sau khi merge, tôi mở thẳng trang web thực tế thay vì ngồi tranh luận về một bản thiết kế mẫu chẳng bao giờ lên sóng."
+    },
+    {
+      "type": "paragraph",
+      "text": "Sau đó, Bot Phân tích Marketing kéo dữ liệu thử nghiệm thông điệp gần đây từ Google Ads và gửi lại cho tôi một bảng điểm theo từng ý tưởng thông điệp. Nó trả về chi phí, CTR, CVR, CPA và ROAS, kèm một khuyến nghị ngắn gọn. Quyết định mở rộng, cắt bỏ, thử nghiệm thêm hay soi kỹ lại vẫn thuộc về tôi. Bot đề xuất, còn tôi là người duyệt chi tiêu.",
+      "html": "Sau đó, Bot Phân tích Marketing kéo dữ liệu thử nghiệm thông điệp gần đây từ Google Ads và gửi lại cho tôi một bảng điểm theo từng ý tưởng thông điệp. Nó trả về chi phí, CTR, CVR, CPA và ROAS, kèm một khuyến nghị ngắn gọn. Quyết định mở rộng, cắt bỏ, thử nghiệm thêm hay soi kỹ lại vẫn thuộc về tôi. Bot đề xuất, còn tôi là người duyệt chi tiêu."
+    },
+    {
+      "type": "paragraph",
+      "text": "Các bot làm việc ngay trong chính những công cụ tôi dùng hằng ngày: Google Docs, Google Ads, kho mã nguồn website, và một trình duyệt khi cần đọc một website đang chạy trực tiếp. Chúng tự nhắn tin cho nhau để lấy ngữ cảnh nên tôi không phải sao chép kết quả nghiên cứu từ cuộc trò chuyện này sang cuộc trò chuyện khác.",
+      "html": "Các bot làm việc ngay trong chính những công cụ tôi dùng hằng ngày: Google Docs, Google Ads, kho mã nguồn website, và một trình duyệt khi cần đọc một website đang chạy trực tiếp. Chúng tự nhắn tin cho nhau để lấy ngữ cảnh nên tôi không phải sao chép kết quả nghiên cứu từ cuộc trò chuyện này sang cuộc trò chuyện khác."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Thuế bàn giao",
+      "id": "the-handoff-tax"
+    },
+    {
+      "type": "paragraph",
+      "text": "Vận hành vòng lặp này bằng tay vẫn chạy được. Nhưng bạn vẫn phải trả một khoản \"thuế\" cho việc chuyển ngữ cảnh giữa các bot chuyên trách và kiểm tra năm luồng chat khác nhau. Khoản thuế đó chính là thứ mà Bot Quản lý Dự án gánh vác.",
+      "html": "Vận hành vòng lặp này bằng tay vẫn chạy được. Nhưng bạn vẫn phải trả một khoản &quot;thuế&quot; cho việc chuyển ngữ cảnh giữa các bot chuyên trách và kiểm tra năm luồng chat khác nhau. Khoản thuế đó chính là thứ mà Bot Quản lý Dự án gánh vác."
+    },
+    {
+      "type": "paragraph",
+      "text": "Nó học cách làm việc của các vị trí chuyên trách, thúc đẩy các khâu bàn giao và đưa ảnh chụp màn hình cũng như các điểm nghẽn lên cho tôi. Tôi tập trung vào việc ra quyết định. Nó tập trung vào điều phối. Khi mới chỉ dựng một bot chuyên trách, tôi chưa vội đụng tới Bot Quản lý Dự án. Một khi các bước bàn giao trở nên thực sự nhiều, tôi muốn có một cửa ngõ liên hệ duy nhất.",
+      "html": "Nó học cách làm việc của các vị trí chuyên trách, thúc đẩy các khâu bàn giao và đưa ảnh chụp màn hình cũng như các điểm nghẽn lên cho tôi. Tôi tập trung vào việc ra quyết định. Nó tập trung vào điều phối. Khi mới chỉ dựng một bot chuyên trách, tôi chưa vội đụng tới Bot Quản lý Dự án. Một khi các bước bàn giao trở nên thực sự nhiều, tôi muốn có một cửa ngõ liên hệ duy nhất."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Mẫu bot (template), phân quyền, bộ nhớ",
+      "id": "templates-permissions-memory"
+    },
+    {
+      "type": "paragraph",
+      "text": "Khi một vị trí bot đã vận hành trơn tru, tôi dùng tính năng Share as Template. Bản chụp đó là một công thức mà người khác có thể thêm vào dùng. Nó không phải là bữa ăn dọn sẵn. Nó không mang theo máy tính, tài khoản đăng nhập hay lịch sử trò chuyện. Mọi người cứ hay kỳ vọng một bản sao y hệt toàn bộ hệ thống của tôi. Thứ họ nhận được là phong cách vận hành tôi đã truyền vào. Phần còn lại họ tự kết nối lấy.",
+      "html": "Khi một vị trí bot đã vận hành trơn tru, tôi dùng tính năng Share as Template. Bản chụp đó là một công thức mà người khác có thể thêm vào dùng. Nó không phải là bữa ăn dọn sẵn. Nó không mang theo máy tính, tài khoản đăng nhập hay lịch sử trò chuyện. Mọi người cứ hay kỳ vọng một bản sao y hệt toàn bộ hệ thống của tôi. Thứ họ nhận được là phong cách vận hành tôi đã truyền vào. Phần còn lại họ tự kết nối lấy."
+    },
+    {
+      "type": "paragraph",
+      "text": "Tôi bắt đầu với quyền hạn nhỏ. Cho phép viết lại tài liệu Doc và soạn nháp tin nhắn Slack trước khi bất kỳ bot nào có quyền ghi vào tài khoản quảng cáo hay môi trường production. Niềm tin đến từ kết quả công việc bàn giao được, chứ không phải từ việc giao thẻ tín dụng công ty ngay ngày đầu tiên.",
+      "html": "Tôi bắt đầu với quyền hạn nhỏ. Cho phép viết lại tài liệu Doc và soạn nháp tin nhắn Slack trước khi bất kỳ bot nào có quyền ghi vào tài khoản quảng cáo hay môi trường production. Niềm tin đến từ kết quả công việc bàn giao được, chứ không phải từ việc giao thẻ tín dụng công ty ngay ngày đầu tiên."
+    },
+    {
+      "type": "paragraph",
+      "text": "Tôi cũng giữ cố định các vai trò lâu dài để bộ nhớ được tích lũy cộng dồn. Với một sáng kiến ngắn hạn, tôi đưa đúng các con bot vào một nhóm chat thay vì tạo ra một nhân vật mới cho từng chiến dịch. Các vị trí vẫn giữ nguyên. Chỉ có chiến dịch là thay đổi.",
+      "html": "Tôi cũng giữ cố định các vai trò lâu dài để bộ nhớ được tích lũy cộng dồn. Với một sáng kiến ngắn hạn, tôi đưa đúng các con bot vào một nhóm chat thay vì tạo ra một nhân vật mới cho từng chiến dịch. Các vị trí vẫn giữ nguyên. Chỉ có chiến dịch là thay đổi."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Vậy điều này thay đổi những gì?",
+      "id": "so-what-does-this-change"
+    },
+    {
+      "type": "paragraph",
+      "text": "Chủ yếu là gánh nặng tinh thần. Các con bot hoàn tất công việc ngay trong Docs, Ads, Slack và kho mã nguồn website. Tôi vẫn duyệt những gì gửi ra bên ngoài và những gì chạm vào tài khoản đang chạy thật. Một người đồng đội sẽ làm trọn vẹn phần việc cày cuốc trong các công cụ. Còn một chatbot chỉ trả lời trong luồng chat rồi dừng lại ở đó.",
+      "html": "Chủ yếu là gánh nặng tinh thần. Các con bot hoàn tất công việc ngay trong Docs, Ads, Slack và kho mã nguồn website. Tôi vẫn duyệt những gì gửi ra bên ngoài và những gì chạm vào tài khoản đang chạy thật. Một người đồng đội sẽ làm trọn vẹn phần việc cày cuốc trong các công cụ. Còn một chatbot chỉ trả lời trong luồng chat rồi dừng lại ở đó."
+    },
+    {
+      "type": "paragraph",
+      "text": "Hãy dựng một bot chuyên trách cho một đầu việc cụ thể. Chỉ kết nối những công cụ mà đầu việc đó cần. Tạo mẫu bot (template) khi vị trí đó đã ổn định. Chỉ thêm Bot Quản lý Dự án sau khi việc bàn giao bắt đầu gây tốn sức, đừng thêm trước đó.",
+      "html": "Hãy dựng một bot chuyên trách cho một đầu việc cụ thể. Chỉ kết nối những công cụ mà đầu việc đó cần. Tạo mẫu bot (template) khi vị trí đó đã ổn định. Chỉ thêm Bot Quản lý Dự án sau khi việc bàn giao bắt đầu gây tốn sức, đừng thêm trước đó."
+    },
+    {
+      "type": "paragraph",
+      "text": "Hãy thử giao một con bot cho một đầu việc marketing ngay trong tuần này. Bắt đầu tại đây.",
+      "html": "Hãy thử giao một con bot cho một đầu việc marketing ngay trong tuần này. <a href=\"/bot\">Bắt đầu tại đây</a>."
+    }
+  ]
+}

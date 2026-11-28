@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Bắt đầu với Grok Bot · Hướng dẫn Grok Bot</title>
+  <meta name="description" content="Mới làm quen với Grok Bot? Hãy bắt đầu từ đây. Các bài hướng dẫn này giải thích bản chất của một bot — một tác tử có máy tính riêng — cách khởi tạo và cách đóng gói thành mẫu bot (template) để người khác cài đặt lại. Đọc phần này trước để nắm nền tảng chung cho mọi cẩm nang từ kỹ thuật đến kinh doanh."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../assets/css/style.css"/>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+        <span>Hướng dẫn Grok Bot</span>
+      </a>
+      <nav class="nav-links" aria-label="Chuyên mục">
+        <a class="nav-link " href="../index.html">Trang chủ</a><a class="nav-link active" href="../categories/getting-started.html">Bắt đầu nhanh</a><a class="nav-link " href="../categories/design.html">Thiết kế</a><a class="nav-link " href="../categories/product.html">Sản phẩm</a><a class="nav-link " href="../categories/engineering.html">Kỹ thuật</a><a class="nav-link " href="../categories/support.html">Hỗ trợ khách hàng</a><a class="nav-link " href="../categories/marketing.html">Marketing</a><a class="nav-link " href="../categories/recruiting.html">Tuyển dụng</a><a class="nav-link " href="../categories/sales.html">Kinh doanh</a><a class="nav-link " href="../categories/legal.html">Pháp chế</a><a class="nav-link " href="../videos.html">Series Video</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-theme-toggle>☀ Sáng</button>
+        <a class="icon-btn" href="https://github.com/anlvdt/grok-bot-guides-vi" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  
+        <main class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Hướng dẫn</a><span>/</span><span>Bắt đầu nhanh</span>
+          </nav>
+          <section class="hero" style="padding-top:16px;">
+            <h1>Bắt đầu với Grok Bot</h1>
+            <p class="lead">Mới làm quen với Grok Bot? Hãy bắt đầu từ đây. Các bài hướng dẫn này giải thích bản chất của một bot — một tác tử có máy tính riêng — cách khởi tạo và cách đóng gói thành mẫu bot (template) để người khác cài đặt lại. Đọc phần này trước để nắm nền tảng chung cho mọi cẩm nang từ kỹ thuật đến kinh doanh.</p>
+          </section>
+          <section class="section">
+            <div class="section-head"><h2>Bài hướng dẫn (3)</h2></div>
+            <div class="featured-grid">
+            <a class="guide-card" href="../guides/grok-bot-for-work.html">
+              <img class="guide-thumb" src="../assets/images/grok-bot-for-work__01_grok_bot_for_work-ffe6e5cd.png" alt="Grok Bot cho công việc" loading="lazy"/>
+              <div class="guide-card-body">
+                <div class="guide-meta-row">
+                  <span class="badge">Bắt đầu nhanh</span>
+                  <span>24/09/2026</span>
+                </div>
+                <h3>Grok Bot cho công việc</h3>
+                <p>Bốn bot đã thay đổi năng suất làm việc của tôi: Inbox Manager, Calendar EA, Intel Scout và Bot Boss đóng vai trò cổng điều phối duy nhất.</p>
+              </div>
+            </a>
+            <a class="guide-card" href="../guides/grok-bot-101.html">
+              <img class="guide-thumb" src="../assets/images/grok-bot-101__01_grok-bot-guides-grok-bot-101-hero-7d861d71.jpg" alt="Grok Bot 101" loading="lazy"/>
+              <div class="guide-card-body">
+                <div class="guide-meta-row">
+                  <span class="badge">Bắt đầu nhanh</span>
+                  <span>11/09/2026</span>
+                </div>
+                <h3>Grok Bot 101</h3>
+                <p>Grok Bot là một tác tử sở hữu máy tính riêng. Tìm hiểu cách thiết lập một bot, kết nối các bot chuyên trách theo chuỗi và vận hành những quy trình làm việc tôi đang dùng hằng ngày.</p>
+              </div>
+            </a>
+            <a class="guide-card" href="../guides/templates-for-grok-bot.html">
+              <img class="guide-thumb" src="../assets/images/templates-for-grok-bot__01_grok-bot-guides-templates-for-grok-bot-hero-71ea0009.jpg" alt="Mẫu bot (Template) cho Grok Bot" loading="lazy"/>
+              <div class="guide-card-body">
+                <div class="guide-meta-row">
+                  <span class="badge">Bắt đầu nhanh</span>
+                  <span>08/09/2026</span>
+                </div>
+                <h3>Mẫu bot (Template) cho Grok Bot</h3>
+                <p>Mẫu bot (template) chia sẻ một bot dưới dạng công thức, không phải bản sao y hệt. Những gì được đóng gói, cách xuất bản một mẫu và cách cài đặt mẫu của người khác.</p>
+              </div>
+            </a></div>
+          </section>
+          
+            <section class="section">
+              <div class="section-head"><h2>Video hướng dẫn chuyên sâu</h2></div>
+              <div class="video-series-grid">
+                <div class="vs-card">
+                  <div class="vs-head">
+                    <span class="vs-ep">G01</span>
+                    <span class="badge">44:38</span>
+                  </div>
+                  <h3>Grok Bot 101</h3>
+                  <div class="vs-meta">Diễn giả: Matt Palmer</div>
+                  <div class="hero-actions" style="margin-top:8px;">
+                    <a class="btn" href="../videos.html#g01">Xem thông tin Series</a>
+                    <a class="btn" href="https://media.x.ai/v1/website/grok-bot-101-cd657ff3.webm" target="_blank" rel="noopener noreferrer">Video gốc (.webm)</a>
+                  </div>
+                </div>
+                <div class="vs-card">
+                  <div class="vs-head">
+                    <span class="vs-ep">G02</span>
+                    <span class="badge">37:14</span>
+                  </div>
+                  <h3>Grok Bot cho Nhà sáng lập (Founders)</h3>
+                  <div class="vs-meta">Diễn giả: Shub Gaur</div>
+                  <div class="hero-actions" style="margin-top:8px;">
+                    <a class="btn" href="../videos.html#g02">Xem thông tin Series</a>
+                    <a class="btn" href="https://media.x.ai/v1/website/grok-bot-for-founders-b5f326cc.webm" target="_blank" rel="noopener noreferrer">Video gốc (.webm)</a>
+                  </div>
+                </div></div>
+            </section>
+          
+            <section class="section">
+              <div class="section-head"><h2>Bot gợi ý</h2></div>
+              <div class="bots-grid">
+                <a class="bot-item" href="https://x.ai/bot/import-bot" target="_blank" rel="noopener noreferrer">
+                  <div class="bot-item-head">
+                    <img class="avatar" src="../assets/avatars/72e98aa9-097f-4645-9466-3eba572ce0d0.jpg" alt="Shub Gaur"/>
+                    <div>
+                      <h4>Import Bot</h4>
+                      <div class="creator">bởi Shub Gaur</div>
+                    </div>
+                  </div>
+                  <p>Chuyển cấu hình từ các tác tử khác sang Grok Bot, sau đó tự thiết lập đội ngũ bot chuyên trách.</p>
+                </a>
+                <a class="bot-item" href="https://x.ai/bot/dr-eggbot-v2" target="_blank" rel="noopener noreferrer">
+                  <div class="bot-item-head">
+                    <img class="avatar" src="../assets/avatars/8172289b-4cc4-4d64-bed4-783080233ba3.png" alt="Lauren Tan"/>
+                    <div>
+                      <h4>dr eggbot</h4>
+                      <div class="creator">bởi Lauren Tan</div>
+                    </div>
+                  </div>
+                  <p>Thiết kế một Grok Bot gọn gàng cho đúng một nhiệm vụ rồi khởi tạo ngay.</p>
+                </a>
+                <a class="bot-item" href="https://x.ai/bot/pfp-bot" target="_blank" rel="noopener noreferrer">
+                  <div class="bot-item-head">
+                    <img class="avatar" src="../assets/avatars/72e98aa9-097f-4645-9466-3eba572ce0d0.jpg" alt="Shub Gaur"/>
+                    <div>
+                      <h4>Pfp Bot</h4>
+                      <div class="creator">bởi Shub Gaur</div>
+                    </div>
+                  </div>
+                  <p>Tạo ảnh đại diện (PFP) theo phong cách nhân vật cho bot hoặc hồ sơ cá nhân.</p>
+                </a>
+                <a class="bot-item" href="https://x.ai/bot/cooper" target="_blank" rel="noopener noreferrer">
+                  <div class="bot-item-head">
+                    <img class="avatar" src="../assets/avatars/3c194063-9aa8-46e5-8007-382378bebd1b.jpg" alt="Tommy Hansen"/>
+                    <div>
+                      <h4>Cooper</h4>
+                      <div class="creator">bởi Tommy Hansen</div>
+                    </div>
+                  </div>
+                  <p>Trợ lý tác vụ hằng ngày giúp sắp xếp công việc và phối hợp các bot khác.</p>
+                </a>
+                <a class="bot-item" href="https://x.ai/bot/alfred" target="_blank" rel="noopener noreferrer">
+                  <div class="bot-item-head">
+                    <img class="avatar" src="../assets/avatars/90ca0f65-6e00-4f6d-a109-f389a39f9fd0.jpg" alt="Robin Delta"/>
+                    <div>
+                      <h4>Alfred</h4>
+                      <div class="creator">bởi Robin Delta</div>
+                    </div>
+                  </div>
+                  <p>Bot quản gia cá nhân hỗ trợ điều phối lịch, hộp thư và nhắc việc.</p>
+                </a></div>
+            </section>
+        </main>
+
+  <div class="container">
+    <section class="cta-box">
+      <h2>Gặp gỡ Bot đầu tiên của bạn</h2>
+      <p>Một đồng đội AI đáng tin cậy để hoàn thành công việc thực tế.</p>
+      <div class="hero-actions" style="justify-content:center;">
+        <a class="btn btn-primary" href="https://x.ai/bot" target="_blank" rel="noopener noreferrer">Dùng thử Grok Bot miễn phí</a>
+        <a class="btn" href="https://x.ai/bot/guides" target="_blank" rel="noopener noreferrer">Xem bản gốc tiếng Anh (x.ai)</a>
+      </div>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>Bản chuyển ngữ tiếng Việt toàn phần (19 hướng dẫn, 66 hình ảnh Việt hóa, 5 video minh họa) từ <a href="https://x.ai/bot/guides" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">x.ai/bot/guides</a>.</div>
+      <div>Lưu trữ tại <a href="https://github.com/anlvdt/grok-bot-guides-vi" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">anlvdt/grok-bot-guides-vi</a></div>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" aria-hidden="true"><img alt=""/></div>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

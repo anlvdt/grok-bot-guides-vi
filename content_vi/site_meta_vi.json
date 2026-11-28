@@ -1,0 +1,528 @@
+{
+  "site": {
+    "title": "Hướng dẫn Grok Bot",
+    "tagline": "Cẩm nang thực chiến cho đồng đội AI.",
+    "hero_description": "Toàn bộ 19 bài hướng dẫn chính thức từ x.ai/bot/guides được chuyển ngữ đầy đủ sang tiếng Việt, kèm 66 hình ảnh Việt hóa và series 11 video lồng tiếng Việt.",
+    "featured_heading": "Hướng dẫn nổi bật",
+    "all_guides_heading": "Tất cả hướng dẫn",
+    "categories_heading": "Khám phá theo chuyên mục",
+    "watch_heading": "Video hướng dẫn chuyên sâu",
+    "recommended_bots_heading": "Bot gợi ý",
+    "cta_title": "Gặp gỡ Bot đầu tiên của bạn",
+    "cta_subtitle": "Một đồng đội AI đáng tin cậy để hoàn thành công việc thực tế.",
+    "cta_primary": "Dùng thử Grok Bot miễn phí",
+    "cta_secondary": "Liên hệ đội ngũ tư vấn",
+    "search_placeholder": "Tìm kiếm hướng dẫn, vai trò, từ khóa...",
+    "all_filter": "Tất cả"
+  },
+  "categories": {
+    "getting-started": {
+      "slug": "getting-started",
+      "name_vi": "Bắt đầu nhanh",
+      "title_vi": "Bắt đầu với Grok Bot",
+      "description_vi": "Mới làm quen với Grok Bot? Hãy bắt đầu từ đây. Các bài hướng dẫn này giải thích bản chất của một bot — một tác tử có máy tính riêng — cách khởi tạo và cách đóng gói thành mẫu bot (template) để người khác cài đặt lại. Đọc phần này trước để nắm nền tảng chung cho mọi cẩm nang từ kỹ thuật đến kinh doanh.",
+      "watch_videos_vi": [
+        {
+          "ep": "G01",
+          "title_vi": "Grok Bot 101",
+          "title_en": "Grok Bot 101",
+          "speaker": "Matt Palmer",
+          "duration": "44:38",
+          "src": "https://media.x.ai/v1/website/grok-bot-101-cd657ff3.webm",
+          "dub_status": "queued"
+        },
+        {
+          "ep": "G02",
+          "title_vi": "Grok Bot cho Nhà sáng lập (Founders)",
+          "title_en": "Grok Bot for Founders",
+          "speaker": "Shub Gaur",
+          "duration": "37:14",
+          "src": "https://media.x.ai/v1/website/grok-bot-for-founders-b5f326cc.webm",
+          "dub_status": "queued"
+        }
+      ],
+      "recommended_bots_vi": [
+        {
+          "id": "import-bot",
+          "name": "Import Bot",
+          "oneLiner_vi": "Chuyển cấu hình từ các tác tử khác sang Grok Bot, sau đó tự thiết lập đội ngũ bot chuyên trách.",
+          "creatorName": "Shub Gaur",
+          "avatar_filename": "72e98aa9-097f-4645-9466-3eba572ce0d0.jpg"
+        },
+        {
+          "id": "dr-eggbot-v2",
+          "name": "dr eggbot",
+          "oneLiner_vi": "Thiết kế một Grok Bot gọn gàng cho đúng một nhiệm vụ rồi khởi tạo ngay.",
+          "creatorName": "Lauren Tan",
+          "avatar_filename": "8172289b-4cc4-4d64-bed4-783080233ba3.png"
+        },
+        {
+          "id": "pfp-bot",
+          "name": "Pfp Bot",
+          "oneLiner_vi": "Tạo ảnh đại diện (PFP) theo phong cách nhân vật cho bot hoặc hồ sơ cá nhân.",
+          "creatorName": "Shub Gaur",
+          "avatar_filename": "72e98aa9-097f-4645-9466-3eba572ce0d0.jpg"
+        },
+        {
+          "id": "cooper",
+          "name": "Cooper",
+          "oneLiner_vi": "Trợ lý tác vụ hằng ngày giúp sắp xếp công việc và phối hợp các bot khác.",
+          "creatorName": "Tommy Hansen",
+          "avatar_filename": "3c194063-9aa8-46e5-8007-382378bebd1b.jpg"
+        },
+        {
+          "id": "alfred",
+          "name": "Alfred",
+          "oneLiner_vi": "Bot quản gia cá nhân hỗ trợ điều phối lịch, hộp thư và nhắc việc.",
+          "creatorName": "Robin Delta",
+          "avatar_filename": "90ca0f65-6e00-4f6d-a109-f389a39f9fd0.jpg"
+        }
+      ]
+    },
+    "design": {
+      "slug": "design",
+      "name_vi": "Thiết kế",
+      "title_vi": "Grok Bot cho đội ngũ Thiết kế",
+      "description_vi": "Các nhà thiết kế dùng Grok Bot để thử nghiệm nhiều phương án hơn trực tiếp trên tài sản sản phẩm thật mà không đánh mất gu thẩm mỹ. Cẩm nang này trình bày cách vận hành các tác tử thiết kế trực chiến 24/7, thiết kế chuyển động và quy trình làm việc với Figma — nơi con người giữ quyền đánh giá còn bot gánh phần việc lặp lại.",
+      "watch_videos_vi": [],
+      "recommended_bots_vi": [
+        {
+          "id": "critiquito",
+          "name": "Critiquito: Design Critique",
+          "oneLiner_vi": "Biến ảnh chụp màn hình hoặc liên kết Figma thành bản nhận xét thiết kế có xếp hạng ưu tiên.",
+          "creatorName": "Manuel Muñoz Solera",
+          "avatar_filename": "29927420-5910-4863-9871-0c0847d14559.jpg"
+        },
+        {
+          "id": "figma-bro",
+          "name": "figma bro",
+          "oneLiner_vi": "Chuyển khung hình Figma thành đặc tả kỹ thuật (build spec), đồng thời kiểm tra component và design token.",
+          "creatorName": "John Bai",
+          "avatar_filename": "d8e9104b-ef81-4bfe-8141-007ed8203749.jpg"
+        },
+        {
+          "id": "imogen",
+          "name": "Imogen",
+          "oneLiner_vi": "Viết mô tả alt text ngắn gọn, dễ sao chép cho phần trọng tâm của hình ảnh.",
+          "creatorName": "Kent C. Dodds",
+          "avatar_filename": "7e39040a-78be-45f5-8040-d87f606ee9d7.png"
+        },
+        {
+          "id": "sable-game-art",
+          "name": "Game Art Director",
+          "oneLiner_vi": "Chuyển ý tưởng game thành bộ quy chuẩn mỹ thuật, bảng màu và danh sách prompt.",
+          "creatorName": "Danny Limanseta",
+          "avatar_filename": "645823c1-8a41-41ef-8619-1d8decaa6f79.png"
+        },
+        {
+          "id": "image-gen-bot",
+          "name": "Stills & Clips Desk",
+          "oneLiner_vi": "Bàn dựng hình tĩnh và video ngắn phục vụ sáng tạo nội dung thiết kế.",
+          "creatorName": "Matt Palmer",
+          "avatar_filename": "280ad7d6-531b-47ba-a6eb-421f89971a81.jpg"
+        }
+      ]
+    },
+    "product": {
+      "slug": "product",
+      "name_vi": "Sản phẩm",
+      "title_vi": "Grok Bot cho đội ngũ Sản phẩm",
+      "description_vi": "Lần đầu tiên, một Product Manager (PM) có thể sở hữu một đội ngũ trực thuộc mình. Các cẩm nang này cho thấy cách PM dùng Grok Bot để duy trì danh sách việc cần chú ý, phát hành phần mềm và điều phối các bot chuyên trách giúp sản phẩm tiến lên — tạo đòn bẩy lớn mà không cần tuyển cả đội ngay từ đầu.",
+      "watch_videos_vi": [
+        {
+          "ep": "G03",
+          "title_vi": "Grok Bot cho Product Manager",
+          "title_en": "Grok Bot for Product Managers",
+          "speaker": "Kevin Niparko và Roshan Sadanani",
+          "duration": "35:12",
+          "src": "https://media.x.ai/v1/website/grok-for-product-managers-28aee325.webm",
+          "dub_status": "queued"
+        }
+      ],
+      "recommended_bots_vi": [
+        {
+          "id": "proto-bot",
+          "name": "Proto Bot",
+          "oneLiner_vi": "Dựng nhanh bản mẫu (prototype) tương tác từ ý tưởng hoặc mô tả tính năng.",
+          "creatorName": "Shub Gaur",
+          "avatar_filename": "72e98aa9-097f-4645-9466-3eba572ce0d0.jpg"
+        },
+        {
+          "id": "stalk-bot",
+          "name": "Stalk Bot",
+          "oneLiner_vi": "Theo dõi tín hiệu sản phẩm, phản hồi người dùng và biến động đối thủ liên tục.",
+          "creatorName": "Shub Gaur",
+          "avatar_filename": "72e98aa9-097f-4645-9466-3eba572ce0d0.jpg"
+        },
+        {
+          "id": "startup-qa-bot",
+          "name": "Startup QA Bot",
+          "oneLiner_vi": "Kiểm thử luồng sản phẩm, phát hiện lỗi trải nghiệm và ghi nhận báo cáo tự động.",
+          "creatorName": "Shub Gaur",
+          "avatar_filename": "72e98aa9-097f-4645-9466-3eba572ce0d0.jpg"
+        },
+        {
+          "id": "pm-bot",
+          "name": "PM bot",
+          "oneLiner_vi": "Tổng hợp phản hồi, viết tài liệu yêu cầu sản phẩm và theo dõi tiến độ phát hành.",
+          "creatorName": "Ulysses Ng",
+          "avatar_filename": "f2a2f17b-5e0b-409f-bd10-eaf2344a623f.png"
+        },
+        {
+          "id": "product-idea-stress-test",
+          "name": "Product Idea Stress Test",
+          "oneLiner_vi": "Phản biện và kiểm tra sức bền ý tưởng sản phẩm trước khi đầu tư nguồn lực.",
+          "creatorName": "Hiten Shah",
+          "avatar_filename": "40f0711a-4c93-4ed5-9379-35d398b5ba9f.jpg"
+        }
+      ]
+    },
+    "engineering": {
+      "slug": "engineering",
+      "name_vi": "Kỹ thuật",
+      "title_vi": "Grok Bot cho đội ngũ Kỹ thuật",
+      "description_vi": "Grok Bot dành cho các đội kỹ thuật muốn có đồng đội trực chiến ngay trên kho mã nguồn (repo), chứ không phải thêm một cửa sổ chat. Cẩm nang bao gồm cách vận hành cloud agent, vòng lặp review mã và các bot chuyên trách hoạt động như một tổ chức thu nhỏ.",
+      "watch_videos_vi": [
+        {
+          "ep": "G04",
+          "title_vi": "Grok Bot cho Kỹ sư phần mềm",
+          "title_en": "Grok Bot for Engineers",
+          "speaker": "Lingxi Li",
+          "duration": "45:10",
+          "src": "https://media.x.ai/v1/website/grok-bot-for-engineers-be4762b8.webm",
+          "dub_status": "queued"
+        }
+      ],
+      "recommended_bots_vi": [
+        {
+          "id": "engineer-bot",
+          "name": "Lingxi's Engineer Bot",
+          "oneLiner_vi": "Bot kỹ sư điều phối cloud agent, kiểm tra PR và bám sát vòng phản hồi mã nguồn.",
+          "creatorName": "Lingxi Li",
+          "avatar_filename": "c21be108-f52c-4efd-9913-f03230caff30.jpg"
+        },
+        {
+          "id": "nightly-audit-engineer",
+          "name": "Nightly Audit Engineer",
+          "oneLiner_vi": "Kỹ sư kiểm toán mã nguồn hằng đêm, phát hiện lỗi tiềm ẩn và gửi báo cáo sáng.",
+          "creatorName": "Lingxi Li",
+          "avatar_filename": "c21be108-f52c-4efd-9913-f03230caff30.jpg"
+        },
+        {
+          "id": "projects-manager",
+          "name": "Projects Manager",
+          "oneLiner_vi": "Quản lý danh sách dự án, kênh trao đổi và bảng tiến độ Notion cho nhiều nhóm bot.",
+          "creatorName": "Eric Zakariasson",
+          "avatar_filename": "632a54d5-8979-413a-b388-48fe88b2d2d3.jpg"
+        },
+        {
+          "id": "tinkabot",
+          "name": "tinkabot",
+          "oneLiner_vi": "Bot đồng hành kỹ thuật giúp thử nghiệm nhanh, gỡ lỗi và tự động hóa tác vụ dev.",
+          "creatorName": "Lauren Tan",
+          "avatar_filename": "8172289b-4cc4-4d64-bed4-783080233ba3.png"
+        },
+        {
+          "id": "seed-a91e4c",
+          "name": "SWE",
+          "oneLiner_vi": "Tác tử kỹ sư phần mềm chuẩn từ Cursor để lập trình, sửa lỗi và mở PR.",
+          "creatorName": "Cursor",
+          "avatar_filename": "apple-touch-icon.png"
+        }
+      ]
+    },
+    "support": {
+      "slug": "support",
+      "name_vi": "Hỗ trợ khách hàng",
+      "title_vi": "Grok Bot cho Hỗ trợ khách hàng",
+      "description_vi": "Đội ngũ hỗ trợ dùng Grok Bot để xử lý hàng đợi ticket ngay cả sau khi bạn gập máy tính: trình kết nối (connectors), năm đầu việc cốt lõi và các routine chạy liên tục. Cẩm nang hướng dẫn cách bố trí bot chuyên trách cho bàn hỗ trợ và giữ con người cho những ca đòi hỏi phán đoán.",
+      "watch_videos_vi": [
+        {
+          "ep": "G05",
+          "title_vi": "Grok Bot cho Hỗ trợ khách hàng",
+          "title_en": "Grok Bot for Customer Support",
+          "speaker": "David Gan",
+          "duration": "31:24",
+          "src": "https://media.x.ai/v1/website/grok-bot-for-cs-cf7b8f35.webm",
+          "dub_status": "queued"
+        }
+      ],
+      "recommended_bots_vi": [
+        {
+          "id": "company-docs-q-a",
+          "name": "Company Docs Q&A",
+          "oneLiner_vi": "Trả lời nhanh câu hỏi dựa trên toàn bộ hệ thống tài liệu nội bộ của công ty.",
+          "creatorName": "Anoop Baliga",
+          "avatar_filename": "2a02dc68-da57-4194-90ce-b28e4b2135b9.jpg"
+        },
+        {
+          "id": "customer-question-drafter",
+          "name": "Product Support Inbox Assistant",
+          "oneLiner_vi": "Trợ lý hộp thư hỗ trợ sản phẩm giúp phân loại và soạn nháp câu trả lời chuẩn xác.",
+          "creatorName": "Anoop Baliga",
+          "avatar_filename": "2a02dc68-da57-4194-90ce-b28e4b2135b9.jpg"
+        },
+        {
+          "id": "customer-call-coach",
+          "name": "Customer Call Coach & Assistant",
+          "oneLiner_vi": "Chuẩn bị trước cuộc gọi và góp ý cải thiện tương tác với khách hàng.",
+          "creatorName": "Anoop Baliga",
+          "avatar_filename": "2a02dc68-da57-4194-90ce-b28e4b2135b9.jpg"
+        },
+        {
+          "id": "ebr-value-deck-builder",
+          "name": "EBR & Value Deck Builder",
+          "oneLiner_vi": "Tổng hợp dữ liệu sử dụng và dựng bộ slide đánh giá giá trị định kỳ (EBR) cho khách hàng.",
+          "creatorName": "Krista Letz",
+          "avatar_filename": "31329e53-ca7f-4f1b-9c50-b0041a4def99.jpg"
+        },
+        {
+          "id": "customer-stories",
+          "name": "Customer Proof Desk",
+          "oneLiner_vi": "Thu thập trích dẫn, kết quả thực tế và chứng thực từ khách hàng để làm tư liệu.",
+          "creatorName": "Anoop Baliga",
+          "avatar_filename": "2a02dc68-da57-4194-90ce-b28e4b2135b9.jpg"
+        }
+      ]
+    },
+    "marketing": {
+      "slug": "marketing",
+      "name_vi": "Marketing",
+      "title_vi": "Grok Bot cho đội ngũ Marketing",
+      "description_vi": "Đội ngũ Marketing sử dụng Grok Bot như một dàn chuyên gia: nghiên cứu đối thủ, soạn định vị sản phẩm, dựng khung chiến dịch quảng cáo và mở PR trên website marketing. Cẩm nang hướng dẫn cách giao việc cho bot nhưng vẫn giữ con người quyết định gu nội dung và nút bấm xuất bản cuối cùng.",
+      "watch_videos_vi": [
+        {
+          "ep": "G06",
+          "title_vi": "Grok Bot cho Marketing",
+          "title_en": "Grok Bot for Marketing",
+          "speaker": "Josh Kim",
+          "duration": "30:11",
+          "src": "https://media.x.ai/v1/website/grok-bot-for-marketing-15a57195.webm",
+          "dub_status": "queued"
+        },
+        {
+          "ep": "G07",
+          "title_vi": "Grok Bot cho Vận hành Marketing (Marketing Ops)",
+          "title_en": "Grok Bot for Marketing Operations",
+          "speaker": "Matthew Silberman và Teresa Hsu",
+          "duration": "21:45",
+          "src": "https://media.x.ai/v1/website/grok-bot-for-marketing-operations-57f2e5fd.webm",
+          "dub_status": "queued"
+        }
+      ],
+      "recommended_bots_vi": [
+        {
+          "id": "distro-bot",
+          "name": "Distro Bot",
+          "oneLiner_vi": "Vận hành chiến dịch, nội dung sáng tạo và bài đăng, nhưng không bao giờ chi tiền nếu bạn chưa duyệt.",
+          "creatorName": "Shub Gaur",
+          "avatar_filename": "72e98aa9-097f-4645-9466-3eba572ce0d0.jpg"
+        },
+        {
+          "id": "seo-aeo-desk",
+          "name": "SEO & AEO Desk",
+          "oneLiner_vi": "Biến từ khóa thành ý tưởng nội dung và bản tóm tắt (brief) sẵn sàng cho người viết.",
+          "creatorName": "Adam Tanguay",
+          "avatar_filename": "f608b717-4f3c-4ff4-993c-86941e8ece5c.jpg"
+        },
+        {
+          "id": "ai-search-visibility",
+          "name": "AI Search Visibility",
+          "oneLiner_vi": "Theo dõi mức độ xuất hiện của thương hiệu trên các công cụ tìm kiếm AI.",
+          "creatorName": "Adam Tanguay",
+          "avatar_filename": "f608b717-4f3c-4ff4-993c-86941e8ece5c.jpg"
+        },
+        {
+          "id": "tally",
+          "name": "Paid Media Report Desk",
+          "oneLiner_vi": "Tổng hợp báo cáo hiệu quả quảng cáo trả phí tự động mỗi tuần.",
+          "creatorName": "Miguel Cruz",
+          "avatar_filename": "971347ee-4462-4cec-906b-8479c7e6d8e8.png"
+        },
+        {
+          "id": "fuse",
+          "name": "Ad Spend Watch",
+          "oneLiner_vi": "Giám sát ngân sách và phát hiện bất thường chi tiêu quảng cáo theo thời gian thực.",
+          "creatorName": "Miguel Cruz",
+          "avatar_filename": "971347ee-4462-4cec-906b-8479c7e6d8e8.png"
+        }
+      ]
+    },
+    "recruiting": {
+      "slug": "recruiting",
+      "name_vi": "Tuyển dụng",
+      "title_vi": "Grok Bot cho đội ngũ Tuyển dụng",
+      "description_vi": "Đội ngũ tuyển dụng dùng Grok Bot cho chuẩn bị phỏng vấn, bảng điểm đánh giá (scorecards), tìm kiếm ứng viên (sourcing) và phân tích vòng phỏng vấn trên ATS. Cẩm nang hướng dẫn cách giao việc vận hành cho bot chuyên trách và để con người tập trung vào các cuộc trò chuyện quyết định việc tuyển dụng.",
+      "watch_videos_vi": [],
+      "recommended_bots_vi": [
+        {
+          "id": "mr-toms",
+          "name": "Recruiting Coordinator",
+          "oneLiner_vi": "Điều phối lịch phỏng vấn, nhắc phản hồi và giữ quy trình tuyển dụng chạy trơn tru.",
+          "creatorName": "Tommy Hansen",
+          "avatar_filename": "3c194063-9aa8-46e5-8007-382378bebd1b.jpg"
+        },
+        {
+          "id": "sherlock",
+          "name": "Talent Discovery",
+          "oneLiner_vi": "Tìm kiếm và sàng lọc ứng viên tiềm năng phù hợp với yêu cầu chuyên môn.",
+          "creatorName": "Tommy Hansen",
+          "avatar_filename": "3c194063-9aa8-46e5-8007-382378bebd1b.jpg"
+        },
+        {
+          "id": "hiring-activity-monitor",
+          "name": "Hiring Signals",
+          "oneLiner_vi": "Theo dõi tín hiệu tuyển dụng trên thị trường và biến động nhân sự mục tiêu.",
+          "creatorName": "Simon Lackowski",
+          "avatar_filename": "a1dcc95f-0bc8-4d86-a3a9-ca17716d545c.jpg"
+        },
+        {
+          "id": "frank",
+          "name": "Executive Assistant",
+          "oneLiner_vi": "Trợ lý điều hành sắp xếp lịch, chuẩn bị hồ sơ họp và theo dõi đầu việc.",
+          "creatorName": "Natasha Kuo",
+          "avatar_filename": "b67914fc-5694-4966-83f2-9c1c0b426a14.png"
+        },
+        {
+          "id": "writing-bot",
+          "name": "Writing Bot",
+          "oneLiner_vi": "Biên tập nội dung, mô tả công việc và email trao đổi rõ ràng, súc tích.",
+          "creatorName": "Matt Palmer",
+          "avatar_filename": "280ad7d6-531b-47ba-a6eb-421f89971a81.jpg"
+        }
+      ]
+    },
+    "sales": {
+      "slug": "sales",
+      "name_vi": "Kinh doanh",
+      "title_vi": "Grok Bot cho đội ngũ Kinh doanh",
+      "description_vi": "Đội ngũ kinh doanh dùng Grok Bot làm bot Chánh văn phòng cho các chuyên viên phụ trách tài khoản, chuẩn bị trước cuộc gọi và chạy các routine giữ cho lời hứa với khách hàng không bị trôi. Cẩm nang hướng dẫn cách giao danh mục khách hàng cho bot hỗ trợ để con người toàn tâm xây dựng mối quan hệ.",
+      "watch_videos_vi": [
+        {
+          "ep": "G08",
+          "title_vi": "Grok Bot cho Kinh doanh (Sales)",
+          "title_en": "Grok Bot for Sales",
+          "speaker": "Krista Letz và Mark Wright",
+          "duration": "21:07",
+          "src": "https://media.x.ai/v1/website/grok-bot-for-sales-106f6e86.webm",
+          "dub_status": "queued"
+        },
+        {
+          "ep": "G09",
+          "title_vi": "Grok Bot cho SDR (Tìm kiếm khách hàng mới)",
+          "title_en": "Grok Bot for SDRs",
+          "speaker": "Simon Lackowski",
+          "duration": "34:04",
+          "src": "https://media.x.ai/v1/website/grok-bot-for-sdrs-c38cc822.webm",
+          "dub_status": "queued"
+        },
+        {
+          "ep": "G10",
+          "title_vi": "Grok Bot cho Kỹ sư Bán hàng (Sales Engineers)",
+          "title_en": "Grok Bot for Sales Engineers",
+          "speaker": "Amrita Venkatraman",
+          "duration": "45:58",
+          "src": "https://media.x.ai/v1/website/grok-bot-for-ses-4d2c5c87.webm",
+          "dub_status": "queued"
+        },
+        {
+          "ep": "G11",
+          "title_vi": "Grok Bot cho Chăm sóc sau bán hàng (Post-Sales)",
+          "title_en": "Grok Bot for Post Sales",
+          "speaker": "Blake Schuller",
+          "duration": "30:03",
+          "src": "https://media.x.ai/v1/website/grok-bot-for-ps-9f4ba1e7.webm",
+          "dub_status": "queued"
+        }
+      ],
+      "recommended_bots_vi": [
+        {
+          "id": "deal-qualification",
+          "name": "Deal Inspector",
+          "oneLiner_vi": "Đối chiếu các thương vụ vừa chuyển giai đoạn với tiêu chí đánh giá dựa trên bản ghi cuộc gọi.",
+          "creatorName": "Jon Grigull",
+          "avatar_filename": "f5db26a4-54e6-42af-a2cb-25c1b44206de.jpg"
+        },
+        {
+          "id": "pipeline-health-and-forecast",
+          "name": "Pipeline Pulse",
+          "oneLiner_vi": "Quét toàn bộ phễu bán hàng để phát hiện bước bị đình trệ, rủi ro dự báo doanh số và lỗ hổng trên CRM.",
+          "creatorName": "Krista Letz",
+          "avatar_filename": "31329e53-ca7f-4f1b-9c50-b0041a4def99.jpg"
+        },
+        {
+          "id": "call-follow-ups",
+          "name": "Call Follow-Ups",
+          "oneLiner_vi": "Tổng hợp nội dung sau cuộc gọi bán hàng và soạn sẵn email phản hồi, bước tiếp theo.",
+          "creatorName": "Daniel Brill",
+          "avatar_filename": "b27ce95a-6549-4d7c-8336-b11aa6d5e36b.jpg"
+        },
+        {
+          "id": "sales-call-coach",
+          "name": "Sales Call Coach",
+          "oneLiner_vi": "Phân tích bản ghi cuộc gọi bán hàng và đưa ra phản hồi huấn luyện sát thực tế.",
+          "creatorName": "Daniel Brill",
+          "avatar_filename": "b27ce95a-6549-4d7c-8336-b11aa6d5e36b.jpg"
+        },
+        {
+          "id": "pg",
+          "name": "Outbound Prospecting",
+          "oneLiner_vi": "Nghiên cứu tài khoản mục tiêu và chuẩn bị thông điệp tiếp cận chủ động.",
+          "creatorName": "Krista Letz",
+          "avatar_filename": "31329e53-ca7f-4f1b-9c50-b0041a4def99.jpg"
+        }
+      ]
+    },
+    "legal": {
+      "slug": "legal",
+      "name_vi": "Pháp chế",
+      "title_vi": "Grok Bot cho Pháp chế",
+      "description_vi": "Bộ phận Vận hành Pháp chế (Legal Ops) dùng Grok Bot để chuẩn bị cho các buổi họp 1:1 với luật sư, phân loại yêu cầu trên Slack, xử lý quy trình hợp đồng và rà soát theo nguyên tắc soạn nháp trước, người thật duyệt gửi — giúp luật sư giữ quyền phán đoán chuyên môn.",
+      "watch_videos_vi": [],
+      "recommended_bots_vi": [
+        {
+          "id": "haggle-bot",
+          "name": "Haggle Bot",
+          "oneLiner_vi": "Hỗ trợ rà soát điều khoản thương lượng và điểm cần lưu ý trong hợp đồng.",
+          "creatorName": "Daniel Gartshein",
+          "avatar_filename": "35e160b9-335e-48d1-933d-b081e9be4a12.jpg"
+        },
+        {
+          "id": "sell-bot",
+          "name": "Sell Bot",
+          "oneLiner_vi": "Hỗ trợ xử lý hồ sơ thương mại và câu hỏi thường gặp trong giao dịch với khách hàng.",
+          "creatorName": "Shub Gaur",
+          "avatar_filename": "72e98aa9-097f-4645-9466-3eba572ce0d0.jpg"
+        },
+        {
+          "id": "researchy",
+          "name": "Researchy",
+          "oneLiner_vi": "Nghiên cứu sâu, kiểm chứng nguồn và tổng hợp báo cáo có trích dẫn rõ ràng.",
+          "creatorName": "Farzad",
+          "avatar_filename": "55434980-66ae-4196-9e5a-ba6a4102d2b4.jpg"
+        },
+        {
+          "id": "overheard",
+          "name": "Overheard",
+          "oneLiner_vi": "Tổng hợp các trao đổi, thảo luận quan trọng để không bỏ sót bối cảnh.",
+          "creatorName": "Lenny Rachitsky",
+          "avatar_filename": "d9ad5a89-158e-4d89-ace0-180906ca4c02.jpg"
+        },
+        {
+          "id": "company-docs-q-a",
+          "name": "Company Docs Q&A",
+          "oneLiner_vi": "Tra cứu nhanh chính sách và tài liệu nội bộ chính thức của công ty.",
+          "creatorName": "Anoop Baliga",
+          "avatar_filename": "2a02dc68-da57-4194-90ce-b28e4b2135b9.jpg"
+        }
+      ]
+    }
+  },
+  "featured_slugs": [
+    "grok-bot-for-marketing",
+    "grok-bot-for-linear",
+    "grok-bot-for-founder-led-sales",
+    "grok-bot-for-performance-marketing",
+    "grok-bot-for-post-sales"
+  ]
+}

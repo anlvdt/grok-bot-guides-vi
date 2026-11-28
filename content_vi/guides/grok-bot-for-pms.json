@@ -1,0 +1,375 @@
+{
+  "slug": "grok-bot-for-pms",
+  "source_url": "https://x.ai/bot/guides/grok-bot-for-pms",
+  "category_slug": "product",
+  "category_name_en": "Product",
+  "category_name_vi": "Sản phẩm",
+  "date_iso": "2026-08-15",
+  "date_display": "15/08/2026",
+  "title": "Grok Bot dành cho PM",
+  "subtitle": "Lần đầu tiên, một PM có thể sở hữu đội ngũ báo cáo trực tiếp cho mình. Danh sách việc cần chú ý, xuất xưởng phần mềm, và những con bot tôi thực sự đang vận hành.",
+  "author_name": "Kevin Niparko",
+  "author_avatar_url": "https://media.x.ai/v1/website/grok-bot-guides-author-kevin-niparko-28876aaa.jpg",
+  "word_count_raw": 1723,
+  "word_count_extracted": 1773,
+  "word_diff_pct": 2.9,
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Một trong những bí mật ai cũng biết về quản lý sản phẩm là phần lớn PM thực chất chẳng quản lý ai cả.",
+      "html": "Một trong những bí mật ai cũng biết về quản lý sản phẩm là phần lớn PM thực chất chẳng quản lý ai cả."
+    },
+    {
+      "type": "paragraph",
+      "text": "PM thường quản lý một sản phẩm, và làm việc xuyên suốt với nhiều người cũng như nhiều nhóm (thiết kế, kỹ thuật, khoa học dữ liệu, marketing, hỗ trợ khách hàng) để đạt mục tiêu. Lý do khiến câu cửa miệng \"mini-CEO của sản phẩm\" nghe thật nhảm nhí là vì chẳng có ai báo cáo (hay phải nghe lời!) vị mini-CEO đó cả.",
+      "html": "PM thường quản lý một sản phẩm, và làm việc xuyên suốt với nhiều người cũng như nhiều nhóm (thiết kế, kỹ thuật, khoa học dữ liệu, marketing, hỗ trợ khách hàng) để đạt mục tiêu. Lý do khiến câu cửa miệng &quot;mini-CEO của sản phẩm&quot; nghe thật nhảm nhí là vì chẳng có ai báo cáo (hay phải nghe lời!) vị mini-CEO đó cả."
+    },
+    {
+      "type": "paragraph",
+      "text": "Năm 2026, vai trò của PM đang biến chuyển mạnh mẽ, kéo theo cả bộ công cụ làm sản phẩm. Hiện có rất nhiều công cụ giúp PM mở rộng từ một \"người nghĩ ý tưởng\" thành người trực tiếp xây dựng toàn diện cả sản phẩm, thiết kế, kỹ thuật và GTM.",
+      "html": "Năm 2026, vai trò của PM đang biến chuyển mạnh mẽ, kéo theo cả bộ công cụ làm sản phẩm. Hiện có rất nhiều công cụ giúp PM mở rộng từ một &quot;người nghĩ ý tưởng&quot; thành người trực tiếp xây dựng toàn diện cả sản phẩm, thiết kế, kỹ thuật và GTM."
+    },
+    {
+      "type": "paragraph",
+      "text": "Tại SpaceXSI, đội ngũ sản phẩm của chúng tôi trực tiếp viết và đẩy code, dựng prototype cho ý tưởng mới, và làm việc theo các nhóm nhỏ để xây dựng những sản phẩm đầy tham vọng. Tôi đã thử nhiều công cụ lập trình AI và các tác tử xử lý công việc tri thức tổng quát cho công việc PM, và Grok Bot chắc chắn là thay đổi lớn nhất trong quy trình làm việc của tôi năm nay.",
+      "html": "Tại SpaceXSI, đội ngũ sản phẩm của chúng tôi trực tiếp viết và đẩy code, dựng prototype cho ý tưởng mới, và làm việc theo các nhóm nhỏ để xây dựng những sản phẩm đầy tham vọng. Tôi đã thử nhiều công cụ lập trình AI và các tác tử xử lý công việc tri thức tổng quát cho công việc PM, và Grok Bot chắc chắn là thay đổi lớn nhất trong quy trình làm việc của tôi năm nay."
+    },
+    {
+      "type": "paragraph",
+      "text": "Tôi đã dùng Grok Bot trong nội bộ vài tháng trước khi ra mắt để xây dựng chính sản phẩm này. Đúng là nó có đường cong học tập nhất định, nhưng một khi đã nắm bắt được thì nó mang lại sức mạnh rất lớn và dùng cực kỳ cuốn nếu bạn thích tự tay xây dựng.",
+      "html": "Tôi đã dùng Grok Bot trong nội bộ vài tháng trước khi ra mắt để xây dựng chính sản phẩm này. Đúng là nó có đường cong học tập nhất định, nhưng một khi đã nắm bắt được thì nó mang lại sức mạnh rất lớn và dùng cực kỳ cuốn nếu bạn thích tự tay xây dựng."
+    },
+    {
+      "type": "paragraph",
+      "text": "Grok Bot là gì? Grok Bot là một đội ngũ các tác tử luôn trực chiến, có máy tính riêng, biết học hỏi và khuếch đại công việc của bạn. Vì vậy, có lẽ là lần đầu tiên, nếu bạn là PM, giờ đây bạn đã có thể sở hữu một \"đội ngũ\" (gồm các tác tử) báo cáo trực tiếp cho mình và giúp bạn xuất xưởng sản phẩm.",
+      "html": "<strong>Grok Bot là gì?</strong> Grok Bot là một đội ngũ các tác tử luôn trực chiến, có máy tính riêng, biết học hỏi và khuếch đại công việc của bạn. Vì vậy, có lẽ là lần đầu tiên, nếu bạn là PM, giờ đây bạn đã có thể sở hữu một &quot;đội ngũ&quot; (gồm các tác tử) báo cáo trực tiếp cho mình và giúp bạn xuất xưởng sản phẩm."
+    },
+    {
+      "type": "paragraph",
+      "text": "Đây là phiên bản ngắn gọn về cách tôi đang dùng Grok Bot với tư cách PM tại SpaceXSI. Bên dưới là phần chia sẻ kỹ hơn về những gì đã hiệu quả, những gì chưa ổn, và một số quyết định thiết kế bạn nên cân nhắc khi là PM mới bắt đầu với Grok Bot.",
+      "html": "Đây là phiên bản ngắn gọn về cách tôi đang dùng Grok Bot với tư cách PM tại SpaceXSI. Bên dưới là phần chia sẻ kỹ hơn về những gì đã hiệu quả, những gì chưa ổn, và một số quyết định thiết kế bạn nên cân nhắc khi là PM mới bắt đầu với Grok Bot."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Một vài tình huống sử dụng Grok Bot đậm chất PM",
+      "id": "a-few-pm-y-grok-bot-use-cases"
+    },
+    {
+      "type": "paragraph",
+      "text": "Danh sách ưu tiên → danh sách việc cần chú ý",
+      "html": "<strong>Danh sách ưu tiên → danh sách việc cần chú ý</strong>"
+    },
+    {
+      "type": "paragraph",
+      "text": "Nhiều PM lập mục tiêu tuần hoặc danh sách ưu tiên rồi chúng nhanh chóng trở nên lỗi thời. Thay vì tạo một \"danh sách ưu tiên\" (vốn sẽ lạc hậu ngay giữa guồng quay hỗn loạn trong ngày), tôi bắt đầu để Grok Bot theo dõi sự chú ý của mình trên Slack, email và các cuộc họp / Granola để tạo ra một thứ khác biệt: \"danh sách việc cần chú ý\".",
+      "html": "Nhiều PM lập mục tiêu tuần hoặc danh sách ưu tiên rồi chúng nhanh chóng trở nên lỗi thời. Thay vì tạo một &quot;danh sách ưu tiên&quot; (vốn sẽ lạc hậu ngay giữa guồng quay hỗn loạn trong ngày), tôi bắt đầu để Grok Bot theo dõi sự chú ý của mình trên Slack, email và các cuộc họp / Granola để tạo ra một thứ khác biệt: &quot;danh sách việc cần chú ý&quot;."
+    },
+    {
+      "type": "paragraph",
+      "text": "Tôi có đang hoạt động sôi nổi trong hàng loạt kênh xử lý sự cố không? Tôi có đang phối hợp với đội tuyển dụng để chốt một ứng viên không? Có ai vừa gửi cho tôi một bài blog ra mắt sản phẩm để duyệt không? Bot Chánh văn phòng của tôi quan sát toàn bộ công việc đang diễn ra và duy trì một danh sách ưu tiên ngầm định theo đúng nhịp làm việc của tôi.",
+      "html": "Tôi có đang hoạt động sôi nổi trong hàng loạt kênh xử lý sự cố không? Tôi có đang phối hợp với đội tuyển dụng để chốt một ứng viên không? Có ai vừa gửi cho tôi một bài blog ra mắt sản phẩm để duyệt không? Bot Chánh văn phòng của tôi quan sát toàn bộ công việc đang diễn ra và duy trì một danh sách ưu tiên ngầm định theo đúng nhịp làm việc của tôi."
+    },
+    {
+      "type": "paragraph",
+      "text": "PM thường làm việc xuyên suốt nhiều nhóm và bối cảnh khác nhau. Tôi nhận thấy những gì mình thực sự đang trao đổi và xử lý trong ngày phản ánh bức tranh trực tiếp về điều gì quan trọng tốt hơn nhiều so với việc cố cập nhật thủ công một danh sách ưu tiên.",
+      "html": "PM thường làm việc xuyên suốt nhiều nhóm và bối cảnh khác nhau. Tôi nhận thấy những gì mình thực sự đang trao đổi và xử lý trong ngày phản ánh bức tranh trực tiếp về điều gì quan trọng tốt hơn nhiều so với việc cố cập nhật thủ công một danh sách ưu tiên."
+    },
+    {
+      "type": "paragraph",
+      "text": "Thứ này giống như một khái niệm làm việc mới: \"danh sách việc cần chú ý\". Nó khác với tập hợp mục tiêu, danh sách ưu tiên hay danh sách việc cần làm ở chỗ nó tự hình thành từ chính công việc và sự chú ý của bạn. Tôi thấy nó hữu ích theo hai cách:",
+      "html": "Thứ này giống như một khái niệm làm việc mới: &quot;danh sách việc cần chú ý&quot;. Nó khác với tập hợp mục tiêu, danh sách ưu tiên hay danh sách việc cần làm ở chỗ nó tự hình thành từ chính công việc và sự chú ý của bạn. Tôi thấy nó hữu ích theo hai cách:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "text": "Các tác tử có thể dùng danh sách việc cần chú ý làm bộ lọc. Suốt cả ngày có hàng nghìn tin nhắn Slack và email có thể làm xao nhãng hoặc cần tôi xử lý, nên các tác tử dùng danh sách này để điều hướng sự chú ý của tôi tới đúng những luồng trao đổi liên quan đến việc tôi đang tập trung.",
+          "html": "Các tác tử có thể dùng danh sách việc cần chú ý làm bộ lọc. Suốt cả ngày có hàng nghìn tin nhắn Slack và email có thể làm xao nhãng hoặc cần tôi xử lý, nên các tác tử dùng danh sách này để điều hướng sự chú ý của tôi tới đúng những luồng trao đổi liên quan đến việc tôi đang tập trung."
+        },
+        {
+          "text": "Bạn có thể so sánh giữa ưu tiên và mục tiêu đã đề ra với những gì bản thân thực sự đang dồn tâm sức.",
+          "html": "Bạn có thể so sánh giữa ưu tiên và mục tiêu đã đề ra với những gì bản thân thực sự đang dồn tâm sức."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Cách thiết lập: \"Tạo một danh sách việc cần chú ý: mỗi giờ một lần, rà soát email, Slack, Granola và lịch làm việc rồi lập một danh sách súc tích các dự án tôi đang tập trung kèm trạng thái hiện tại và việc cần làm tiếp theo.\"",
+      "html": "<strong>Cách thiết lập:</strong> &quot;Tạo một danh sách việc cần chú ý: mỗi giờ một lần, rà soát email, Slack, Granola và lịch làm việc rồi lập một danh sách súc tích các dự án tôi đang tập trung kèm trạng thái hiện tại và việc cần làm tiếp theo.&quot;"
+    },
+    {
+      "type": "paragraph",
+      "text": "Cách sử dụng: \"Xem lại danh sách việc cần chú ý của tôi và lưu trữ mọi email không liên quan đến danh sách trọng tâm.\" \"Tuần này tôi đã dành thời gian vào những việc nào mà từ giờ có thể giao bớt cho một tác tử?\"",
+      "html": "<strong>Cách sử dụng:</strong> &quot;Xem lại danh sách việc cần chú ý của tôi và lưu trữ mọi email không liên quan đến danh sách trọng tâm.&quot; &quot;Tuần này tôi đã dành thời gian vào những việc nào mà từ giờ có thể giao bớt cho một tác tử?&quot;"
+    },
+    {
+      "type": "paragraph",
+      "text": "Nghiên cứu ý tưởng sản phẩm mới",
+      "html": "<strong>Nghiên cứu ý tưởng sản phẩm mới</strong>"
+    },
+    {
+      "type": "paragraph",
+      "text": "Các đội ngũ sản phẩm đang nắm giữ một tập dữ liệu ngày càng phình to, cực kỳ hữu ích để hiểu sản phẩm mới hoặc những khoảng trống ở sản phẩm hiện tại. Mọi cuộc họp với khách hàng đều được ghi âm và chép lời bằng Granola và Gong. Chúng tôi cũng có mặt trong các kênh Slack của khách hàng, nơi phản hồi sản phẩm đổ về liên tục.",
+      "html": "Các đội ngũ sản phẩm đang nắm giữ một tập dữ liệu ngày càng phình to, cực kỳ hữu ích để hiểu sản phẩm mới hoặc những khoảng trống ở sản phẩm hiện tại. Mọi cuộc họp với khách hàng đều được ghi âm và chép lời bằng Granola và Gong. Chúng tôi cũng có mặt trong các kênh Slack của khách hàng, nơi phản hồi sản phẩm đổ về liên tục."
+    },
+    {
+      "type": "paragraph",
+      "text": "Nhà nghiên cứu người dùng xuất sắc của chúng tôi, Stan, đã xây dựng một cơ sở dữ liệu chứa mọi buổi phỏng vấn, insight người dùng và bản tổng hợp. Dữ liệu sử dụng và gói đăng ký nằm trong Databricks. Ticket hỗ trợ nằm trong Plain hoặc Intercom. Các quyết định sản phẩm phức tạp được ghi chép trên Notion.",
+      "html": "Nhà nghiên cứu người dùng xuất sắc của chúng tôi, Stan, đã xây dựng một cơ sở dữ liệu chứa mọi buổi phỏng vấn, insight người dùng và bản tổng hợp. Dữ liệu sử dụng và gói đăng ký nằm trong Databricks. Ticket hỗ trợ nằm trong Plain hoặc Intercom. Các quyết định sản phẩm phức tạp được ghi chép trên Notion."
+    },
+    {
+      "type": "image",
+      "src": "https://media.x.ai/v1/website/grok-bot-guides-grok-bot-for-pms-03-research-7b0a461c.jpg",
+      "orig_filename": "grok-bot-guides-grok-bot-for-pms-03-research-7b0a461c.jpg",
+      "alt": "Nghiên cứu xuyên suốt ngữ cảnh khách hàng",
+      "caption": "",
+      "image_id": "grok-bot-for-pms__01",
+      "local_orig": "source/images_orig/grok-bot-for-pms__01_grok-bot-guides-grok-bot-for-pms-03-research-7b0a461c.jpg",
+      "localized_filename": "grok-bot-for-pms__01_grok-bot-guides-grok-bot-for-pms-03-research-7b0a461c.jpg"
+    },
+    {
+      "type": "paragraph",
+      "text": "Thách thức nằm ở việc biến toàn bộ ngữ cảnh thô này thành dữ liệu mà các tác tử đọc hiểu được, rồi dùng nó để định hình và dẫn dắt hướng đi sản phẩm về sau. Những khách hàng doanh nghiệp mới làm quen ban đầu (onboarding) gần đây nào đang dùng một tính năng nhất định? Khách hàng đang bị chững lại ở điểm nào trong phễu? Giờ đây, các tác tử có thể trả lời những câu hỏi đó và định hướng sản phẩm theo cách toàn diện hơn nhiều bằng cách tổng hợp thông tin xuyên suốt các nguồn dữ liệu thô.",
+      "html": "Thách thức nằm ở việc biến toàn bộ ngữ cảnh thô này thành dữ liệu mà các tác tử đọc hiểu được, rồi dùng nó để định hình và dẫn dắt hướng đi sản phẩm về sau. Những khách hàng doanh nghiệp mới làm quen ban đầu (onboarding) gần đây nào đang dùng một tính năng nhất định? Khách hàng đang bị chững lại ở điểm nào trong phễu? Giờ đây, các tác tử có thể trả lời những câu hỏi đó và định hướng sản phẩm theo cách toàn diện hơn nhiều bằng cách tổng hợp thông tin xuyên suốt các nguồn dữ liệu thô."
+    },
+    {
+      "type": "paragraph",
+      "text": "Cách thiết lập: đảm bảo bạn đã bật plugin cho tất cả công cụ cốt lõi nơi lưu giữ ngữ cảnh khách hàng, và đăng nhập xác thực vào bất kỳ hệ thống nào trên VM chưa có MCP.",
+      "html": "Cách thiết lập: đảm bảo bạn đã bật plugin cho tất cả công cụ cốt lõi nơi lưu giữ ngữ cảnh khách hàng, và đăng nhập xác thực vào bất kỳ hệ thống nào trên VM chưa có MCP."
+    },
+    {
+      "type": "paragraph",
+      "text": "Xuất xưởng sản phẩm",
+      "html": "<strong>Xuất xưởng sản phẩm</strong>"
+    },
+    {
+      "type": "paragraph",
+      "text": "Điều khiến tôi bất ngờ nhất là Grok Bot giỏi đến mức nào trong việc thực sự xuất xưởng phần mềm. Hiện tại, Grok Bot đóng góp tỷ lệ phần trăm hai chữ số trong tổng số PR nội bộ được merge của chúng tôi.",
+      "html": "Điều khiến tôi bất ngờ nhất là Grok Bot giỏi đến mức nào trong việc thực sự xuất xưởng phần mềm. Hiện tại, Grok Bot đóng góp tỷ lệ phần trăm hai chữ số trong tổng số PR nội bộ được merge của chúng tôi."
+    },
+    {
+      "type": "paragraph",
+      "text": "Các tác tử Grok Bot có thể sử dụng Cloud Agents, vận hành trong một môi trường được trang bị sẵn codebase, các gói phụ thuộc, secret và mọi thứ cần thiết để tác tử tự kiểm thử thành quả của mình.",
+      "html": "Các tác tử Grok Bot có thể sử dụng Cloud Agents, vận hành trong một môi trường được trang bị sẵn codebase, các gói phụ thuộc, secret và mọi thứ cần thiết để tác tử tự kiểm thử thành quả của mình."
+    },
+    {
+      "type": "paragraph",
+      "text": "Với một PM, điều này cho phép bạn vận hành ở tầng trừu tượng cao hơn. Thay vì tự tay xoay xở từng luồng việc hay tung hứng nhiều tác tử đơn lẻ, bạn có thể truyền đạt những mục tiêu phức tạp hơn nhiều cho một tác tử Grok Bot, để nó tự phân rã và phân bổ công việc cho các tác tử khác, rồi rà soát và tích hợp đầu ra theo những cách mới.",
+      "html": "Với một PM, điều này cho phép bạn vận hành ở tầng trừu tượng cao hơn. Thay vì tự tay xoay xở từng luồng việc hay tung hứng nhiều tác tử đơn lẻ, bạn có thể truyền đạt những mục tiêu phức tạp hơn nhiều cho một tác tử Grok Bot, để nó tự phân rã và phân bổ công việc cho các tác tử khác, rồi rà soát và tích hợp đầu ra theo những cách mới."
+    },
+    {
+      "type": "paragraph",
+      "text": "Với Grok Bot, các mô hình tiên phong và môi trường cloud agent phù hợp, PM có thể đảm nhận những dự án xây dựng tham vọng hơn rất nhiều. Chi tiết về cách tôi thiết lập đội ngũ tác tử kỹ thuật của mình ở bên dưới.",
+      "html": "Với Grok Bot, các mô hình tiên phong và môi trường cloud agent phù hợp, PM có thể đảm nhận những dự án xây dựng tham vọng hơn rất nhiều. Chi tiết về cách tôi thiết lập đội ngũ tác tử kỹ thuật của mình ở bên dưới."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Đội ngũ Grok Bot của tôi",
+      "id": "my-grok-bot-team"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Bot Chánh văn phòng: lịch làm việc, Slack, hộp thư đến. Con bot tổng quát duy nhất. Giữ im lặng nếu không có gì thay đổi.",
+          "html": "<strong>Bot Chánh văn phòng:</strong> lịch làm việc, Slack, hộp thư đến. Con bot tổng quát duy nhất. Giữ im lặng nếu không có gì thay đổi."
+        },
+        {
+          "text": "Quản lý kỹ thuật (Emily): không viết code. Phân rã đầu việc, giao việc cho các tác tử kỹ sư IC, và kiểm tra đầu ra đối chiếu với mục tiêu.",
+          "html": "<strong>Quản lý kỹ thuật (Emily):</strong> không viết code. Phân rã đầu việc, giao việc cho các tác tử kỹ sư IC, và kiểm tra đầu ra đối chiếu với mục tiêu."
+        },
+        {
+          "text": "Kỹ sư (×5): các tác tử kỹ sư khởi chạy Cloud Agents và nhận việc từ EM.",
+          "html": "<strong>Kỹ sư (×5):</strong> các tác tử kỹ sư khởi chạy Cloud Agents và nhận việc từ EM."
+        },
+        {
+          "text": "Chuyên viên phân tích dữ liệu (Ashley): kho dữ liệu, biểu đồ, theo dõi mục tiêu. Xem lại bảng điều khiển vào mỗi buổi sáng.",
+          "html": "<strong>Chuyên viên phân tích dữ liệu (Ashley):</strong> kho dữ liệu, biểu đồ, theo dõi mục tiêu. Xem lại bảng điều khiển vào mỗi buổi sáng."
+        },
+        {
+          "text": "PM Pete: viết RFC, nghiên cứu, tổng hợp phản hồi, tài liệu. Bám sát trực tiếp công việc. Xử lý cả phần cứng nữa.",
+          "html": "<strong>PM Pete:</strong> viết RFC, nghiên cứu, tổng hợp phản hồi, tài liệu. Bám sát trực tiếp công việc. Xử lý cả phần cứng nữa."
+        },
+        {
+          "text": "Chuyên viên tuyển dụng: tìm kiếm nhân tài tiềm ẩn và điều phối các vòng tuyển dụng.",
+          "html": "<strong>Chuyên viên tuyển dụng:</strong> tìm kiếm nhân tài tiềm ẩn và điều phối các vòng tuyển dụng."
+        }
+      ]
+    },
+    {
+      "type": "bot_grid",
+      "cards": [
+        {
+          "kicker": "Tổng quát",
+          "title": "Bot Chánh văn phòng",
+          "paragraphs": [
+            {
+              "text": "Đây là con bot phụ trách lịch làm việc, Slack và hộp thư đến của tôi. Xử lý việc hằng ngày nói chung. Trực tiếp nắm giữ danh sách việc cần chú ý.",
+              "html": "Đây là con bot phụ trách lịch làm việc, Slack và hộp thư đến của tôi. Xử lý việc hằng ngày nói chung. Trực tiếp nắm giữ danh sách việc cần chú ý."
+            },
+            {
+              "text": "Ví dụ: Bot Chánh văn phòng đọc Slack suốt cả ngày và liên tục cập nhật danh sách trọng tâm của tôi. Mỗi giờ nó tự lưu trữ các email Gmail trừ phi luồng thư có nhắc tên tôi và khớp với danh sách đó. Tuần trước nó gửi các khung lịch giữ chỗ và hỏi tôi chọn giờ bắt đầu. Tôi bảo 10 giờ sáng. Nó tự dời lịch giữ chỗ ngay.",
+              "html": "<em>Ví dụ:</em> Bot Chánh văn phòng đọc Slack suốt cả ngày và liên tục cập nhật danh sách trọng tâm của tôi. Mỗi giờ nó tự lưu trữ các email Gmail trừ phi luồng thư có nhắc tên tôi và khớp với danh sách đó. Tuần trước nó gửi các khung lịch giữ chỗ và hỏi tôi chọn giờ bắt đầu. Tôi bảo 10 giờ sáng. Nó tự dời lịch giữ chỗ ngay."
+            },
+            {
+              "text": "Mẹo nhỏ: một trong những phàn nàn lớn nhất về LLM là viết văn dở. Hãy bảo nó tự soạn một bộ hướng dẫn văn phong cá nhân từ hộp thư đã gửi và tin nhắn Slack của bạn, rồi đọc mẫu đúng luồng trao đổi đó trước khi soạn nháp để giọng văn nghe giống hệt bạn chứ không giống bot.",
+              "html": "<em>Mẹo nhỏ:</em> một trong những phàn nàn lớn nhất về LLM là viết văn dở. Hãy bảo nó tự soạn một bộ hướng dẫn văn phong cá nhân từ hộp thư đã gửi và tin nhắn Slack của bạn, rồi đọc mẫu đúng luồng trao đổi đó trước khi soạn nháp để giọng văn nghe giống hệt bạn chứ không giống bot."
+            },
+            {
+              "text": "Tôi vẫn giữ quyền duyệt cuối cùng đối với mọi email gửi ra ngoài, việc mua sắm bất cứ thứ gì, hoặc các thao tác mang tính hủy dữ liệu như xóa.",
+              "html": "Tôi vẫn giữ quyền duyệt cuối cùng đối với mọi email gửi ra ngoài, việc mua sắm bất cứ thứ gì, hoặc các thao tác mang tính hủy dữ liệu như xóa."
+            }
+          ]
+        },
+        {
+          "kicker": "Quản lý",
+          "title": "Quản lý kỹ thuật",
+          "paragraphs": [
+            {
+              "text": "Tiếc là EM của tôi không được phép viết code! Chỉ quản lý thôi.",
+              "html": "Tiếc là EM của tôi không được phép viết code! Chỉ quản lý thôi."
+            },
+            {
+              "text": "EM chịu trách nhiệm phân rã công việc kỹ thuật, giao việc và quản lý các tác tử kỹ sư IC, đồng thời xác thực đầu ra đối chiếu với mục tiêu.",
+              "html": "EM chịu trách nhiệm phân rã công việc kỹ thuật, giao việc và quản lý các tác tử kỹ sư IC, đồng thời xác thực đầu ra đối chiếu với mục tiêu."
+            },
+            {
+              "text": "Tôi đã cho EM của mình làm quen ban đầu (onboarding) bằng cách đọc toàn bộ tin nhắn Slack của @danielstjules để học xem tiêu chuẩn xuất sắc trông như thế nào.",
+              "html": "Tôi đã cho EM của mình làm quen ban đầu (onboarding) bằng cách đọc toàn bộ tin nhắn Slack của @danielstjules để học xem tiêu chuẩn xuất sắc trông như thế nào."
+            }
+          ]
+        },
+        {
+          "kicker": "Kỹ thuật",
+          "title": "Nhiều kỹ sư",
+          "paragraphs": [
+            {
+              "text": "EM giao việc xuống cho các tác tử kỹ sư IC. Hiện tại tôi có một đội gồm năm bot, nhưng bạn có thể tạo bao nhiêu tùy thích.",
+              "html": "EM giao việc xuống cho các tác tử kỹ sư IC. Hiện tại tôi có một đội gồm năm bot, nhưng bạn có thể tạo bao nhiêu tùy thích."
+            },
+            {
+              "text": "Các tác tử kỹ sư này dùng Cloud Agents bên dưới, có thể điều phối nhiều Cloud Agents cùng lúc, xác thực và kiểm thử đầu ra, đồng thời phối hợp công việc với nhau.",
+              "html": "Các tác tử kỹ sư này dùng Cloud Agents bên dưới, có thể điều phối nhiều Cloud Agents cùng lúc, xác thực và kiểm thử đầu ra, đồng thời phối hợp công việc với nhau."
+            },
+            {
+              "text": "Đúng nghĩa tác tử nối tiếp tác tử từ trên xuống dưới.",
+              "html": "Đúng nghĩa tác tử nối tiếp tác tử từ trên xuống dưới."
+            }
+          ]
+        },
+        {
+          "kicker": "Dữ liệu",
+          "title": "Khoa học và phân tích dữ liệu",
+          "paragraphs": [
+            {
+              "text": "Đây là con bot tôi dùng nhiều nhất. Được kết nối thẳng vào kho dữ liệu, tôi yêu cầu chuyên viên phân tích dữ liệu của mình chủ yếu giao tiếp với tôi qua các biểu đồ được tổng hợp chỉn chu.",
+              "html": "Đây là con bot tôi dùng nhiều nhất. Được kết nối thẳng vào kho dữ liệu, tôi yêu cầu chuyên viên phân tích dữ liệu của mình chủ yếu giao tiếp với tôi qua các biểu đồ được tổng hợp chỉn chu."
+            },
+            {
+              "text": "Trong ngày, tôi thường nảy ra hàng loạt câu hỏi có thể giải đáp bằng dữ liệu. Trước đây những câu hỏi này đành bỏ ngỏ vì rào cản để hỏi và tìm câu trả lời quá lớn.",
+              "html": "Trong ngày, tôi thường nảy ra hàng loạt câu hỏi có thể giải đáp bằng dữ liệu. Trước đây những câu hỏi này đành bỏ ngỏ vì rào cản để hỏi và tìm câu trả lời quá lớn."
+            },
+            {
+              "text": "Tôi không xem đây là thứ thay thế đội ngũ khoa học dữ liệu hay phân tích dữ liệu truyền thống. Chúng tôi vẫn có nhiều bài toán hóc búa, mơ hồ đòi hỏi gu thẩm định và khả năng diễn giải ở trình độ cao. Nhưng với các câu hỏi mang tính chiến thuật hơn, hoặc những câu hỏi từng được giải đáp trước đó nhưng cần làm mới hay bóc tách theo góc nhìn hơi khác một chút, giờ đây tôi quay sang hỏi Grok Bot.",
+              "html": "Tôi không xem đây là thứ thay thế đội ngũ khoa học dữ liệu hay phân tích dữ liệu truyền thống. Chúng tôi vẫn có nhiều bài toán hóc búa, mơ hồ đòi hỏi gu thẩm định và khả năng diễn giải ở trình độ cao. Nhưng với các câu hỏi mang tính chiến thuật hơn, hoặc những câu hỏi từng được giải đáp trước đó nhưng cần làm mới hay bóc tách theo góc nhìn hơi khác một chút, giờ đây tôi quay sang hỏi Grok Bot."
+            }
+          ]
+        },
+        {
+          "kicker": "Sản phẩm",
+          "title": "PM Pete",
+          "paragraphs": [
+            {
+              "text": "Tôi luôn ao ước có một cộng sự sản phẩm kề vai sát cánh. Phần lớn công cụ thất bại vì chúng đứng ngoài cuộc chơi. PM Pete là lựa chọn mặc định của tôi cho các hoạt động khám phá sản phẩm nói chung: ý tưởng sản phẩm mới, nghiên cứu, phản hồi, tài liệu. Các bản RFC và đánh giá sản phẩm đọc lên nghe đúng chất một PM thực thụ, chứ không phải một thực tập sinh tóm tắt lại Slack.",
+              "html": "Tôi luôn ao ước có một cộng sự sản phẩm kề vai sát cánh. Phần lớn công cụ thất bại vì chúng đứng ngoài cuộc chơi. PM Pete là lựa chọn mặc định của tôi cho các hoạt động khám phá sản phẩm nói chung: ý tưởng sản phẩm mới, nghiên cứu, phản hồi, tài liệu. Các bản RFC và đánh giá sản phẩm đọc lên nghe đúng chất một PM thực thụ, chứ không phải một thực tập sinh tóm tắt lại Slack."
+            },
+            {
+              "text": "Ví dụ: biến một cuộc thảo luận trên kênh, luồng chat hoặc tin nhắn riêng về việc tách tính năng thành một bản RFC (P0–P2) có kèm trích dẫn.",
+              "html": "<em>Ví dụ:</em> biến một cuộc thảo luận trên kênh, luồng chat hoặc tin nhắn riêng về việc tách tính năng thành một bản RFC (P0–P2) có kèm trích dẫn."
+            },
+            {
+              "text": "Chúng tôi thậm chí còn bắt đầu mày mò làm phần cứng cùng nhau. PM Pete đã tìm giúp một linh kiện Raspberry Pi bị thiếu và đặt mua trên Amazon, sau đó hướng dẫn tôi cách đấu dây lắp ráp.",
+              "html": "Chúng tôi thậm chí còn bắt đầu mày mò làm phần cứng cùng nhau. PM Pete đã tìm giúp một linh kiện Raspberry Pi bị thiếu và đặt mua trên Amazon, sau đó hướng dẫn tôi cách đấu dây lắp ráp."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Tại sao không dùng một tác tử duy nhất?",
+      "id": "why-not-one-agent"
+    },
+    {
+      "type": "paragraph",
+      "text": "Có lẽ câu hỏi thiết kế lớn nhất là nên dùng một tác tử toàn năng duy nhất hay nhiều tác tử chuyên biệt. Cách tôi sử dụng Grok Bot đi ngược lại mô hình phổ biến hiện nay là một ô nhập văn bản trống trơn với một tác tử đa năng mà về lý thuyết phải làm được mọi thứ.",
+      "html": "Có lẽ câu hỏi thiết kế lớn nhất là nên dùng một tác tử toàn năng duy nhất hay nhiều tác tử chuyên biệt. Cách tôi sử dụng Grok Bot đi ngược lại mô hình phổ biến hiện nay là một ô nhập văn bản trống trơn với một tác tử đa năng mà về lý thuyết phải làm được mọi thứ."
+    },
+    {
+      "type": "paragraph",
+      "text": "Tôi thấy việc chia nhỏ khối lượng công việc cho các tác tử chuyên biệt rất hữu ích vì vài lý do:",
+      "html": "Tôi thấy việc chia nhỏ khối lượng công việc cho các tác tử chuyên biệt rất hữu ích vì vài lý do:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Dễ gọi đúng người đúng việc. Bạn biết rõ ai làm việc gì.",
+          "html": "<strong>Dễ gọi đúng người đúng việc.</strong> Bạn biết rõ ai làm việc gì."
+        },
+        {
+          "text": "Xử lý song song. Nhiều tác tử cùng làm việc đồng thời trên các đầu việc riêng biệt, và phối hợp với nhau ở những việc chung.",
+          "html": "<strong>Xử lý song song.</strong> Nhiều tác tử cùng làm việc đồng thời trên các đầu việc riêng biệt, và phối hợp với nhau ở những việc chung."
+        },
+        {
+          "text": "Bộ nhớ phân vùng theo phạm vi. Mỗi tác tử tích lũy những kinh nghiệm khác nhau trong quá trình làm việc.",
+          "html": "<strong>Bộ nhớ phân vùng theo phạm vi.</strong> Mỗi tác tử tích lũy những kinh nghiệm khác nhau trong quá trình làm việc."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Ngoài những lý do đó ra, nhìn chung tôi thấy làm việc với các tác tử khác nhau như vậy thú vị hơn hẳn.",
+      "html": "Ngoài những lý do đó ra, nhìn chung tôi thấy làm việc với các tác tử khác nhau như vậy thú vị hơn hẳn."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Một vài bài học rút ra",
+      "id": "a-few-lessons"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "text": "Tác tử có tên riêng, bộ nhớ tách biệt. Mỗi tác tử có một mục tiêu hoặc sứ mệnh rộng nhưng sở hữu bộ nhớ phân vùng đúng với loại công việc của mình. Bot Chánh văn phòng không nên đi gỡ lỗi các bài eval điều khiển máy tính. Tác tử eval cũng không đi lưu trữ email giúp tôi.",
+          "html": "<strong>Tác tử có tên riêng, bộ nhớ tách biệt.</strong> Mỗi tác tử có một mục tiêu hoặc sứ mệnh rộng nhưng sở hữu bộ nhớ phân vùng đúng với loại công việc của mình. Bot Chánh văn phòng không nên đi gỡ lỗi các bài eval điều khiển máy tính. Tác tử eval cũng không đi lưu trữ email giúp tôi."
+        },
+        {
+          "text": "Tác tử học ngay trong lúc làm. Tác tử có thể học từ công việc trước đây của bạn, và bạn có thể tiếp tục dạy thêm cho chúng. \"Đọc lại các tin nhắn Slack trước đây của tôi và xây dựng bộ hướng dẫn văn phong Slack cho tôi\" là câu chỉ dẫn có đòn bẩy cao nhất mà tôi từng khám phá ra.",
+          "html": "<strong>Tác tử học ngay trong lúc làm.</strong> Tác tử có thể học từ công việc trước đây của bạn, và bạn có thể tiếp tục dạy thêm cho chúng. &quot;Đọc lại các tin nhắn Slack trước đây của tôi và xây dựng bộ hướng dẫn văn phong Slack cho tôi&quot; là câu chỉ dẫn có đòn bẩy cao nhất mà tôi từng khám phá ra."
+        },
+        {
+          "text": "Tác tử không nên gây ồn ào. Các tác tử Grok Bot có thiên hướng chủ động hành động nhưng đôi khi cũng báo cáo quá đà. Hãy yêu cầu chúng giữ im lặng trừ phi có việc cần bạn chú ý để giảm xao nhãng và nhiễu thông tin.",
+          "html": "<strong>Tác tử không nên gây ồn ào.</strong> Các tác tử Grok Bot có thiên hướng chủ động hành động nhưng đôi khi cũng báo cáo quá đà. Hãy yêu cầu chúng giữ im lặng trừ phi có việc cần bạn chú ý để giảm xao nhãng và nhiễu thông tin."
+        },
+        {
+          "text": "Con người nắm những việc quan trọng. Hiện tại, tôi vẫn tự mình gửi phần lớn tin nhắn và trực tiếp biên tập hầu hết tài liệu cũng như ý tưởng. Vừa để loại bỏ văn phong máy móc, vừa vì tôi nhận thấy mọi người muốn biết người gửi đã thực sự dành thời gian suy nghĩ thấu đáo về yêu cầu đó.",
+          "html": "<strong>Con người nắm những việc quan trọng.</strong> Hiện tại, tôi vẫn tự mình gửi phần lớn tin nhắn và trực tiếp biên tập hầu hết tài liệu cũng như ý tưởng. Vừa để loại bỏ văn phong máy móc, vừa vì tôi nhận thấy mọi người muốn biết người gửi đã thực sự dành thời gian suy nghĩ thấu đáo về yêu cầu đó."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Nếu bạn là PM đang dùng Grok Bot, tôi rất muốn biết bạn đang vận hành những tác tử nào để dùng thử theo.",
+      "html": "Nếu bạn là PM đang dùng Grok Bot, tôi rất muốn biết bạn đang vận hành những tác tử nào để dùng thử theo."
+    }
+  ]
+}

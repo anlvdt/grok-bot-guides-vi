@@ -1,0 +1,293 @@
+{
+  "slug": "grok-bot-for-clay",
+  "source_url": "https://x.ai/bot/guides/grok-bot-for-clay",
+  "category_slug": "sales",
+  "category_name_en": "Sales",
+  "category_name_vi": "Kinh doanh",
+  "date_iso": "2026-10-20",
+  "date_display": "20/10/2026",
+  "title": "Grok Bot cho Clay",
+  "subtitle": "Grok Bot xây dựng các quy trình làm việc GTM của bạn, còn Clay cung cấp dữ liệu để vận hành chúng. Bộ đôi này cùng xử lý từ làm giàu dữ liệu, nghiên cứu, nắm bắt tín hiệu đến chuỗi tiếp cận outbound.",
+  "author_name": "Alex Lindahl",
+  "author_avatar_url": "",
+  "word_count_raw": 739,
+  "word_count_extracted": 764,
+  "word_diff_pct": 3.38,
+  "blocks": [
+    {
+      "type": "image",
+      "src": "https://media.x.ai/v1/website/grok_bot_for_clay-8db85042.png",
+      "orig_filename": "grok_bot_for_clay-8db85042.png",
+      "alt": "Grok Bot cho Clay",
+      "caption": "",
+      "image_id": "grok-bot-for-clay__01",
+      "local_orig": "source/images_orig/grok-bot-for-clay__01_grok_bot_for_clay-8db85042.png",
+      "localized_filename": "grok-bot-for-clay__01_grok_bot_for_clay-8db85042.png"
+    },
+    {
+      "type": "paragraph",
+      "text": "Trước đây tôi thường xây dựng các quy trình làm việc trên Clay bằng cách nhấp chuột qua từng màn hình giao diện. Với plugin Clay dành cho Grok Bot, quy trình làm việc bắt đầu chỉ bằng một câu lệnh thay vì hàng loạt thao tác bấm chuột. Đây là một cách làm việc hoàn toàn khác biệt, mở ra nhiều kịch bản ứng dụng mới giúp mở rộng đáng kể năng lực của Clay.",
+      "html": "Trước đây tôi thường xây dựng các quy trình làm việc trên Clay bằng cách nhấp chuột qua từng màn hình giao diện. Với plugin Clay dành cho Grok Bot, quy trình làm việc bắt đầu chỉ bằng một câu lệnh thay vì hàng loạt thao tác bấm chuột. Đây là một cách làm việc hoàn toàn khác biệt, mở ra nhiều kịch bản ứng dụng mới giúp mở rộng đáng kể năng lực của Clay."
+    },
+    {
+      "type": "paragraph",
+      "text": "Grok Bot xây dựng các quy trình làm việc, còn Clay cung cấp dữ liệu và hạ tầng để vận hành chúng. Kết hợp lại, cả hai xử lý trọn vẹn mọi khâu từ làm giàu dữ liệu và nghiên cứu đến theo dõi tín hiệu và điều phối chuỗi tiếp cận outbound. Có hơn 200 nhà cung cấp dữ liệu trên chợ ứng dụng của Clay mà Grok Bot có thể truy cập. Điều này mở ra vô vàn khả năng phối hợp giữa Grok Bot và Clay trong hoạt động GTM.",
+      "html": "Grok Bot xây dựng các quy trình làm việc, còn Clay cung cấp dữ liệu và hạ tầng để vận hành chúng. Kết hợp lại, cả hai xử lý trọn vẹn mọi khâu từ làm giàu dữ liệu và nghiên cứu đến theo dõi tín hiệu và điều phối chuỗi tiếp cận outbound. Có hơn 200 nhà cung cấp dữ liệu trên chợ ứng dụng của Clay mà Grok Bot có thể truy cập. Điều này mở ra vô vàn khả năng phối hợp giữa Grok Bot và Clay trong hoạt động GTM."
+    },
+    {
+      "type": "paragraph",
+      "text": "Không chỉ xây dựng sẵn các quy trình làm việc GTM cho bạn, Grok Bot còn làm được những việc mà bản thân Clay không thể tự thực hiện.",
+      "html": "Không chỉ xây dựng sẵn các quy trình làm việc GTM cho bạn, Grok Bot còn làm được những việc mà bản thân Clay không thể tự thực hiện."
+    },
+    {
+      "type": "table",
+      "headers": [
+        {
+          "text": "Trường hợp sử dụng",
+          "html": "Trường hợp sử dụng"
+        },
+        {
+          "text": "Ví dụ với Grok Bot",
+          "html": "Ví dụ với Grok Bot"
+        }
+      ],
+      "rows": [
+        [
+          {
+            "text": "Thực thi tác vụ trên web",
+            "html": "Thực thi tác vụ trên web"
+          },
+          {
+            "text": "Giao cho Grok Bot tự điền một biểu mẫu web như một bước trong quy trình làm việc trên Clay.",
+            "html": "Giao cho Grok Bot tự điền một biểu mẫu web như một bước trong quy trình làm việc trên Clay."
+          }
+        ],
+        [
+          {
+            "text": "Xây dựng quy trình gốc trên di động",
+            "html": "Xây dựng quy trình gốc trên di động"
+          },
+          {
+            "text": "Dùng ứng dụng di động Grok Bot để kéo dữ liệu hoặc kích hoạt các quy trình làm việc trong Clay.",
+            "html": "Dùng ứng dụng di động Grok Bot để kéo dữ liệu hoặc kích hoạt các quy trình làm việc trong Clay."
+          }
+        ],
+        [
+          {
+            "text": "Đăng nhập vào các ứng dụng",
+            "html": "Đăng nhập vào các ứng dụng"
+          },
+          {
+            "text": "Cấp cho Grok Bot một địa chỉ email để bot có thể đăng nhập vào các tài khoản và thực hiện hành động.",
+            "html": "Cấp cho Grok Bot một địa chỉ email để bot có thể đăng nhập vào các tài khoản và thực hiện hành động."
+          }
+        ],
+        [
+          {
+            "text": "Xây dựng hệ thống liên ứng dụng",
+            "html": "Xây dựng hệ thống liên ứng dụng"
+          },
+          {
+            "text": "Bắt đầu một quy trình làm việc trong Clay và kết thúc bằng việc Grok Bot cập nhật cơ sở dữ liệu Notion.",
+            "html": "Bắt đầu một quy trình làm việc trong Clay và kết thúc bằng việc Grok Bot cập nhật cơ sở dữ liệu Notion."
+          }
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Bài kiểm tra Speed to Lead của Clay là minh họa rõ nét cho khả năng này. Chúng tôi muốn trao cho khách hàng một công cụ tự phục vụ để đo tốc độ đội ngũ của họ phản hồi một khách hàng tiềm năng (lead). Điều này đặt ra một bài toán: ai sẽ là người điền biểu mẫu yêu cầu demo? Chúng tôi đã giải quyết bài toán đó bằng Grok Bot.",
+      "html": "Bài kiểm tra <a href=\"https://gtmengineering.link/speed\">Speed to Lead</a> của Clay là minh họa rõ nét cho khả năng này. Chúng tôi muốn trao cho khách hàng một công cụ tự phục vụ để đo tốc độ đội ngũ của họ phản hồi một khách hàng tiềm năng (lead). Điều này đặt ra một bài toán: ai sẽ là người điền biểu mẫu yêu cầu demo? Chúng tôi đã giải quyết bài toán đó bằng Grok Bot."
+    },
+    {
+      "type": "paragraph",
+      "text": "Cách bài kiểm tra này vận hành như sau:",
+      "html": "Cách bài kiểm tra này vận hành như sau:"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "text": "Khách hàng cung cấp địa chỉ email của họ",
+          "html": "Khách hàng cung cấp địa chỉ email của họ"
+        },
+        {
+          "text": "Email đó được chuyển tới Clay để làm giàu dữ liệu",
+          "html": "Email đó được chuyển tới Clay để làm giàu dữ liệu"
+        },
+        {
+          "text": "Clay đăng một tác vụ vào Slack (vì chúng tôi muốn theo dõi các yêu cầu gửi về theo thời gian thực)",
+          "html": "Clay đăng một tác vụ vào Slack (vì chúng tôi muốn theo dõi các yêu cầu gửi về theo thời gian thực)"
+        },
+        {
+          "text": "Grok Bot tiếp nhận tác vụ và tự động điền hoàn chỉnh biểu mẫu yêu cầu demo",
+          "html": "Grok Bot tiếp nhận tác vụ và tự động điền hoàn chỉnh biểu mẫu yêu cầu demo"
+        },
+        {
+          "text": "Vì Grok Bot có địa chỉ email riêng, chúng tôi có thể đo chính xác khoảng thời gian từ lúc gửi biểu mẫu đến khi phía khách hàng gửi email phản hồi lại cho Grok Bot",
+          "html": "Vì Grok Bot có địa chỉ email riêng, chúng tôi có thể đo chính xác khoảng thời gian từ lúc gửi biểu mẫu đến khi phía khách hàng gửi email phản hồi lại cho Grok Bot"
+        },
+        {
+          "text": "Dữ liệu được gửi ngược về Clay, và người yêu cầu kiểm tra nhận được email báo cáo kết quả",
+          "html": "Dữ liệu được gửi ngược về Clay, và người yêu cầu kiểm tra nhận được email báo cáo kết quả"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Khách hàng cực kỳ thích thú với biểu mẫu thu hút lead này. Thử tưởng tượng xem... khách hàng chủ động liên hệ lại để khen ngợi một công cụ thu hút khách hàng tiềm năng (lead magnet). Đó là một thành công lớn, và Grok Bot vận hành toàn bộ quy trình đó hoàn toàn tự động.",
+      "html": "Khách hàng cực kỳ thích thú với biểu mẫu thu hút lead này. Thử tưởng tượng xem... khách hàng chủ động liên hệ lại để khen ngợi một công cụ thu hút khách hàng tiềm năng (lead magnet). Đó là một thành công lớn, và Grok Bot vận hành toàn bộ quy trình đó hoàn toàn tự động."
+    },
+    {
+      "type": "paragraph",
+      "text": "Đó mới chỉ là một ví dụ về cách Grok Bot và Clay phát huy sức mạnh vượt trội khi đi cùng nhau.",
+      "html": "Đó mới chỉ là một ví dụ về cách Grok Bot và Clay phát huy sức mạnh vượt trội khi đi cùng nhau."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Các trường hợp sử dụng GTM của Clay cùng Grok Bot",
+      "id": "clay-gtm-use-cases-with-grok-bot"
+    },
+    {
+      "type": "paragraph",
+      "text": "Mọi doanh nghiệp đều cần một nền tảng dữ liệu vững chắc trước khi xây dựng các quy trình làm việc GTM. Dữ liệu kém chất lượng ảnh hưởng tới mọi khâu phía sau, từ phân chia địa bàn (territory planning) đến hiệu suất làm việc của nhân viên kinh doanh. Clay giúp doanh nghiệp nâng cao độ phủ và chất lượng dữ liệu bằng cách cấp quyền truy cập và truy vấn thác đổ (waterfalling) xuyên suốt hơn 200 nhà cung cấp dữ liệu. Nền tảng dữ liệu nên là bài toán đầu tiên bạn triển khai. Sau đó, dưới đây là những kịch bản tạo tác động lớn phổ biến nhất được xây dựng trên nền dữ liệu đó bằng Grok Bot và Clay.",
+      "html": "Mọi doanh nghiệp đều cần một nền tảng dữ liệu vững chắc trước khi xây dựng các quy trình làm việc GTM. Dữ liệu kém chất lượng ảnh hưởng tới mọi khâu phía sau, từ phân chia địa bàn (territory planning) đến hiệu suất làm việc của nhân viên kinh doanh. Clay giúp doanh nghiệp nâng cao độ phủ và chất lượng dữ liệu bằng cách cấp quyền truy cập và truy vấn thác đổ (waterfalling) xuyên suốt hơn 200 nhà cung cấp dữ liệu. Nền tảng dữ liệu nên là bài toán đầu tiên bạn triển khai. Sau đó, dưới đây là những kịch bản tạo tác động lớn phổ biến nhất được xây dựng trên nền dữ liệu đó bằng Grok Bot và Clay."
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "text": "Tìm kiếm khách hàng chủ động (Outbound prospecting)",
+          "html": "Tìm kiếm khách hàng chủ động (Outbound prospecting)"
+        },
+        {
+          "text": "Tự động hóa luồng khách hàng chủ động tìm đến (Automated inbound)",
+          "html": "Tự động hóa luồng khách hàng chủ động tìm đến (Automated inbound)"
+        },
+        {
+          "text": "Hỗ trợ bán hàng từ tăng trưởng sản phẩm (PLG assist)",
+          "html": "Hỗ trợ bán hàng từ tăng trưởng sản phẩm (PLG assist)"
+        },
+        {
+          "text": "Tiếp thị dựa trên tài khoản mục tiêu (ABM)",
+          "html": "Tiếp thị dựa trên tài khoản mục tiêu (ABM)"
+        },
+        {
+          "text": "Làm giàu dữ liệu CRM (CRM enrichment)",
+          "html": "Làm giàu dữ liệu CRM (CRM enrichment)"
+        },
+        {
+          "text": "Thu thập dữ liệu toàn bộ thị trường tiềm năng (TAM sourcing)",
+          "html": "Thu thập dữ liệu toàn bộ thị trường tiềm năng (TAM sourcing)"
+        },
+        {
+          "text": "Hoạch định địa bàn phụ trách (Territory planning)",
+          "html": "Hoạch định địa bàn phụ trách (Territory planning)"
+        },
+        {
+          "text": "Đồng bộ dữ liệu ngược từ kho dữ liệu (Reverse ETL)",
+          "html": "Đồng bộ dữ liệu ngược từ kho dữ liệu (Reverse ETL)"
+        },
+        {
+          "text": "Nghiên cứu tài khoản (Account research)",
+          "html": "Nghiên cứu tài khoản (Account research)"
+        },
+        {
+          "text": "Hệ thống nâng cao năng suất nhân viên kinh doanh",
+          "html": "Hệ thống nâng cao năng suất nhân viên kinh doanh"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Cách thiết lập Clay trong Grok Bot",
+      "id": "how-to-set-up-clay-in-grok-bot"
+    },
+    {
+      "type": "paragraph",
+      "text": "Việc bắt đầu vô cùng đơn giản.",
+      "html": "Việc bắt đầu vô cùng đơn giản."
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "text": "Vào mục 'Connect apps'. Nằm ở góc dưới bên trái của Grok Bot",
+          "html": "<strong>Vào mục &#x27;Connect apps&#x27;.</strong> Nằm ở góc dưới bên trái của Grok Bot"
+        },
+        {
+          "text": "Tìm kiếm Clay. Và cài đặt chỉ với 1 cú nhấp",
+          "html": "<strong>Tìm kiếm Clay.</strong> Và cài đặt chỉ với 1 cú nhấp"
+        },
+        {
+          "text": "Xác nhận đúng không gian làm việc (workspace). Bạn sẽ được yêu cầu xác thực và sau đó chọn workspace",
+          "html": "<strong>Xác nhận đúng không gian làm việc (workspace).</strong> Bạn sẽ được yêu cầu xác thực và sau đó chọn workspace"
+        },
+        {
+          "text": "Các trình kết nối bổ trợ tùy chọn. Kết nối thêm Gmail, Slack, Granola và Notion nếu bạn muốn triển khai quy trình khép kín đầu-cuối (soạn nháp, cập nhật kênh, cuộc họp → hành động tiếp theo, tài liệu)",
+          "html": "<strong>Các trình kết nối bổ trợ tùy chọn.</strong> Kết nối thêm Gmail, Slack, Granola và Notion nếu bạn muốn triển khai quy trình khép kín đầu-cuối (soạn nháp, cập nhật kênh, cuộc họp → hành động tiếp theo, tài liệu)"
+        },
+        {
+          "text": "Xây dựng. Mô tả điều bạn muốn và yêu cầu Grok Bot dựng quy trình làm việc đó cho bạn trong Clay",
+          "html": "<strong>Xây dựng.</strong> Mô tả điều bạn muốn và yêu cầu Grok Bot dựng quy trình làm việc đó cho bạn trong Clay"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Những gì plugin Clay trên Grok Bot mở khóa",
+      "id": "whats-possible-with-clays-grok-bot-plugin"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hãy bắt đầu với một quy trình làm việc mà bạn vốn đang làm thủ công. Nói cho Grok Bot biết đầu vào, các bước thực hiện và đầu ra bạn mong muốn, bot sẽ thiết lập toàn bộ quy trình đó trong Clay.",
+      "html": "Hãy bắt đầu với một quy trình làm việc mà bạn vốn đang làm thủ công. Nói cho Grok Bot biết đầu vào, các bước thực hiện và đầu ra bạn mong muốn, bot sẽ thiết lập toàn bộ quy trình đó trong Clay."
+    },
+    {
+      "type": "paragraph",
+      "text": "Những khả năng được mở khóa ngay bên trong bot:",
+      "html": "Những khả năng được mở khóa ngay bên trong bot:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": "Tìm kiếm công ty. Sàng lọc khách hàng tiềm năng theo các bộ lọc như ngành nghề, quy mô, địa điểm, vòng gọi vốn, ngăn xếp công nghệ (tech stack) và nhiều tiêu chí khác",
+          "html": "<strong>Tìm kiếm công ty.</strong> Sàng lọc khách hàng tiềm năng theo các bộ lọc như ngành nghề, quy mô, địa điểm, vòng gọi vốn, ngăn xếp công nghệ (tech stack) và nhiều tiêu chí khác"
+        },
+        {
+          "text": "Tìm kiếm liên hệ. Tìm đúng người theo vai trò tại các công ty, hoặc tra cứu một cá nhân theo tên",
+          "html": "<strong>Tìm kiếm liên hệ.</strong> Tìm đúng người theo vai trò tại các công ty, hoặc tra cứu một cá nhân theo tên"
+        },
+        {
+          "text": "Làm giàu dữ liệu (Enrich). Cho cả liên hệ (email, tóm tắt lịch sử công việc, bài viết chuyên môn) lẫn công ty (gọi vốn, tech stack, tốc độ tăng trưởng nhân sự, tin tức, đối thủ cạnh tranh, các câu hỏi nghiên cứu tùy chỉnh)",
+          "html": "<strong>Làm giàu dữ liệu (Enrich).</strong> Cho cả liên hệ (email, tóm tắt lịch sử công việc, bài viết chuyên môn) lẫn công ty (gọi vốn, tech stack, tốc độ tăng trưởng nhân sự, tin tức, đối thủ cạnh tranh, các câu hỏi nghiên cứu tùy chỉnh)"
+        },
+        {
+          "text": "Tệp đối tượng/tài khoản (Audiences/accounts). Truy vấn Clay Audiences và các tài khoản liên kết với CRM của bạn; đặt câu hỏi bằng ngôn ngữ tự nhiên về các giao dịch, các bên liên quan và bối cảnh tài khoản",
+          "html": "<strong>Tệp đối tượng/tài khoản (Audiences/accounts).</strong> Truy vấn Clay Audiences và các tài khoản liên kết với CRM của bạn; đặt câu hỏi bằng ngôn ngữ tự nhiên về các giao dịch, các bên liên quan và bối cảnh tài khoản"
+        },
+        {
+          "text": "Chạy Clay Functions. Gọi các bảng hoặc hàm con tùy chỉnh trên kết quả tìm kiếm hoặc bằng dữ liệu đầu vào trực tiếp (URL LinkedIn, tên miền, v.v.)",
+          "html": "<strong>Chạy Clay Functions.</strong> Gọi các bảng hoặc hàm con tùy chỉnh trên kết quả tìm kiếm hoặc bằng dữ liệu đầu vào trực tiếp (URL LinkedIn, tên miền, v.v.)"
+        },
+        {
+          "text": "Tín dụng (Credits) & workspace. Kiểm tra số credit khả dụng và xác nhận bạn đang thao tác trong đúng Clay workspace nào",
+          "html": "<strong>Tín dụng (Credits) &amp; workspace.</strong> Kiểm tra số credit khả dụng và xác nhận bạn đang thao tác trong đúng Clay workspace nào"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Kết quả thường hiển thị dưới dạng các tác vụ để bạn tiếp tục làm giàu nối tiếp: tìm kiếm trước, sau đó xếp lớp thêm bước làm giàu email, câu hỏi nghiên cứu hoặc một Clay Function lên trên. Bạn không cần phải làm tất cả mọi thứ chỉ trong một lượt.",
+      "html": "Kết quả thường hiển thị dưới dạng các tác vụ để bạn tiếp tục làm giàu nối tiếp: tìm kiếm trước, sau đó xếp lớp thêm bước làm giàu email, câu hỏi nghiên cứu hoặc một Clay Function lên trên. Bạn không cần phải làm tất cả mọi thứ chỉ trong một lượt."
+    }
+  ]
+}
