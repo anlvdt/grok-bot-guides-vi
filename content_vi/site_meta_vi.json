@@ -26,10 +26,11 @@
           "ep": "G01",
           "title_vi": "Grok Bot 101",
           "title_en": "Grok Bot 101",
-          "speaker": "Matt Palmer",
+          "speaker": "Roman và Amrita Venkatraman",
           "duration": "44:38",
           "src": "https://media.x.ai/v1/website/grok-bot-101-cd657ff3.webm",
-          "dub_status": "queued"
+          "dub_status": "queued",
+          "job_id": "3251a42cd6400d7579edcd09"
         },
         {
           "ep": "G02",
@@ -38,7 +39,8 @@
           "speaker": "Shub Gaur",
           "duration": "37:14",
           "src": "https://media.x.ai/v1/website/grok-bot-for-founders-b5f326cc.webm",
-          "dub_status": "queued"
+          "dub_status": "queued",
+          "job_id": "ff20b1417d86fb70147ea874"
         }
       ],
       "recommended_bots_vi": [
@@ -136,7 +138,8 @@
           "speaker": "Kevin Niparko và Roshan Sadanani",
           "duration": "35:12",
           "src": "https://media.x.ai/v1/website/grok-for-product-managers-28aee325.webm",
-          "dub_status": "queued"
+          "dub_status": "queued",
+          "job_id": "b02f3b8b30316021a5d47e98"
         }
       ],
       "recommended_bots_vi": [
@@ -190,7 +193,8 @@
           "speaker": "Lingxi Li",
           "duration": "45:10",
           "src": "https://media.x.ai/v1/website/grok-bot-for-engineers-be4762b8.webm",
-          "dub_status": "queued"
+          "dub_status": "queued",
+          "job_id": "3f6d6108e6ce3e462b660376"
         }
       ],
       "recommended_bots_vi": [
@@ -244,7 +248,8 @@
           "speaker": "David Gan",
           "duration": "31:24",
           "src": "https://media.x.ai/v1/website/grok-bot-for-cs-cf7b8f35.webm",
-          "dub_status": "queued"
+          "dub_status": "queued",
+          "job_id": "c8324d9ac4b56fa4ef7c38f3"
         }
       ],
       "recommended_bots_vi": [
@@ -298,7 +303,8 @@
           "speaker": "Josh Kim",
           "duration": "30:11",
           "src": "https://media.x.ai/v1/website/grok-bot-for-marketing-15a57195.webm",
-          "dub_status": "queued"
+          "dub_status": "queued",
+          "job_id": "475876e1782cb965231cf84b"
         },
         {
           "ep": "G07",
@@ -307,7 +313,8 @@
           "speaker": "Matthew Silberman và Teresa Hsu",
           "duration": "21:45",
           "src": "https://media.x.ai/v1/website/grok-bot-for-marketing-operations-57f2e5fd.webm",
-          "dub_status": "queued"
+          "dub_status": "queued",
+          "job_id": "09fe9f77d397dcc3aed137c0"
         }
       ],
       "recommended_bots_vi": [
@@ -405,7 +412,8 @@
           "speaker": "Krista Letz và Mark Wright",
           "duration": "21:07",
           "src": "https://media.x.ai/v1/website/grok-bot-for-sales-106f6e86.webm",
-          "dub_status": "queued"
+          "dub_status": "queued",
+          "job_id": "703cbcf897b834ed0d9b72b2"
         },
         {
           "ep": "G09",
@@ -414,7 +422,8 @@
           "speaker": "Simon Lackowski",
           "duration": "34:04",
           "src": "https://media.x.ai/v1/website/grok-bot-for-sdrs-c38cc822.webm",
-          "dub_status": "queued"
+          "dub_status": "queued",
+          "job_id": "c31f2de93a854743ebef386c"
         },
         {
           "ep": "G10",
@@ -423,7 +432,8 @@
           "speaker": "Amrita Venkatraman",
           "duration": "45:58",
           "src": "https://media.x.ai/v1/website/grok-bot-for-ses-4d2c5c87.webm",
-          "dub_status": "queued"
+          "dub_status": "queued",
+          "job_id": "2a6e2d51bd50551835aace03"
         },
         {
           "ep": "G11",
@@ -432,7 +442,8 @@
           "speaker": "Blake Schuller",
           "duration": "30:03",
           "src": "https://media.x.ai/v1/website/grok-bot-for-ps-9f4ba1e7.webm",
-          "dub_status": "queued"
+          "dub_status": "queued",
+          "job_id": "1a4f55d12dbd66509fe8c6d0"
         }
       ],
       "recommended_bots_vi": [

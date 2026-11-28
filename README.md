@@ -37,7 +37,7 @@ Kho lưu trữ này chuyển ngữ **100% nội dung và hình ảnh** từ bộ
 
 | Tập | Tiêu đề | Diễn giả | Thời lượng | Chuyên mục |
 | --- | --- | --- | --- | --- |
-| G01 | Grok Bot 101 | Matt Palmer | 44:38 | Bắt đầu nhanh |
+| G01 | Grok Bot 101 | Roman và Amrita Venkatraman | 44:38 | Bắt đầu nhanh |
 | G02 | Grok Bot cho Nhà sáng lập (Founders) | Shub Gaur | 37:14 | Bắt đầu nhanh |
 | G03 | Grok Bot cho Product Manager | Kevin Niparko và Roshan Sadanani | 35:12 | Sản phẩm |
 | G04 | Grok Bot cho Kỹ sư phần mềm | Lingxi Li | 45:10 | Kỹ thuật |
