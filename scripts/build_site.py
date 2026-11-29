@@ -7,6 +7,8 @@ import html as html_lib
 import json
 import math
 import re
+import unicodedata
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -19,6 +21,7 @@ MD_DIR = ROOT / "markdown"
 
 GITHUB_REPO_URL = "https://github.com/anlvdt/grok-bot-guides-vi"
 PAGES_URL = "https://anlvdt.github.io/grok-bot-guides-vi/"
+DEFAULT_OG_IMAGE = "grok-bot-101__01_grok-bot-guides-grok-bot-101-hero-7d861d71.jpg"
 
 CAT_ORDER = [
     "getting-started",
@@ -132,8 +135,31 @@ def html_inline_to_md(raw_html: str, valid_slugs: set[str]) -> str:
 
 
 def slugify_heading(text: str, idx: int) -> str:
-    base = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
-    return f"{base or 'sec'}-{idx}"
+    """Readable ASCII anchor for Vietnamese headings (strip diacritics, đ→d)."""
+    s = unicodedata.normalize("NFD", text.replace("đ", "d").replace("Đ", "D"))
+    s = "".join(ch for ch in s if unicodedata.category(ch) != "Mn").lower()
+    base = re.sub(r"[^a-z0-9]+", "-", s).strip("-")[:60].strip("-")
+    return f"{base or 'muc'}-{idx}"
+
+
+@lru_cache(maxsize=None)
+def image_size(rel_path: str) -> tuple[int, int] | None:
+    """Intrinsic pixel size of an image under docs/assets/images (prevents layout shift)."""
+    try:
+        from PIL import Image
+        with Image.open(DOCS / "assets" / "images" / rel_path) as im:
+            return im.size
+    except Exception:
+        return None
+
+
+def size_attrs(rel_path: str) -> str:
+    sz = image_size(rel_path)
+    return f' width="{sz[0]}" height="{sz[1]}"' if sz else ""
+
+
+def first_image(g: dict[str, Any]) -> str:
+    return next((b["localized_filename"] for b in g["blocks"] if b["type"] == "image"), "")
 
 
 def render_shell(
@@ -144,6 +170,8 @@ def render_shell(
     body_html: str,
     *,
     is_article: bool = False,
+    og_image: str = "",
+    page_path: str = "",
 ) -> str:
     """Wrap page content in the shared responsive navigation, search palette, CTA, and footer."""
     cats = SITE_META["categories"]
@@ -175,10 +203,19 @@ def render_shell(
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>{html_lib.escape(title)} · Hướng dẫn Grok Bot</title>
   <meta name="description" content="{html_lib.escape(description)}"/>
+  <meta name="theme-color" content="#FAF8F4"/>
+  <meta property="og:type" content="{"article" if is_article else "website"}"/>
+  <meta property="og:locale" content="vi_VN"/>
+  <meta property="og:site_name" content="Hướng dẫn Grok Bot tiếng Việt"/>
+  <meta property="og:title" content="{html_lib.escape(title)}"/>
+  <meta property="og:description" content="{html_lib.escape(description)}"/>
+  <meta property="og:url" content="{PAGES_URL}{page_path}"/>
+  <meta property="og:image" content="{PAGES_URL}assets/images/{og_image or DEFAULT_OG_IMAGE}"/>
+  <meta name="twitter:card" content="summary_large_image"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-  <script>(function(){{try{{var t=localStorage.getItem('gb-theme-v2');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;650;700;800&family=Literata:opsz,wght@7..72,400;7..72,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <script>(function(){{var d=document.documentElement;try{{var t=localStorage.getItem('gb-theme-v2');if(t==='dark'||t==='light')d.setAttribute('data-theme',t);var r=JSON.parse(localStorage.getItem('gb-reader-v1')||'{{}}');if(r.font==='serif')d.setAttribute('data-reader-font','serif');if(typeof r.step==='number')d.style.setProperty('--reader-delta',(r.step*1.5)+'px');}}catch(e){{}}}})();</script>
   <link rel="stylesheet" href="{prefix}assets/css/style.css"/>
 </head>
 <body>
@@ -316,12 +353,12 @@ def build_index(guides: dict[str, dict[str, Any]]) -> None:
     featured_cards = []
     for idx, slug in enumerate(SITE_META["featured_slugs"]):
         g = guides[slug]
-        first_img = next((b["localized_filename"] for b in g["blocks"] if b["type"] == "image"), "")
-        thumb_html = f'<img class="guide-thumb" src="./assets/images/{first_img}" alt="{html_lib.escape(g["title"])}" loading="lazy"/>' if first_img else ""
+        first_img = first_image(g)
+        thumb_html = f'<img class="guide-thumb" src="./assets/images/{first_img}" alt=""{size_attrs(first_img)} loading="lazy"/>' if first_img else ""
         mins = estimate_reading_minutes(g)
         hero_cls = " featured-hero" if idx == 0 else ""
         featured_cards.append(f"""
-        <a class="guide-card{hero_cls}" href="./guides/{slug}.html">
+        <a class="guide-card{hero_cls}" href="./guides/{slug}.html" data-slug="{slug}">
           {thumb_html}
           <div class="guide-card-body">
             <div class="guide-meta-row">
@@ -332,7 +369,7 @@ def build_index(guides: dict[str, dict[str, Any]]) -> None:
             <p>{html_lib.escape(g["subtitle"])}</p>
             <div class="guide-card-foot">
               <span>{html_lib.escape(g.get("author_name") or "xAI Team")}</span>
-              <span class="reading-time">~{mins} phút đọc</span>
+              <span class="reading-time">{mins} phút đọc</span>
             </div>
           </div>
         </a>""")
@@ -366,11 +403,11 @@ def build_index(guides: dict[str, dict[str, Any]]) -> None:
         mins = estimate_reading_minutes(g)
         search_blob = f"{g['title']} {g['subtitle']} {g['category_name_vi']} {g.get('author_name', '')}"
         all_cards.append(f"""
-        <a class="guide-card" href="./guides/{slug}.html" data-guide-card data-cat="{g['category_slug']}" data-search="{html_lib.escape(search_blob)}">
+        <a class="guide-card guide-card--compact" href="./guides/{slug}.html" data-slug="{slug}" data-guide-card data-cat="{g['category_slug']}" data-search="{html_lib.escape(search_blob)}">
           <div class="guide-card-body">
             <div class="guide-meta-row">
               <span class="badge"><span class="cat-dot" data-cat-accent="{g['category_slug']}"></span>{html_lib.escape(g["category_name_vi"])}</span>
-              <span class="reading-time">~{mins} phút đọc</span>
+              <span class="reading-time">{mins} phút đọc</span>
             </div>
             <h3>{html_lib.escape(g["title"])}</h3>
             <p>{html_lib.escape(g["subtitle"])}</p>
@@ -388,15 +425,20 @@ def build_index(guides: dict[str, dict[str, Any]]) -> None:
     )
     body = f"""
     <main class="container">
-      <section class="hero">
+      <section class="hero home-hero">
         <div class="hero-kicker"><span class="hero-kicker-dot" aria-hidden="true"></span>Chuyển ngữ tiếng Việt 100% từ x.ai/bot/guides · Học qua bài viết &amp; 11 video thực chiến</div>
         <h1>{html_lib.escape(SITE_META["site"]["title"])}</h1>
         <p class="lead">{html_lib.escape(SITE_META["site"]["hero_description"])}</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#learning-path">Bắt đầu lộ trình 3 bước</a>
-          <a class="btn" href="#all-guides">Xem toàn bộ 19 hướng dẫn</a>
-          <a class="btn" href="./videos.html">Series 11 Video Lồng Tiếng</a>
+          <a class="btn" href="#all-guides">Tất cả 19 bài</a>
+          <a class="btn" href="./videos.html">11 video lồng tiếng</a>
         </div>
+        <a class="resume-card" data-resume hidden href="#">
+          <span class="resume-kicker">Tiếp tục học</span>
+          <strong data-resume-title></strong>
+          <span class="resume-bar" aria-hidden="true"><i data-resume-bar></i></span>
+        </a>
         <div class="stats-strip">
           <div class="stat-cell"><div class="stat-val">19</div><div class="stat-lbl">Bài hướng dẫn đầy đủ</div></div>
           <div class="stat-cell"><div class="stat-val">9</div><div class="stat-lbl">Chuyên mục vai trò</div></div>
@@ -411,11 +453,18 @@ def build_index(guides: dict[str, dict[str, Any]]) -> None:
             <h2>Lộ trình học nhanh Grok Bot</h2>
             <span class="section-sub">3 bước từ nhập môn đến thực chiến theo đúng công việc của bạn</span>
           </div>
+          <div class="learn-progress" data-learn-progress data-total="{len(SITE_DATA['articles'])}">
+            <div class="learn-progress-top">
+              <span data-learn-count>Chưa học bài nào. Bắt đầu với Grok Bot 101 nhé!</span>
+              <span class="learn-progress-pct" data-learn-pct>0%</span>
+            </div>
+            <div class="learn-progress-track" aria-hidden="true"><i data-learn-fill></i></div>
+          </div>
           <div class="path-grid">
             <div class="path-step" data-cat-accent="getting-started">
               <div class="path-step-head">
                 <span class="path-step-num">Bước 01</span>
-                <span class="badge">~15 phút · Nhập môn</span>
+                <span class="badge">15 phút · Nhập môn</span>
               </div>
               <h3>Hiểu Grok Bot &amp; tự tạo bot đầu tiên</h3>
               <p>Nắm vững khái niệm máy tính cho bot, cấu trúc prompt 3 phần và cách chuỗi nhiều bot phối hợp tự động.</p>
@@ -428,7 +477,7 @@ def build_index(guides: dict[str, dict[str, Any]]) -> None:
             <div class="path-step" data-cat-accent="engineering">
               <div class="path-step-head">
                 <span class="path-step-num">Bước 02</span>
-                <span class="badge">~15 phút · Theo vai trò</span>
+                <span class="badge">15 phút · Theo vai trò</span>
               </div>
               <h3>Áp dụng đúng quy trình cho nghề của bạn</h3>
               <p>Chọn ngay lĩnh vực của bạn để đọc case study thực tế, prompt mẫu và các bot gợi ý từ đội ngũ xAI.</p>
@@ -520,10 +569,10 @@ def build_categories(guides: dict[str, dict[str, Any]]) -> None:
         for g_slug in cat_raw["guides"]:
             g = guides[g_slug]
             mins = estimate_reading_minutes(g)
-            first_img = next((b["localized_filename"] for b in g["blocks"] if b["type"] == "image"), "")
-            thumb_html = f'<img class="guide-thumb" src="../assets/images/{first_img}" alt="{html_lib.escape(g["title"])}" loading="lazy"/>' if first_img else ""
+            first_img = first_image(g)
+            thumb_html = f'<img class="guide-thumb" src="../assets/images/{first_img}" alt=""{size_attrs(first_img)} loading="lazy"/>' if first_img else ""
             guide_cards.append(f"""
-            <a class="guide-card" href="../guides/{g_slug}.html">
+            <a class="guide-card" href="../guides/{g_slug}.html" data-slug="{g_slug}">
               {thumb_html}
               <div class="guide-card-body">
                 <div class="guide-meta-row">
@@ -534,7 +583,7 @@ def build_categories(guides: dict[str, dict[str, Any]]) -> None:
                 <p>{html_lib.escape(g["subtitle"])}</p>
                 <div class="guide-card-foot">
                   <span>{html_lib.escape(g.get("author_name") or "xAI Team")}</span>
-                  <span class="reading-time">~{mins} phút đọc</span>
+                  <span class="reading-time">{mins} phút đọc</span>
                 </div>
               </div>
             </a>""")
@@ -590,7 +639,9 @@ def build_categories(guides: dict[str, dict[str, Any]]) -> None:
         </main>"""
 
         (DOCS / "categories" / f"{slug}.html").write_text(
-            render_shell(cm["title_vi"], cm["description_vi"], "../", slug, body),
+            render_shell(cm["title_vi"], cm["description_vi"], "../", slug, body,
+                         og_image=first_image(guides[cat_raw["guides"][0]]) if cat_raw["guides"] else "",
+                         page_path=f"categories/{slug}.html"),
             encoding="utf-8",
         )
 
@@ -614,7 +665,7 @@ def build_articles(guides: dict[str, dict[str, Any]]) -> None:
                 h_idx += 1
                 lvl = min(max(int(b.get("level", 2)), 2), 4)
                 hid = slugify_heading(b["text"], h_idx)
-                blocks_html.append(f'<h{lvl} id="{hid}">{html_lib.escape(b["text"])}</h{lvl}>')
+                blocks_html.append(f'<h{lvl} id="{hid}">{html_lib.escape(b["text"])}<a class="h-anchor" href="#{hid}" aria-label="Liên kết tới mục này">#</a></h{lvl}>')
                 if lvl in (2, 3):
                     cls = "toc-h3" if lvl == 3 else ""
                     toc_items.append(f'<li><a class="{cls}" href="#{hid}">{html_lib.escape(b["text"])}</a></li>')
@@ -653,7 +704,7 @@ def build_articles(guides: dict[str, dict[str, Any]]) -> None:
                 alt = html_lib.escape(b.get("alt", ""))
                 cap = b.get("caption") or ""
                 cap_html = f"<figcaption>{html_lib.escape(cap)}</figcaption>" if cap else ""
-                blocks_html.append(f'<figure><img src="../assets/images/{fn}" alt="{alt}" loading="lazy"/>{cap_html}</figure>')
+                blocks_html.append(f'<figure><img src="../assets/images/{fn}" alt="{alt}"{size_attrs(fn)} loading="lazy"/>{cap_html}</figure>')
             elif t == "video":
                 fn = b["local_filename"]
                 cap_vi = html_lib.escape(b.get("caption_vi", "Video minh họa"))
@@ -722,19 +773,25 @@ def build_articles(guides: dict[str, dict[str, Any]]) -> None:
           </nav>
 
           <div class="article-layout">
-            <article>
+            <article data-article-slug="{slug}">
               <header class="article-header">
                 <div class="article-date">
                   <span class="badge"><span class="cat-dot" data-cat-accent="{cat_slug}"></span>{html_lib.escape(cat_name_vi)}</span>
                   <span>{html_lib.escape(g.get("date_display", ""))}</span>
                   <span>·</span>
-                  <span class="reading-time">~{mins} phút đọc</span>
+                  <span class="reading-time">{mins} phút đọc</span>
                 </div>
                 <h1>{html_lib.escape(g["title"])}</h1>
                 <p class="article-subtitle">{html_lib.escape(g["subtitle"])}</p>
                 <div class="article-author-bar">
                   {author_line}
-                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                    <div class="reader-tools" role="group" aria-label="Tùy chỉnh cách đọc">
+                      <button type="button" data-reader-size="-1" aria-label="Giảm cỡ chữ">A−</button>
+                      <button type="button" data-reader-size="1" aria-label="Tăng cỡ chữ">A+</button>
+                      <span class="reader-sep" aria-hidden="true"></span>
+                      <button type="button" data-reader-font-toggle aria-pressed="false" title="Đổi sang font có chân, dễ đọc bài dài">Có chân</button>
+                    </div>
                     <a class="btn btn-sm translator-pill" href="../credits.html"><img class="credits-avatar-xs" src="../assets/avatars/{html_lib.escape(SITE_META['credits']['avatar_filename'])}" alt="{html_lib.escape(SITE_META['credits']['author_name'])}" width="22" height="22"/><span>Bản dịch: {html_lib.escape(SITE_META['credits']['author_name'])}</span></a>
                     <a class="btn btn-sm" href="{html_lib.escape(g["source_url"])}" target="_blank" rel="noopener noreferrer">Bài gốc tiếng Anh &nearr;</a>
                   </div>
@@ -744,6 +801,13 @@ def build_articles(guides: dict[str, dict[str, Any]]) -> None:
               <div class="prose">
                 {"".join(blocks_html)}
               </div>
+              <div class="learn-box" data-learn-box hidden>
+                <div class="learn-box-text">
+                  <strong data-learn-title>Đọc xong bài này?</strong>
+                  <span data-learn-sub>Đánh dấu để theo dõi tiến độ học trên thiết bị này.</span>
+                </div>
+                <button class="btn btn-primary btn-sm" type="button" data-learn-toggle>Đánh dấu đã học</button>
+              </div>
               <nav class="article-nav">{"".join(nav_cards)}</nav>
             </article>
             {toc_block}
@@ -751,7 +815,8 @@ def build_articles(guides: dict[str, dict[str, Any]]) -> None:
         </div>"""
 
         (DOCS / "guides" / f"{slug}.html").write_text(
-            render_shell(g["title"], g["subtitle"], "../", cat_slug, body, is_article=True),
+            render_shell(g["title"], g["subtitle"], "../", cat_slug, body, is_article=True,
+                         og_image=first_image(g), page_path=f"guides/{slug}.html"),
             encoding="utf-8",
         )
 
@@ -788,7 +853,7 @@ def build_videos_page() -> None:
     </main>"""
 
     (DOCS / "videos.html").write_text(
-        render_shell("Series 11 Video Lồng Tiếng Việt", "Danh sách 11 tập video Grok Bot lồng tiếng Việt", "./", "videos", body),
+        render_shell("Series 11 Video Lồng Tiếng Việt", "Danh sách 11 tập video Grok Bot lồng tiếng Việt", "./", "videos", body, page_path="videos.html"),
         encoding="utf-8",
     )
 
@@ -877,7 +942,7 @@ def build_credits_page() -> None:
     </main>"""
 
     (DOCS / "credits.html").write_text(
-        render_shell(f"Ghi công · {cred['author_name']}", cred["subtitle"], "./", "credits", body),
+        render_shell(f"Ghi công · {cred['author_name']}", cred["subtitle"], "./", "credits", body, page_path="credits.html"),
         encoding="utf-8",
     )
 

@@ -5,10 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Grok Bot cho đội ngũ Kỹ thuật · Hướng dẫn Grok Bot</title>
   <meta name="description" content="Grok Bot dành cho các đội kỹ thuật muốn có đồng đội trực chiến ngay trên kho mã nguồn (repo), chứ không phải thêm một cửa sổ chat. Cẩm nang bao gồm cách vận hành cloud agent, vòng lặp review mã và các bot chuyên trách hoạt động như một tổ chức thu nhỏ."/>
+  <meta name="theme-color" content="#FAF8F4"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:locale" content="vi_VN"/>
+  <meta property="og:site_name" content="Hướng dẫn Grok Bot tiếng Việt"/>
+  <meta property="og:title" content="Grok Bot cho đội ngũ Kỹ thuật"/>
+  <meta property="og:description" content="Grok Bot dành cho các đội kỹ thuật muốn có đồng đội trực chiến ngay trên kho mã nguồn (repo), chứ không phải thêm một cửa sổ chat. Cẩm nang bao gồm cách vận hành cloud agent, vòng lặp review mã và các bot chuyên trách hoạt động như một tổ chức thu nhỏ."/>
+  <meta property="og:url" content="https://anlvdt.github.io/grok-bot-guides-vi/categories/engineering.html"/>
+  <meta property="og:image" content="https://anlvdt.github.io/grok-bot-guides-vi/assets/images/grok-bot-for-engineering__01_grok-bot-guides-grok-bot-for-engineering-hero-dc639380.jpg"/>
+  <meta name="twitter:card" content="summary_large_image"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-  <script>(function(){try{var t=localStorage.getItem('gb-theme-v2');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;650;700;800&family=Literata:opsz,wght@7..72,400;7..72,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <script>(function(){var d=document.documentElement;try{var t=localStorage.getItem('gb-theme-v2');if(t==='dark'||t==='light')d.setAttribute('data-theme',t);var r=JSON.parse(localStorage.getItem('gb-reader-v1')||'{}');if(r.font==='serif')d.setAttribute('data-reader-font','serif');if(typeof r.step==='number')d.style.setProperty('--reader-delta',(r.step*1.5)+'px');}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/css/style.css"/>
 </head>
 <body>
@@ -64,8 +73,8 @@
           <section class="section">
             <div class="section-head"><h2>Bài hướng dẫn (4)</h2></div>
             <div class="featured-grid">
-            <a class="guide-card" href="../guides/grok-bot-for-engineering.html">
-              <img class="guide-thumb" src="../assets/images/grok-bot-for-engineering__01_grok-bot-guides-grok-bot-for-engineering-hero-dc639380.jpg" alt="Grok Bot cho đội ngũ Kỹ thuật" loading="lazy"/>
+            <a class="guide-card" href="../guides/grok-bot-for-engineering.html" data-slug="grok-bot-for-engineering">
+              <img class="guide-thumb" src="../assets/images/grok-bot-for-engineering__01_grok-bot-guides-grok-bot-for-engineering-hero-dc639380.jpg" alt="" width="1600" height="840" loading="lazy"/>
               <div class="guide-card-body">
                 <div class="guide-meta-row">
                   <span class="badge"><span class="cat-dot" data-cat-accent="engineering"></span>Kỹ thuật</span>
@@ -75,12 +84,12 @@
                 <p>Cách tôi vận hành một dàn bot kỹ sư chuyên quản lý các tác tử đám mây, khép kín vòng phản hồi và điều phối phần việc còn lại của một tổ chức kỹ thuật thu nhỏ.</p>
                 <div class="guide-card-foot">
                   <span>Lingxi Li</span>
-                  <span class="reading-time">~15 phút đọc</span>
+                  <span class="reading-time">15 phút đọc</span>
                 </div>
               </div>
             </a>
-            <a class="guide-card" href="../guides/how-i-run-multiple-teams-of-grok-bots.html">
-              <img class="guide-thumb" src="../assets/images/how-i-run-multiple-teams-of-grok-bots__01_grok-bot-guides-how-i-run-multiple-teams-of-grok-bots-02-channel-b9dc982a.png" alt="Cách tôi điều hành nhiều nhóm Grok Bot cùng lúc" loading="lazy"/>
+            <a class="guide-card" href="../guides/how-i-run-multiple-teams-of-grok-bots.html" data-slug="how-i-run-multiple-teams-of-grok-bots">
+              <img class="guide-thumb" src="../assets/images/how-i-run-multiple-teams-of-grok-bots__01_grok-bot-guides-how-i-run-multiple-teams-of-grok-bots-02-channel-b9dc982a.png" alt="" width="1200" height="896" loading="lazy"/>
               <div class="guide-card-body">
                 <div class="guide-meta-row">
                   <span class="badge"><span class="cat-dot" data-cat-accent="engineering"></span>Kỹ thuật</span>
@@ -90,12 +99,12 @@
                 <p>Mỗi dự án có một kênh riêng, một đội hình bot phụ trách và một bảng Notion. Một mô hình thử nghiệm để điều phối các bot như một đội ngũ nhân sự thực thụ.</p>
                 <div class="guide-card-foot">
                   <span>Eric Zakariasson</span>
-                  <span class="reading-time">~4 phút đọc</span>
+                  <span class="reading-time">4 phút đọc</span>
                 </div>
               </div>
             </a>
-            <a class="guide-card" href="../guides/grok-bot-for-mobile-app-development.html">
-              <img class="guide-thumb" src="../assets/images/grok-bot-for-mobile-app-development__01_grok-bot-guides-grok-bot-for-mobile-app-development-bots-handoff-chat-a5851460.jpg" alt="Grok Bot cho phát triển ứng dụng di động" loading="lazy"/>
+            <a class="guide-card" href="../guides/grok-bot-for-mobile-app-development.html" data-slug="grok-bot-for-mobile-app-development">
+              <img class="guide-thumb" src="../assets/images/grok-bot-for-mobile-app-development__01_grok-bot-guides-grok-bot-for-mobile-app-development-bots-handoff-chat-a5851460.jpg" alt="" width="1920" height="1072" loading="lazy"/>
               <div class="guide-card-body">
                 <div class="guide-meta-row">
                   <span class="badge"><span class="cat-dot" data-cat-accent="engineering"></span>Kỹ thuật</span>
@@ -105,12 +114,12 @@
                 <p>Sáu bot, một studio game di động. Cách tôi dùng Grok Bot để xây dựng, phát hành và cải tiến Rank’em.</p>
                 <div class="guide-card-foot">
                   <span>Ryan Perry</span>
-                  <span class="reading-time">~8 phút đọc</span>
+                  <span class="reading-time">8 phút đọc</span>
                 </div>
               </div>
             </a>
-            <a class="guide-card" href="../guides/grok-bot-101.html">
-              <img class="guide-thumb" src="../assets/images/grok-bot-101__01_grok-bot-guides-grok-bot-101-hero-7d861d71.jpg" alt="Grok Bot 101" loading="lazy"/>
+            <a class="guide-card" href="../guides/grok-bot-101.html" data-slug="grok-bot-101">
+              <img class="guide-thumb" src="../assets/images/grok-bot-101__01_grok-bot-guides-grok-bot-101-hero-7d861d71.jpg" alt="" width="1600" height="840" loading="lazy"/>
               <div class="guide-card-body">
                 <div class="guide-meta-row">
                   <span class="badge"><span class="cat-dot" data-cat-accent="engineering"></span>Bắt đầu nhanh</span>
@@ -120,7 +129,7 @@
                 <p>Grok Bot là một tác tử sở hữu máy tính riêng. Tìm hiểu cách thiết lập một bot, kết nối các bot chuyên trách theo chuỗi và vận hành những quy trình làm việc tôi đang dùng hằng ngày.</p>
                 <div class="guide-card-foot">
                   <span>Matt Palmer</span>
-                  <span class="reading-time">~11 phút đọc</span>
+                  <span class="reading-time">11 phút đọc</span>
                 </div>
               </div>
             </a></div>

@@ -1,7 +1,13 @@
 (function () {
   const root = document.documentElement;
   const prefix = root.getAttribute('data-root-prefix') || './';
-  const saved = localStorage.getItem('gb-theme-v2') || 'light';
+  // Storage can throw (private mode, blocked site data): never let it break the page.
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } },
+    json(k, fallback) { try { const v = JSON.parse(this.get(k)); return v ?? fallback; } catch (e) { return fallback; } },
+  };
+  const saved = store.get('gb-theme-v2') || 'light';
   root.setAttribute('data-theme', saved);
 
   function normVi(s) {
@@ -30,7 +36,7 @@
     btn.addEventListener('click', () => {
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
-      localStorage.setItem('gb-theme-v2', next);
+      store.set('gb-theme-v2', next);
       updateThemeButtons();
     });
   });
@@ -312,4 +318,121 @@
       if (e.key === 'Escape') closeLightbox();
     });
   }
+
+  // 8. Learning progress (per-viewer, this device only)
+  const LEARNED_KEY = 'gb-learned-v1';
+  const LAST_KEY = 'gb-last-read-v1';
+  const learned = new Set(store.json(LEARNED_KEY, []).filter((x) => typeof x === 'string'));
+  const saveLearned = () => store.set(LEARNED_KEY, JSON.stringify([...learned]));
+
+  function paintCards() {
+    document.querySelectorAll('[data-slug]').forEach((card) => {
+      card.classList.toggle('is-learned', learned.has(card.getAttribute('data-slug')));
+    });
+  }
+  paintCards();
+
+  const meter = document.querySelector('[data-learn-progress]');
+  if (meter) {
+    const total = Number(meter.getAttribute('data-total')) || 19;
+    const n = Math.min(learned.size, total);
+    const pct = Math.round((n / total) * 100);
+    meter.querySelector('[data-learn-pct]').textContent = `${pct}%`;
+    meter.querySelector('[data-learn-fill]').style.width = `${pct}%`;
+    meter.querySelector('[data-learn-count]').textContent = n === 0
+      ? 'Chưa học bài nào. Bắt đầu với Grok Bot 101 nhé!'
+      : n >= total
+        ? `Tuyệt vời! Bạn đã học hết ${total}/${total} bài.`
+        : `Bạn đã học ${n}/${total} bài. Tiếp tục nào!`;
+    meter.classList.toggle('is-done', n >= total);
+  }
+
+  const resume = document.querySelector('[data-resume]');
+  const last = store.json(LAST_KEY, null);
+  if (resume && last && typeof last.url === 'string' && /^guides\/[a-z0-9-]+\.html$/.test(last.url) && !learned.has(last.slug)) {
+    resume.href = `${prefix}${last.url}#tiep-tuc`;
+    resume.querySelector('[data-resume-title]').textContent = last.title || 'Bài đang đọc dở';
+    resume.querySelector('[data-resume-bar]').style.width = `${Math.max(4, Math.min(100, Number(last.pct) || 0))}%`;
+    resume.hidden = false;
+  }
+
+  const articleSlug = articleEl?.getAttribute('data-article-slug');
+  const learnBox = document.querySelector('[data-learn-box]');
+  if (articleSlug && learnBox) {
+    const title = document.querySelector('.article-header h1')?.textContent?.trim() || '';
+    const btn = learnBox.querySelector('[data-learn-toggle]');
+    const paintBox = () => {
+      const done = learned.has(articleSlug);
+      learnBox.classList.toggle('is-learned', done);
+      learnBox.querySelector('[data-learn-title]').textContent = done ? '✓ Bạn đã hoàn thành bài này' : 'Đọc xong bài này?';
+      learnBox.querySelector('[data-learn-sub]').textContent = done
+        ? `Tiến độ: ${learned.size} bài đã học. Chuyển sang bài tiếp theo bên dưới.`
+        : 'Đánh dấu để theo dõi tiến độ học trên thiết bị này.';
+      btn.textContent = done ? 'Bỏ đánh dấu' : 'Đánh dấu đã học';
+    };
+    btn.addEventListener('click', () => {
+      if (learned.has(articleSlug)) learned.delete(articleSlug); else learned.add(articleSlug);
+      saveLearned();
+      paintBox();
+    });
+    learnBox.hidden = false;
+    paintBox();
+
+    // Remember where the reader is, for the "Tiếp tục học" card on the homepage.
+    let saveTimer = 0;
+    const rememberPosition = () => {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        const rect = articleEl.getBoundingClientRect();
+        const total = Math.max(articleEl.offsetHeight - window.innerHeight, 1);
+        const pct = Math.round(Math.min(Math.max(-rect.top, 0) / total, 1) * 100);
+        store.set(LAST_KEY, JSON.stringify({ slug: articleSlug, title, url: `guides/${articleSlug}.html`, pct }));
+      }, 400);
+    };
+    // Resume from the homepage card: jump back to the saved reading position.
+    if (location.hash === '#tiep-tuc') {
+      const saved = store.json(LAST_KEY, null);
+      if (saved && saved.slug === articleSlug && Number(saved.pct) > 0) {
+        const jump = () => {
+          const total = Math.max(articleEl.offsetHeight - window.innerHeight, 1);
+          const top = articleEl.getBoundingClientRect().top + window.scrollY;
+          window.scrollTo({ top: top + (Number(saved.pct) / 100) * total, behavior: 'instant' });
+        };
+        jump();
+        // Re-apply once late layout (fonts, video posters) has settled.
+        if (document.readyState !== 'complete') window.addEventListener('load', jump, { once: true });
+      }
+      history.replaceState(null, '', location.pathname);
+    }
+    // Save only after a real scroll, so merely opening an article never wipes the saved position.
+    window.addEventListener('scroll', rememberPosition, { passive: true });
+  }
+
+  // 9. Reader tools: text size (−2…+4 steps of 1.5px) and serif/sans typeface
+  const READER_KEY = 'gb-reader-v1';
+  const reader = Object.assign({ step: 0, font: 'sans' }, store.json(READER_KEY, {}));
+  const sizeBtns = document.querySelectorAll('[data-reader-size]');
+  const fontBtn = document.querySelector('[data-reader-font-toggle]');
+  function applyReader() {
+    reader.step = Math.max(-2, Math.min(4, Number(reader.step) || 0));
+    root.style.setProperty('--reader-delta', `${reader.step * 1.5}px`);
+    if (reader.font === 'serif') root.setAttribute('data-reader-font', 'serif');
+    else root.removeAttribute('data-reader-font');
+    sizeBtns.forEach((b) => {
+      const dir = Number(b.getAttribute('data-reader-size'));
+      b.disabled = (dir < 0 && reader.step <= -2) || (dir > 0 && reader.step >= 4);
+    });
+    if (fontBtn) fontBtn.setAttribute('aria-pressed', String(reader.font === 'serif'));
+  }
+  sizeBtns.forEach((b) => b.addEventListener('click', () => {
+    reader.step += Number(b.getAttribute('data-reader-size'));
+    applyReader();
+    store.set(READER_KEY, JSON.stringify(reader));
+  }));
+  if (fontBtn) fontBtn.addEventListener('click', () => {
+    reader.font = reader.font === 'serif' ? 'sans' : 'serif';
+    applyReader();
+    store.set(READER_KEY, JSON.stringify(reader));
+  });
+  if (sizeBtns.length || fontBtn) applyReader();
 })();

@@ -5,10 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Trang chủ · Hướng dẫn Grok Bot</title>
   <meta name="description" content="Cẩm nang thực chiến cho đồng đội AI."/>
+  <meta name="theme-color" content="#FAF8F4"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:locale" content="vi_VN"/>
+  <meta property="og:site_name" content="Hướng dẫn Grok Bot tiếng Việt"/>
+  <meta property="og:title" content="Trang chủ"/>
+  <meta property="og:description" content="Cẩm nang thực chiến cho đồng đội AI."/>
+  <meta property="og:url" content="https://anlvdt.github.io/grok-bot-guides-vi/"/>
+  <meta property="og:image" content="https://anlvdt.github.io/grok-bot-guides-vi/assets/images/grok-bot-101__01_grok-bot-guides-grok-bot-101-hero-7d861d71.jpg"/>
+  <meta name="twitter:card" content="summary_large_image"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-  <script>(function(){try{var t=localStorage.getItem('gb-theme-v2');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;650;700;800&family=Literata:opsz,wght@7..72,400;7..72,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <script>(function(){var d=document.documentElement;try{var t=localStorage.getItem('gb-theme-v2');if(t==='dark'||t==='light')d.setAttribute('data-theme',t);var r=JSON.parse(localStorage.getItem('gb-reader-v1')||'{}');if(r.font==='serif')d.setAttribute('data-reader-font','serif');if(typeof r.step==='number')d.style.setProperty('--reader-delta',(r.step*1.5)+'px');}catch(e){}})();</script>
   <link rel="stylesheet" href="./assets/css/style.css"/>
 </head>
 <body>
@@ -53,15 +62,20 @@
 
   
     <main class="container">
-      <section class="hero">
+      <section class="hero home-hero">
         <div class="hero-kicker"><span class="hero-kicker-dot" aria-hidden="true"></span>Chuyển ngữ tiếng Việt 100% từ x.ai/bot/guides · Học qua bài viết &amp; 11 video thực chiến</div>
         <h1>Hướng dẫn Grok Bot</h1>
         <p class="lead">Toàn bộ 19 bài hướng dẫn chính thức từ x.ai/bot/guides được chuyển ngữ đầy đủ sang tiếng Việt, kèm 66 hình ảnh Việt hóa và series 11 video lồng tiếng Việt.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#learning-path">Bắt đầu lộ trình 3 bước</a>
-          <a class="btn" href="#all-guides">Xem toàn bộ 19 hướng dẫn</a>
-          <a class="btn" href="./videos.html">Series 11 Video Lồng Tiếng</a>
+          <a class="btn" href="#all-guides">Tất cả 19 bài</a>
+          <a class="btn" href="./videos.html">11 video lồng tiếng</a>
         </div>
+        <a class="resume-card" data-resume hidden href="#">
+          <span class="resume-kicker">Tiếp tục học</span>
+          <strong data-resume-title></strong>
+          <span class="resume-bar" aria-hidden="true"><i data-resume-bar></i></span>
+        </a>
         <div class="stats-strip">
           <div class="stat-cell"><div class="stat-val">19</div><div class="stat-lbl">Bài hướng dẫn đầy đủ</div></div>
           <div class="stat-cell"><div class="stat-val">9</div><div class="stat-lbl">Chuyên mục vai trò</div></div>
@@ -76,11 +90,18 @@
             <h2>Lộ trình học nhanh Grok Bot</h2>
             <span class="section-sub">3 bước từ nhập môn đến thực chiến theo đúng công việc của bạn</span>
           </div>
+          <div class="learn-progress" data-learn-progress data-total="19">
+            <div class="learn-progress-top">
+              <span data-learn-count>Chưa học bài nào. Bắt đầu với Grok Bot 101 nhé!</span>
+              <span class="learn-progress-pct" data-learn-pct>0%</span>
+            </div>
+            <div class="learn-progress-track" aria-hidden="true"><i data-learn-fill></i></div>
+          </div>
           <div class="path-grid">
             <div class="path-step" data-cat-accent="getting-started">
               <div class="path-step-head">
                 <span class="path-step-num">Bước 01</span>
-                <span class="badge">~15 phút · Nhập môn</span>
+                <span class="badge">15 phút · Nhập môn</span>
               </div>
               <h3>Hiểu Grok Bot &amp; tự tạo bot đầu tiên</h3>
               <p>Nắm vững khái niệm máy tính cho bot, cấu trúc prompt 3 phần và cách chuỗi nhiều bot phối hợp tự động.</p>
@@ -93,7 +114,7 @@
             <div class="path-step" data-cat-accent="engineering">
               <div class="path-step-head">
                 <span class="path-step-num">Bước 02</span>
-                <span class="badge">~15 phút · Theo vai trò</span>
+                <span class="badge">15 phút · Theo vai trò</span>
               </div>
               <h3>Áp dụng đúng quy trình cho nghề của bạn</h3>
               <p>Chọn ngay lĩnh vực của bạn để đọc case study thực tế, prompt mẫu và các bot gợi ý từ đội ngũ xAI.</p>
@@ -195,8 +216,8 @@
           <span class="section-sub">5 bài tiêu biểu minh họa cách đội ngũ xAI làm việc cùng bot</span>
         </div>
         <div class="featured-grid">
-        <a class="guide-card featured-hero" href="./guides/grok-bot-for-marketing.html">
-          <img class="guide-thumb" src="./assets/images/grok-bot-for-marketing__01_grok_bot_for_marketing-4b741aaf.png" alt="Grok Bot dành cho Marketing" loading="lazy"/>
+        <a class="guide-card featured-hero" href="./guides/grok-bot-for-marketing.html" data-slug="grok-bot-for-marketing">
+          <img class="guide-thumb" src="./assets/images/grok-bot-for-marketing__01_grok_bot_for_marketing-4b741aaf.png" alt="" width="1920" height="1008" loading="lazy"/>
           <div class="guide-card-body">
             <div class="guide-meta-row">
               <span class="badge"><span class="cat-dot" data-cat-accent="marketing"></span>Marketing</span>
@@ -206,12 +227,12 @@
             <p>Sáu con bot marketing tự nghiên cứu đối thủ, soạn thảo định vị trên Google Docs, dựng bộ khung chiến dịch Google Ads và mở PR trên trang web marketing.</p>
             <div class="guide-card-foot">
               <span>Josh Kim</span>
-              <span class="reading-time">~9 phút đọc</span>
+              <span class="reading-time">9 phút đọc</span>
             </div>
           </div>
         </a>
-        <a class="guide-card" href="./guides/grok-bot-for-linear.html">
-          <img class="guide-thumb" src="./assets/images/grok-bot-for-linear__01_grok_bot_for_linear-91ade7a5.png" alt="Grok Bot cho Linear" loading="lazy"/>
+        <a class="guide-card" href="./guides/grok-bot-for-linear.html" data-slug="grok-bot-for-linear">
+          <img class="guide-thumb" src="./assets/images/grok-bot-for-linear__01_grok_bot_for_linear-91ade7a5.png" alt="" width="1200" height="630" loading="lazy"/>
           <div class="guide-card-body">
             <div class="guide-meta-row">
               <span class="badge"><span class="cat-dot" data-cat-accent="product"></span>Sản phẩm</span>
@@ -221,12 +242,12 @@
             <p>Kết nối Linear và Grok Bot để điều tra vấn đề sản phẩm, lập kế hoạch công việc và điều phối các tác tử lập trình. Mọi quyết định đều giữ nguyên lý do đi kèm.</p>
             <div class="guide-card-foot">
               <span>Cristina Cordova</span>
-              <span class="reading-time">~9 phút đọc</span>
+              <span class="reading-time">9 phút đọc</span>
             </div>
           </div>
         </a>
-        <a class="guide-card" href="./guides/grok-bot-for-founder-led-sales.html">
-          <img class="guide-thumb" src="./assets/images/grok-bot-for-founder-led-sales__01_grok_bot_for_founderled_sales-d939c4a2.png" alt="Grok Bot cho bán hàng do nhà sáng lập dẫn dắt" loading="lazy"/>
+        <a class="guide-card" href="./guides/grok-bot-for-founder-led-sales.html" data-slug="grok-bot-for-founder-led-sales">
+          <img class="guide-thumb" src="./assets/images/grok-bot-for-founder-led-sales__01_grok_bot_for_founderled_sales-d939c4a2.png" alt="" width="1920" height="1008" loading="lazy"/>
           <div class="guide-card-body">
             <div class="guide-meta-row">
               <span class="badge"><span class="cat-dot" data-cat-accent="sales"></span>Kinh doanh</span>
@@ -236,12 +257,12 @@
             <p>Cách bán hàng ở vai trò nhà sáng lập với Grok Bot: nghiên cứu ICP, tiếp cận đối tác đồng thiết kế (design partner), chuẩn bị cuộc gọi, xây dựng cẩm nang thực chiến cho khách hàng đầu tiên và dự báo pipeline.</p>
             <div class="guide-card-foot">
               <span>Simon Lackowski</span>
-              <span class="reading-time">~13 phút đọc</span>
+              <span class="reading-time">13 phút đọc</span>
             </div>
           </div>
         </a>
-        <a class="guide-card" href="./guides/grok-bot-for-performance-marketing.html">
-          <img class="guide-thumb" src="./assets/images/grok-bot-for-performance-marketing__01_grok_bot_for_performance_marketing-copy-13908a90.png" alt="Grok Bot dành cho Performance Marketing" loading="lazy"/>
+        <a class="guide-card" href="./guides/grok-bot-for-performance-marketing.html" data-slug="grok-bot-for-performance-marketing">
+          <img class="guide-thumb" src="./assets/images/grok-bot-for-performance-marketing__01_grok_bot_for_performance_marketing-copy-13908a90.png" alt="" width="1920" height="1008" loading="lazy"/>
           <div class="guide-card-body">
             <div class="guide-meta-row">
               <span class="badge"><span class="cat-dot" data-cat-accent="marketing"></span>Marketing</span>
@@ -251,12 +272,12 @@
             <p>Cách chúng tôi dựng cả một chương trình quảng cáo hoàn chỉnh với một đội ngũ bot, và những phần việc chúng tôi vẫn tự tay đảm nhiệm.</p>
             <div class="guide-card-foot">
               <span>Miguel Cruz</span>
-              <span class="reading-time">~13 phút đọc</span>
+              <span class="reading-time">13 phút đọc</span>
             </div>
           </div>
         </a>
-        <a class="guide-card" href="./guides/grok-bot-for-post-sales.html">
-          <img class="guide-thumb" src="./assets/images/grok-bot-for-post-sales__01_grok_bot_for_post_sales-2ae3553f.png" alt="Grok Bot cho hậu mãi (Post-Sales)" loading="lazy"/>
+        <a class="guide-card" href="./guides/grok-bot-for-post-sales.html" data-slug="grok-bot-for-post-sales">
+          <img class="guide-thumb" src="./assets/images/grok-bot-for-post-sales__01_grok_bot_for_post_sales-2ae3553f.png" alt="" width="1920" height="1008" loading="lazy"/>
           <div class="guide-card-body">
             <div class="guide-meta-row">
               <span class="badge"><span class="cat-dot" data-cat-accent="sales"></span>Kinh doanh</span>
@@ -266,7 +287,7 @@
             <p>Cách tôi vận hành mảng hậu mãi với một bot Chánh văn phòng, các bot chuyên trách từng tài khoản và những routine (tác vụ định kỳ) giúp chuẩn bị cuộc gọi cũng như ngăn lời hứa bị trôi mất.</p>
             <div class="guide-card-foot">
               <span>Blake Schuller</span>
-              <span class="reading-time">~12 phút đọc</span>
+              <span class="reading-time">12 phút đọc</span>
             </div>
           </div>
         </a></div>
@@ -288,11 +309,11 @@
           <div class="pill-group"><button class="filter-pill active" type="button" data-filter="all">Tất cả (19)</button><button class="filter-pill" type="button" data-filter="getting-started"><span class="cat-dot" data-cat-accent="getting-started"></span>Bắt đầu nhanh</button><button class="filter-pill" type="button" data-filter="design"><span class="cat-dot" data-cat-accent="design"></span>Thiết kế</button><button class="filter-pill" type="button" data-filter="product"><span class="cat-dot" data-cat-accent="product"></span>Sản phẩm</button><button class="filter-pill" type="button" data-filter="engineering"><span class="cat-dot" data-cat-accent="engineering"></span>Kỹ thuật</button><button class="filter-pill" type="button" data-filter="support"><span class="cat-dot" data-cat-accent="support"></span>Hỗ trợ khách hàng</button><button class="filter-pill" type="button" data-filter="marketing"><span class="cat-dot" data-cat-accent="marketing"></span>Marketing</button><button class="filter-pill" type="button" data-filter="recruiting"><span class="cat-dot" data-cat-accent="recruiting"></span>Tuyển dụng</button><button class="filter-pill" type="button" data-filter="sales"><span class="cat-dot" data-cat-accent="sales"></span>Kinh doanh</button><button class="filter-pill" type="button" data-filter="legal"><span class="cat-dot" data-cat-accent="legal"></span>Pháp chế</button></div>
         </div>
         <div class="guides-grid">
-        <a class="guide-card" href="./guides/grok-bot-101.html" data-guide-card data-cat="getting-started" data-search="Grok Bot 101 Grok Bot là một tác tử sở hữu máy tính riêng. Tìm hiểu cách thiết lập một bot, kết nối các bot chuyên trách theo chuỗi và vận hành những quy trình làm việc tôi đang dùng hằng ngày. Bắt đầu nhanh Matt Palmer">
+        <a class="guide-card guide-card--compact" href="./guides/grok-bot-101.html" data-slug="grok-bot-101" data-guide-card data-cat="getting-started" data-search="Grok Bot 101 Grok Bot là một tác tử sở hữu máy tính riêng. Tìm hiểu cách thiết lập một bot, kết nối các bot chuyên trách theo chuỗi và vận hành những quy trình làm việc tôi đang dùng hằng ngày. Bắt đầu nhanh Matt Palmer">
           <div class="guide-card-body">
             <div class="guide-meta-row">
               <span class="badge"><span class="cat-dot" data-cat-accent="getting-started"></span>Bắt đầu nhanh</span>
-              <span class="reading-time">~11 phút đọc</span>
+              <span class="reading-time">11 phút đọc</span>
             </div>
             <h3>Grok Bot 101</h3>
             <p>Grok Bot là một tác tử sở hữu máy tính riêng. Tìm hiểu cách thiết lập một bot, kết nối các bot chuyên trách theo chuỗi và vận hành những quy trình làm việc tôi đang dùng hằng ngày.</p>
@@ -302,11 +323,11 @@
             </div>
           </div>
         </a>
-        <a class="guide-card" href="./guides/grok-bot-for-work.html" data-guide-card data-cat="getting-started" data-search="Grok Bot cho công việc Bốn bot đã thay đổi năng suất làm việc của tôi: Inbox Manager, Calendar EA, Intel Scout và Bot Boss đóng vai trò cổng điều phối duy nhất. Bắt đầu nhanh Josh Kim">
+        <a class="guide-card guide-card--compact" href="./guides/grok-bot-for-work.html" data-slug="grok-bot-for-work" data-guide-card data-cat="getting-started" data-search="Grok Bot cho công việc Bốn bot đã thay đổi năng suất làm việc của tôi: Inbox Manager, Calendar EA, Intel Scout và Bot Boss đóng vai trò cổng điều phối duy nhất. Bắt đầu nhanh Josh Kim">
           <div class="guide-card-body">
             <div class="guide-meta-row">
               <span class="badge"><span class="cat-dot" data-cat-accent="getting-started"></span>Bắt đầu nhanh</span>
-              <span class="reading-time">~6 phút đọc</span>
+              <span class="reading-time">6 phút đọc</span>
             </div>
             <h3>Grok Bot cho công việc</h3>
             <p>Bốn bot đã thay đổi năng suất làm việc của tôi: Inbox Manager, Calendar EA, Intel Scout và Bot Boss đóng vai trò cổng điều phối duy nhất.</p>
@@ -316,11 +337,11 @@
             </div>
           </div>
         </a>
-        <a class="guide-card" href="./guides/templates-for-grok-bot.html" data-guide-card data-cat="getting-started" data-search="Mẫu bot (Template) cho Grok Bot Mẫu bot (template) chia sẻ một bot dưới dạng công thức, không phải bản sao y hệt. Những gì được đóng gói, cách xuất bản một mẫu và cách cài đặt mẫu của người khác. Bắt đầu nhanh Matt Palmer">
+        <a class="guide-card guide-card--compact" href="./guides/templates-for-grok-bot.html" data-slug="templates-for-grok-bot" data-guide-card data-cat="getting-started" data-search="Mẫu bot (Template) cho Grok Bot Mẫu bot (template) chia sẻ một bot dưới dạng công thức, không phải bản sao y hệt. Những gì được đóng gói, cách xuất bản một mẫu và cách cài đặt mẫu của người khác. Bắt đầu nhanh Matt Palmer">
           <div class="guide-card-body">
             <div class="guide-meta-row">
               <span class="badge"><span class="cat-dot" data-cat-accent="getting-started"></span>Bắt đầu nhanh</span>
-              <span class="reading-time">~7 phút đọc</span>
+              <span class="reading-time">7 phút đọc</span>
             </div>
             <h3>Mẫu bot (Template) cho Grok Bot</h3>
             <p>Mẫu bot (template) chia sẻ một bot dưới dạng công thức, không phải bản sao y hệt. Những gì được đóng gói, cách xuất bản một mẫu và cách cài đặt mẫu của người khác.</p>
@@ -330,11 +351,11 @@
             </div>
           </div>
         </a>
-        <a class="guide-card" href="./guides/how-i-run-multiple-teams-of-grok-bots.html" data-guide-card data-cat="engineering" data-search="Cách tôi điều hành nhiều nhóm Grok Bot cùng lúc Mỗi dự án có một kênh riêng, một đội hình bot phụ trách và một bảng Notion. Một mô hình thử nghiệm để điều phối các bot như một đội ngũ nhân sự thực thụ. Kỹ thuật Eric Zakariasson">
+        <a class="guide-card guide-card--compact" href="./guides/how-i-run-multiple-teams-of-grok-bots.html" data-slug="how-i-run-multiple-teams-of-grok-bots" data-guide-card data-cat="engineering" data-search="Cách tôi điều hành nhiều nhóm Grok Bot cùng lúc Mỗi dự án có một kênh riêng, một đội hình bot phụ trách và một bảng Notion. Một mô hình thử nghiệm để điều phối các bot như một đội ngũ nhân sự thực thụ. Kỹ thuật Eric Zakariasson">
           <div class="guide-card-body">
             <div class="guide-meta-row">
               <span class="badge"><span class="cat-dot" data-cat-accent="engineering"></span>Kỹ thuật</span>
-              <span class="reading-time">~4 phút đọc</span>
+              <span class="reading-time">4 phút đọc</span>
             </div>
             <h3>Cách tôi điều hành nhiều nhóm Grok Bot cùng lúc</h3>
             <p>Mỗi dự án có một kênh riêng, một đội hình bot phụ trách và một bảng Notion. Một mô hình thử nghiệm để điều phối các bot như một đội ngũ nhân sự thực thụ.</p>
@@ -344,11 +365,11 @@
             </div>
           </div>
         </a>
-        <a class="guide-card" href="./guides/designing-grok-bot-with-grok-bot.html" data-guide-card data-cat="design" data-search="Thiết kế Grok Bot bằng chính Grok Bot Cách một nhà thiết kế sử dụng các tác tử Grok Bot luôn sẵn sàng hoạt động để khám phá nhiều ý tưởng hơn, làm việc với tài nguyên sản phẩm thật và giữ quyền đánh giá của con người trong vòng lặp. Thiết kế John Bai">
+        <a class="guide-card guide-card--compact" href="./guides/designing-grok-bot-with-grok-bot.html" data-slug="designing-grok-bot-with-grok-bot" data-guide-card data-cat="design" data-search="Thiết kế Grok Bot bằng chính Grok Bot Cách một nhà thiết kế sử dụng các tác tử Grok Bot luôn sẵn sàng hoạt động để khám phá nhiều ý tưởng hơn, làm việc với tài nguyên sản phẩm thật và giữ quyền đánh giá của con người trong vòng lặp. Thiết kế John Bai">
           <div class="guide-card-body">
             <div class="guide-meta-row">
               <span class="badge"><span class="cat-dot" data-cat-accent="design"></span>Thiết kế</span>
-              <span class="reading-time">~9 phút đọc</span>
+              <span class="reading-time">9 phút đọc</span>
             </div>
             <h3>Thiết kế Grok Bot bằng chính Grok Bot</h3>
             <p>Cách một nhà thiết kế sử dụng các tác tử Grok Bot luôn sẵn sàng hoạt động để khám phá nhiều ý tưởng hơn, làm việc với tài nguyên sản phẩm thật và giữ quyền đánh giá của con người trong vòng lặp.</p>
@@ -358,11 +379,11 @@
             </div>
           </div>
         </a>
-        <a class="guide-card" href="./guides/grok-bot-for-engineering.html" data-guide-card data-cat="engineering" data-search="Grok Bot cho đội ngũ Kỹ thuật Cách tôi vận hành một dàn bot kỹ sư chuyên quản lý các tác tử đám mây, khép kín vòng phản hồi và điều phối phần việc còn lại của một tổ chức kỹ thuật thu nhỏ. Kỹ thuật Lingxi Li">
+        <a class="guide-card guide-card--compact" href="./guides/grok-bot-for-engineering.html" data-slug="grok-bot-for-engineering" data-guide-card data-cat="engineering" data-search="Grok Bot cho đội ngũ Kỹ thuật Cách tôi vận hành một dàn bot kỹ sư chuyên quản lý các tác tử đám mây, khép kín vòng phản hồi và điều phối phần việc còn lại của một tổ chức kỹ thuật thu nhỏ. Kỹ thuật Lingxi Li">
           <div class="guide-card-body">
             <div class="guide-meta-row">
               <span class="badge"><span class="cat-dot" data-cat-accent="engineering"></span>Kỹ thuật</span>
-              <span class="reading-time">~15 phút đọc</span>
+              <span class="reading-time">15 phút đọc</span>
             </div>
             <h3>Grok Bot cho đội ngũ Kỹ thuật</h3>
             <p>Cách tôi vận hành một dàn bot kỹ sư chuyên quản lý các tác tử đám mây, khép kín vòng phản hồi và điều phối phần việc còn lại của một tổ chức kỹ thuật thu nhỏ.</p>
@@ -372,11 +393,11 @@
             </div>
           </div>
         </a>
-        <a class="guide-card" href="./guides/grok-bot-for-linear.html" data-guide-card data-cat="product" data-search="Grok Bot cho Linear Kết nối Linear và Grok Bot để điều tra vấn đề sản phẩm, lập kế hoạch công việc và điều phối các tác tử lập trình. Mọi quyết định đều giữ nguyên lý do đi kèm. Sản phẩm Cristina Cordova">
+        <a class="guide-card guide-card--compact" href="./guides/grok-bot-for-linear.html" data-slug="grok-bot-for-linear" data-guide-card data-cat="product" data-search="Grok Bot cho Linear Kết nối Linear và Grok Bot để điều tra vấn đề sản phẩm, lập kế hoạch công việc và điều phối các tác tử lập trình. Mọi quyết định đều giữ nguyên lý do đi kèm. Sản phẩm Cristina Cordova">
           <div class="guide-card-body">
             <div class="guide-meta-row">
               <span class="badge"><span class="cat-dot" data-cat-accent="product"></span>Sản phẩm</span>
-              <span class="reading-time">~9 phút đọc</span>
+              <span class="reading-time">9 phút đọc</span>
             </div>
             <h3>Grok Bot cho Linear</h3>
             <p>Kết nối Linear và Grok Bot để điều tra vấn đề sản phẩm, lập kế hoạch công việc và điều phối các tác tử lập trình. Mọi quyết định đều giữ nguyên lý do đi kèm.</p>
@@ -386,11 +407,11 @@
             </div>
           </div>
         </a>
-        <a class="guide-card" href="./guides/grok-bot-for-mobile-app-development.html" data-guide-card data-cat="engineering" data-search="Grok Bot cho phát triển ứng dụng di động Sáu bot, một studio game di động. Cách tôi dùng Grok Bot để xây dựng, phát hành và cải tiến Rank’em. Kỹ thuật Ryan Perry">
+        <a class="guide-card guide-card--compact" href="./guides/grok-bot-for-mobile-app-development.html" data-slug="grok-bot-for-mobile-app-development" data-guide-card data-cat="engineering" data-search="Grok Bot cho phát triển ứng dụng di động Sáu bot, một studio game di động. Cách tôi dùng Grok Bot để xây dựng, phát hành và cải tiến Rank’em. Kỹ thuật Ryan Perry">
           <div class="guide-card-body">
             <div class="guide-meta-row">
               <span class="badge"><span class="cat-dot" data-cat-accent="engineering"></span>Kỹ thuật</span>
-              <span class="reading-time">~8 phút đọc</span>
+              <span class="reading-time">8 phút đọc</span>
             </div>
             <h3>Grok Bot cho phát triển ứng dụng di động</h3>
             <p>Sáu bot, một studio game di động. Cách tôi dùng Grok Bot để xây dựng, phát hành và cải tiến Rank’em.</p>
@@ -400,11 +421,11 @@
             </div>
           </div>
         </a>
-        <a class="guide-card" href="./guides/grok-bot-for-pms.html" data-guide-card data-cat="product" data-search="Grok Bot dành cho PM Lần đầu tiên, một PM có thể sở hữu đội ngũ báo cáo trực tiếp cho mình. Danh sách việc cần chú ý, xuất xưởng phần mềm, và những con bot tôi thực sự đang vận hành. Sản phẩm Kevin Niparko">
+        <a class="guide-card guide-card--compact" href="./guides/grok-bot-for-pms.html" data-slug="grok-bot-for-pms" data-guide-card data-cat="product" data-search="Grok Bot dành cho PM Lần đầu tiên, một PM có thể sở hữu đội ngũ báo cáo trực tiếp cho mình. Danh sách việc cần chú ý, xuất xưởng phần mềm, và những con bot tôi thực sự đang vận hành. Sản phẩm Kevin Niparko">
           <div class="guide-card-body">
             <div class="guide-meta-row">
               <span class="badge"><span class="cat-dot" data-cat-accent="product"></span>Sản phẩm</span>
-              <span class="reading-time">~14 phút đọc</span>
+              <span class="reading-time">14 phút đọc</span>
             </div>
             <h3>Grok Bot dành cho PM</h3>
             <p>Lần đầu tiên, một PM có thể sở hữu đội ngũ báo cáo trực tiếp cho mình. Danh sách việc cần chú ý, xuất xưởng phần mềm, và những con bot tôi thực sự đang vận hành.</p>
@@ -414,11 +435,11 @@
             </div>
           </div>
         </a>
-        <a class="guide-card" href="./guides/grok-bot-for-marketing.html" data-guide-card data-cat="marketing" data-search="Grok Bot dành cho Marketing Sáu con bot marketing tự nghiên cứu đối thủ, soạn thảo định vị trên Google Docs, dựng bộ khung chiến dịch Google Ads và mở PR trên trang web marketing. Marketing Josh Kim">
+        <a class="guide-card guide-card--compact" href="./guides/grok-bot-for-marketing.html" data-slug="grok-bot-for-marketing" data-guide-card data-cat="marketing" data-search="Grok Bot dành cho Marketing Sáu con bot marketing tự nghiên cứu đối thủ, soạn thảo định vị trên Google Docs, dựng bộ khung chiến dịch Google Ads và mở PR trên trang web marketing. Marketing Josh Kim">
           <div class="guide-card-body">
             <div class="guide-meta-row">
               <span class="badge"><span class="cat-dot" data-cat-accent="marketing"></span>Marketing</span>
-              <span class="reading-time">~9 phút đọc</span>
+              <span class="reading-time">9 phút đọc</span>
             </div>
             <h3>Grok Bot dành cho Marketing</h3>
             <p>Sáu con bot marketing tự nghiên cứu đối thủ, soạn thảo định vị trên Google Docs, dựng bộ khung chiến dịch Google Ads và mở PR trên trang web marketing.</p>
@@ -428,11 +449,11 @@
             </div>
           </div>
         </a>
-        <a class="guide-card" href="./guides/grok-bot-for-performance-marketing.html" data-guide-card data-cat="marketing" data-search="Grok Bot dành cho Performance Marketing Cách chúng tôi dựng cả một chương trình quảng cáo hoàn chỉnh với một đội ngũ bot, và những phần việc chúng tôi vẫn tự tay đảm nhiệm. Marketing Miguel Cruz">
+        <a class="guide-card guide-card--compact" href="./guides/grok-bot-for-performance-marketing.html" data-slug="grok-bot-for-performance-marketing" data-guide-card data-cat="marketing" data-search="Grok Bot dành cho Performance Marketing Cách chúng tôi dựng cả một chương trình quảng cáo hoàn chỉnh với một đội ngũ bot, và những phần việc chúng tôi vẫn tự tay đảm nhiệm. Marketing Miguel Cruz">
           <div class="guide-card-body">
             <div class="guide-meta-row">
               <span class="badge"><span class="cat-dot" data-cat-accent="marketing"></span>Marketing</span>
-              <span class="reading-time">~13 phút đọc</span>
+              <span class="reading-time">13 phút đọc</span>
             </div>
             <h3>Grok Bot dành cho Performance Marketing</h3>
             <p>Cách chúng tôi dựng cả một chương trình quảng cáo hoàn chỉnh với một đội ngũ bot, và những phần việc chúng tôi vẫn tự tay đảm nhiệm.</p>
@@ -442,11 +463,11 @@
             </div>
           </div>
         </a>
-        <a class="guide-card" href="./guides/grok-bot-for-gtm.html" data-guide-card data-cat="sales" data-search="Grok Bot dành cho GTM Cách tôi sử dụng Grok Bot cho mảng Enterprise GTM tại SpaceXSI: bot Chánh văn phòng, các prompt tìm kiếm khách hàng và theo dõi tài khoản, cập nhật slide trực tiếp, cùng phần còn lại của đội ngũ. Kinh doanh Krista Letz">
+        <a class="guide-card guide-card--compact" href="./guides/grok-bot-for-gtm.html" data-slug="grok-bot-for-gtm" data-guide-card data-cat="sales" data-search="Grok Bot dành cho GTM Cách tôi sử dụng Grok Bot cho mảng Enterprise GTM tại SpaceXSI: bot Chánh văn phòng, các prompt tìm kiếm khách hàng và theo dõi tài khoản, cập nhật slide trực tiếp, cùng phần còn lại của đội ngũ. Kinh doanh Krista Letz">
           <div class="guide-card-body">
             <div class="guide-meta-row">
               <span class="badge"><span class="cat-dot" data-cat-accent="sales"></span>Kinh doanh</span>
-              <span class="reading-time">~9 phút đọc</span>
+              <span class="reading-time">9 phút đọc</span>
             </div>
             <h3>Grok Bot dành cho GTM</h3>
             <p>Cách tôi sử dụng Grok Bot cho mảng Enterprise GTM tại SpaceXSI: bot Chánh văn phòng, các prompt tìm kiếm khách hàng và theo dõi tài khoản, cập nhật slide trực tiếp, cùng phần còn lại của đội ngũ.</p>
@@ -456,11 +477,11 @@
             </div>
           </div>
         </a>
-        <a class="guide-card" href="./guides/grok-bot-for-founder-led-sales.html" data-guide-card data-cat="sales" data-search="Grok Bot cho bán hàng do nhà sáng lập dẫn dắt Cách bán hàng ở vai trò nhà sáng lập với Grok Bot: nghiên cứu ICP, tiếp cận đối tác đồng thiết kế (design partner), chuẩn bị cuộc gọi, xây dựng cẩm nang thực chiến cho khách hàng đầu tiên và dự báo pipeline. Kinh doanh Simon Lackowski">
+        <a class="guide-card guide-card--compact" href="./guides/grok-bot-for-founder-led-sales.html" data-slug="grok-bot-for-founder-led-sales" data-guide-card data-cat="sales" data-search="Grok Bot cho bán hàng do nhà sáng lập dẫn dắt Cách bán hàng ở vai trò nhà sáng lập với Grok Bot: nghiên cứu ICP, tiếp cận đối tác đồng thiết kế (design partner), chuẩn bị cuộc gọi, xây dựng cẩm nang thực chiến cho khách hàng đầu tiên và dự báo pipeline. Kinh doanh Simon Lackowski">
           <div class="guide-card-body">
             <div class="guide-meta-row">
               <span class="badge"><span class="cat-dot" data-cat-accent="sales"></span>Kinh doanh</span>
-              <span class="reading-time">~13 phút đọc</span>
+              <span class="reading-time">13 phút đọc</span>
             </div>
             <h3>Grok Bot cho bán hàng do nhà sáng lập dẫn dắt</h3>
             <p>Cách bán hàng ở vai trò nhà sáng lập với Grok Bot: nghiên cứu ICP, tiếp cận đối tác đồng thiết kế (design partner), chuẩn bị cuộc gọi, xây dựng cẩm nang thực chiến cho khách hàng đầu tiên và dự báo pipeline.</p>
@@ -470,11 +491,11 @@
             </div>
           </div>
         </a>
-        <a class="guide-card" href="./guides/grok-bot-for-sdrs.html" data-guide-card data-cat="sales" data-search="Grok Bot cho SDR Cách tôi vận hành quy trình outbound cho SDR bằng Cursor và Grok Bot: gói tài liệu nghiên cứu, sàng lọc CLEAR so với FLAG, và các bot chuẩn bị sẵn công việc để tôi trực tiếp gửi. Kinh doanh Stefan Markarian">
+        <a class="guide-card guide-card--compact" href="./guides/grok-bot-for-sdrs.html" data-slug="grok-bot-for-sdrs" data-guide-card data-cat="sales" data-search="Grok Bot cho SDR Cách tôi vận hành quy trình outbound cho SDR bằng Cursor và Grok Bot: gói tài liệu nghiên cứu, sàng lọc CLEAR so với FLAG, và các bot chuẩn bị sẵn công việc để tôi trực tiếp gửi. Kinh doanh Stefan Markarian">
           <div class="guide-card-body">
             <div class="guide-meta-row">
               <span class="badge"><span class="cat-dot" data-cat-accent="sales"></span>Kinh doanh</span>
-              <span class="reading-time">~10 phút đọc</span>
+              <span class="reading-time">10 phút đọc</span>
             </div>
             <h3>Grok Bot cho SDR</h3>
             <p>Cách tôi vận hành quy trình outbound cho SDR bằng Cursor và Grok Bot: gói tài liệu nghiên cứu, sàng lọc CLEAR so với FLAG, và các bot chuẩn bị sẵn công việc để tôi trực tiếp gửi.</p>
@@ -484,11 +505,11 @@
             </div>
           </div>
         </a>
-        <a class="guide-card" href="./guides/grok-bot-for-clay.html" data-guide-card data-cat="sales" data-search="Grok Bot cho Clay Grok Bot xây dựng các quy trình làm việc GTM của bạn, còn Clay cung cấp dữ liệu để vận hành chúng. Bộ đôi này cùng xử lý từ làm giàu dữ liệu, nghiên cứu, nắm bắt tín hiệu đến chuỗi tiếp cận outbound. Kinh doanh Alex Lindahl">
+        <a class="guide-card guide-card--compact" href="./guides/grok-bot-for-clay.html" data-slug="grok-bot-for-clay" data-guide-card data-cat="sales" data-search="Grok Bot cho Clay Grok Bot xây dựng các quy trình làm việc GTM của bạn, còn Clay cung cấp dữ liệu để vận hành chúng. Bộ đôi này cùng xử lý từ làm giàu dữ liệu, nghiên cứu, nắm bắt tín hiệu đến chuỗi tiếp cận outbound. Kinh doanh Alex Lindahl">
           <div class="guide-card-body">
             <div class="guide-meta-row">
               <span class="badge"><span class="cat-dot" data-cat-accent="sales"></span>Kinh doanh</span>
-              <span class="reading-time">~6 phút đọc</span>
+              <span class="reading-time">6 phút đọc</span>
             </div>
             <h3>Grok Bot cho Clay</h3>
             <p>Grok Bot xây dựng các quy trình làm việc GTM của bạn, còn Clay cung cấp dữ liệu để vận hành chúng. Bộ đôi này cùng xử lý từ làm giàu dữ liệu, nghiên cứu, nắm bắt tín hiệu đến chuỗi tiếp cận outbound.</p>
@@ -498,11 +519,11 @@
             </div>
           </div>
         </a>
-        <a class="guide-card" href="./guides/grok-bot-for-post-sales.html" data-guide-card data-cat="sales" data-search="Grok Bot cho hậu mãi (Post-Sales) Cách tôi vận hành mảng hậu mãi với một bot Chánh văn phòng, các bot chuyên trách từng tài khoản và những routine (tác vụ định kỳ) giúp chuẩn bị cuộc gọi cũng như ngăn lời hứa bị trôi mất. Kinh doanh Blake Schuller">
+        <a class="guide-card guide-card--compact" href="./guides/grok-bot-for-post-sales.html" data-slug="grok-bot-for-post-sales" data-guide-card data-cat="sales" data-search="Grok Bot cho hậu mãi (Post-Sales) Cách tôi vận hành mảng hậu mãi với một bot Chánh văn phòng, các bot chuyên trách từng tài khoản và những routine (tác vụ định kỳ) giúp chuẩn bị cuộc gọi cũng như ngăn lời hứa bị trôi mất. Kinh doanh Blake Schuller">
           <div class="guide-card-body">
             <div class="guide-meta-row">
               <span class="badge"><span class="cat-dot" data-cat-accent="sales"></span>Kinh doanh</span>
-              <span class="reading-time">~12 phút đọc</span>
+              <span class="reading-time">12 phút đọc</span>
             </div>
             <h3>Grok Bot cho hậu mãi (Post-Sales)</h3>
             <p>Cách tôi vận hành mảng hậu mãi với một bot Chánh văn phòng, các bot chuyên trách từng tài khoản và những routine (tác vụ định kỳ) giúp chuẩn bị cuộc gọi cũng như ngăn lời hứa bị trôi mất.</p>
@@ -512,11 +533,11 @@
             </div>
           </div>
         </a>
-        <a class="guide-card" href="./guides/grok-bot-for-support.html" data-guide-card data-cat="support" data-search="Grok Bot cho Hỗ trợ khách hàng Cách chúng tôi dùng Grok Bot để xử lý hàng đợi hỗ trợ: trình kết nối, năm đầu việc và các routine (tác vụ định kỳ) vẫn tiếp tục chạy ngay cả khi bạn đã gập máy tính. Hỗ trợ khách hàng David Gan">
+        <a class="guide-card guide-card--compact" href="./guides/grok-bot-for-support.html" data-slug="grok-bot-for-support" data-guide-card data-cat="support" data-search="Grok Bot cho Hỗ trợ khách hàng Cách chúng tôi dùng Grok Bot để xử lý hàng đợi hỗ trợ: trình kết nối, năm đầu việc và các routine (tác vụ định kỳ) vẫn tiếp tục chạy ngay cả khi bạn đã gập máy tính. Hỗ trợ khách hàng David Gan">
           <div class="guide-card-body">
             <div class="guide-meta-row">
               <span class="badge"><span class="cat-dot" data-cat-accent="support"></span>Hỗ trợ khách hàng</span>
-              <span class="reading-time">~4 phút đọc</span>
+              <span class="reading-time">4 phút đọc</span>
             </div>
             <h3>Grok Bot cho Hỗ trợ khách hàng</h3>
             <p>Cách chúng tôi dùng Grok Bot để xử lý hàng đợi hỗ trợ: trình kết nối, năm đầu việc và các routine (tác vụ định kỳ) vẫn tiếp tục chạy ngay cả khi bạn đã gập máy tính.</p>
@@ -526,11 +547,11 @@
             </div>
           </div>
         </a>
-        <a class="guide-card" href="./guides/grok-bot-for-recruiting.html" data-guide-card data-cat="recruiting" data-search="Grok Bot cho Tuyển dụng Cách đội ngũ tuyển dụng của chúng tôi dùng Grok Bot để chuẩn bị phỏng vấn, viết phiếu đánh giá (scorecard), tìm nguồn ứng viên và phân tích vòng phỏng vấn xuyên suốt ATS. Tuyển dụng Holly Dyche">
+        <a class="guide-card guide-card--compact" href="./guides/grok-bot-for-recruiting.html" data-slug="grok-bot-for-recruiting" data-guide-card data-cat="recruiting" data-search="Grok Bot cho Tuyển dụng Cách đội ngũ tuyển dụng của chúng tôi dùng Grok Bot để chuẩn bị phỏng vấn, viết phiếu đánh giá (scorecard), tìm nguồn ứng viên và phân tích vòng phỏng vấn xuyên suốt ATS. Tuyển dụng Holly Dyche">
           <div class="guide-card-body">
             <div class="guide-meta-row">
               <span class="badge"><span class="cat-dot" data-cat-accent="recruiting"></span>Tuyển dụng</span>
-              <span class="reading-time">~7 phút đọc</span>
+              <span class="reading-time">7 phút đọc</span>
             </div>
             <h3>Grok Bot cho Tuyển dụng</h3>
             <p>Cách đội ngũ tuyển dụng của chúng tôi dùng Grok Bot để chuẩn bị phỏng vấn, viết phiếu đánh giá (scorecard), tìm nguồn ứng viên và phân tích vòng phỏng vấn xuyên suốt ATS.</p>
@@ -540,11 +561,11 @@
             </div>
           </div>
         </a>
-        <a class="guide-card" href="./guides/grok-bot-for-legal-ops.html" data-guide-card data-cat="legal" data-search="Grok Bot cho Vận hành Pháp chế (Legal Ops) Cách đội ngũ Legal Ops dùng Grok Bot để chuẩn bị họp 1:1 với luật sư, phân loại Slack, xử lý quy trình hợp đồng và duyệt rà soát theo nguyên tắc soạn nháp trước, người thật duyệt gửi. Pháp chế Kelly Noguchi">
+        <a class="guide-card guide-card--compact" href="./guides/grok-bot-for-legal-ops.html" data-slug="grok-bot-for-legal-ops" data-guide-card data-cat="legal" data-search="Grok Bot cho Vận hành Pháp chế (Legal Ops) Cách đội ngũ Legal Ops dùng Grok Bot để chuẩn bị họp 1:1 với luật sư, phân loại Slack, xử lý quy trình hợp đồng và duyệt rà soát theo nguyên tắc soạn nháp trước, người thật duyệt gửi. Pháp chế Kelly Noguchi">
           <div class="guide-card-body">
             <div class="guide-meta-row">
               <span class="badge"><span class="cat-dot" data-cat-accent="legal"></span>Pháp chế</span>
-              <span class="reading-time">~10 phút đọc</span>
+              <span class="reading-time">10 phút đọc</span>
             </div>
             <h3>Grok Bot cho Vận hành Pháp chế (Legal Ops)</h3>
             <p>Cách đội ngũ Legal Ops dùng Grok Bot để chuẩn bị họp 1:1 với luật sư, phân loại Slack, xử lý quy trình hợp đồng và duyệt rà soát theo nguyên tắc soạn nháp trước, người thật duyệt gửi.</p>

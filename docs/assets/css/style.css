@@ -1,34 +1,42 @@
 :root {
-  --bg: #FAF8F4;
+  --bg: #FAF9F6;
   --bg-elevated: #FFFFFF;
   --bg-card: #FFFFFF;
-  --bg-card-hover: #FDFBF7;
-  --bg-subtle: #F2EFE8;
-  --bg-tint: #F5F1E8;
-  --border: #E6E0D5;
-  --border-strong: #D2C9BA;
-  --text: #181614;
-  --text-muted: #57524B;
-  --text-dim: #7A746B;
+  --bg-card-hover: #FCFBF9;
+  --bg-subtle: #F1EEE8;
+  --bg-tint: #F4F1EB;
+  --border: #E6E1D8;
+  --border-strong: #D0C8BA;
+  --text: #15130F;
+  --text-muted: #544E46;
+  --text-dim: #6B655B;
   --accent: #1D4ED8;
   --accent-hover: #1E40AF;
-  --accent-soft: #EFF6FF;
-  --accent-border: #BFDBFE;
+  --accent-soft: #EEF3FF;
+  --accent-border: #C7D6FB;
   --accent-contrast: #FFFFFF;
   --link: #1D4ED8;
-  --code-bg: #F6F3EC;
-  --badge-bg: #F2EFE8;
+  --code-bg: #F5F3EE;
+  --badge-bg: #F1EEE8;
   --img-outline: rgba(24, 22, 20, 0.08);
-  --glow: radial-gradient(75% 42% at 50% -4%, rgba(251, 191, 36, 0.14), rgba(37, 99, 235, 0.06) 48%, transparent 76%);
+  --glow: radial-gradient(70% 40% at 50% -6%, rgba(251, 191, 36, 0.12), rgba(29, 78, 216, 0.05) 50%, transparent 78%);
   --shadow: 0 12px 32px rgba(28, 24, 18, 0.08), 0 2px 6px rgba(28, 24, 18, 0.04);
   --shadow-sm: 0 2px 10px rgba(28, 24, 18, 0.045), 0 1px 2px rgba(28, 24, 18, 0.03);
   --ring: 0 0 0 2px #FFFFFF, 0 0 0 4px #2563EB;
   --emerald: #047857;
   --emerald-bg: rgba(16, 185, 129, 0.12);
   --emerald-border: rgba(5, 150, 105, 0.30);
-  --amber: #B45309;
+  --amber: #9A4A06;
   --amber-bg: rgba(245, 158, 11, 0.14);
   --amber-border: rgba(217, 119, 6, 0.32);
+  --text-body: #2D2924;
+  --mark: rgba(250, 204, 21, 0.34);
+  --tip-bg: #FFF8EB;
+  --tip-border: #F3D19C;
+  --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Literata', 'Noto Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --prose-size: 17px;
 
   /* Category semantic dot & icon accents */
   --cat-getting-started: #2563EB;
@@ -52,36 +60,40 @@
 }
 
 [data-theme="dark"] {
-  --bg: #111115;
-  --bg-elevated: #17171D;
-  --bg-card: #1A1A21;
-  --bg-card-hover: #22222B;
-  --bg-subtle: #23232D;
-  --bg-tint: #17171E;
-  --border: #2B2B36;
-  --border-strong: #3C3C4B;
-  --text: #F4F2EC;
-  --text-muted: #A9A6B0;
-  --text-dim: #7C7985;
-  --accent: #60A5FA;
-  --accent-hover: #93C5FD;
-  --accent-soft: rgba(96, 165, 250, 0.14);
-  --accent-border: rgba(96, 165, 250, 0.32);
+  --bg: #0E1014;
+  --bg-elevated: #13161C;
+  --bg-card: #161920;
+  --bg-card-hover: #1C2028;
+  --bg-subtle: #1E222B;
+  --bg-tint: #14171D;
+  --border: #272B35;
+  --border-strong: #383D49;
+  --text: #F2F0EA;
+  --text-muted: #A7A39B;
+  --text-dim: #8C887F;
+  --accent: #7CA8FF;
+  --accent-hover: #A5C3FF;
+  --accent-soft: rgba(124, 168, 255, 0.13);
+  --accent-border: rgba(124, 168, 255, 0.32);
   --accent-contrast: #0B1120;
-  --link: #93C5FD;
-  --code-bg: #15151C;
-  --badge-bg: #24242F;
+  --link: #A5C3FF;
+  --code-bg: #12151B;
+  --badge-bg: #1F232C;
   --img-outline: rgba(255, 255, 255, 0.08);
-  --glow: radial-gradient(68% 44% at 50% 0%, rgba(96, 165, 250, 0.10), transparent 72%);
+  --glow: radial-gradient(64% 42% at 50% -4%, rgba(124, 168, 255, 0.09), transparent 72%);
   --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
   --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
-  --ring: 0 0 0 2px #111115, 0 0 0 4px #60A5FA;
+  --ring: 0 0 0 2px #0E1014, 0 0 0 4px #7CA8FF;
   --emerald: #34d399;
   --emerald-bg: rgba(16, 185, 129, 0.14);
   --emerald-border: rgba(52, 211, 153, 0.35);
   --amber: #fbbf24;
   --amber-bg: rgba(245, 158, 11, 0.14);
   --amber-border: rgba(251, 191, 36, 0.35);
+  --text-body: #D9D5CD;
+  --mark: rgba(250, 204, 21, 0.20);
+  --tip-bg: rgba(251, 191, 36, 0.07);
+  --tip-border: rgba(251, 191, 36, 0.28);
 
   --cat-getting-started: #60A5FA;
   --cat-getting-started-tint: rgba(96, 165, 250, 0.15);
@@ -116,9 +128,11 @@ body {
   background-image: var(--glow);
   background-repeat: no-repeat;
   color: var(--text);
-  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.7;
+  font-feature-settings: 'kern', 'liga';
+  text-rendering: optimizeLegibility;
 }
 a { color: inherit; text-decoration: none; }
 button { font-family: inherit; }
@@ -151,7 +165,7 @@ h1, h2, h3 { text-wrap: balance; }
   width: 0%;
   height: 3px;
   z-index: 60;
-  background: linear-gradient(90deg, #2563EB, #7C3AED);
+  background: var(--accent);
   transition-property: width;
   transition-duration: 80ms;
   transition-timing-function: linear;
@@ -333,7 +347,7 @@ h1, h2, h3 { text-wrap: balance; }
 .icon-btn:active { transform: scale(0.97); }
 .icon-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
 .kbd {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 11px;
   padding: 1px 6px;
   border-radius: 6px;
@@ -1100,7 +1114,7 @@ h1, h2, h3 { text-wrap: balance; }
 }
 .prose hr { border: 0; border-top: 1px solid var(--border); margin: 36px 0; }
 .prose code {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 0.87em;
   padding: 2px 6px;
   border-radius: 6px;
@@ -1149,7 +1163,7 @@ h1, h2, h3 { text-wrap: balance; }
   margin: 0;
   padding: 16px 18px;
   overflow-x: auto;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 13.5px;
   line-height: 1.6;
   white-space: pre-wrap;
@@ -1246,7 +1260,7 @@ h1, h2, h3 { text-wrap: balance; }
 .vs-card:hover { background: var(--bg-card-hover); border-color: var(--border-strong); transform: translateY(-2px); }
 .vs-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .vs-ep {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
   padding: 3px 10px;
   border-radius: 999px;
@@ -1443,7 +1457,7 @@ h1, h2, h3 { text-wrap: balance; }
   border: 1px solid var(--border);
 }
 .pillar-kicker {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
   color: var(--text-dim);
   margin-bottom: 6px;
@@ -1637,3 +1651,291 @@ h1, h2, h3 { text-wrap: balance; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* ── Learning UX polish (2026-11-29) ───────────────────────────── */
+
+/* Prompt blocks: inline-code chip styling must not leak into <pre> */
+.prose pre code {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: inherit;
+}
+
+/* Heading permalinks (shareable section links) */
+.h-anchor {
+  margin-left: 8px;
+  color: var(--text-dim);
+  font-weight: 500;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 140ms ease-out;
+}
+.prose h2:hover .h-anchor, .prose h3:hover .h-anchor, .prose h4:hover .h-anchor, .h-anchor:focus-visible { opacity: 1; }
+@media (hover: none) { .h-anchor { display: none; } }
+
+/* Resume card in hero */
+.resume-card {
+  display: grid;
+  gap: 4px;
+  max-width: 460px;
+  margin-top: 18px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--accent-border);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 150ms ease-out, transform 150ms ease-out;
+}
+.resume-card[hidden] { display: none; }
+.resume-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.resume-kicker { font-size: 12px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+.resume-card strong { font-size: 15px; line-height: 1.35; }
+.resume-bar, .learn-progress-track {
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+.resume-bar { margin-top: 4px; }
+.resume-bar i, .learn-progress-track i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 300ms ease-out;
+}
+
+/* Learning progress meter */
+.learn-progress {
+  margin: -4px 0 20px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+.learn-progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.learn-progress-pct { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.learn-progress.is-done .learn-progress-track i { background: var(--emerald); }
+
+/* Learned state on cards */
+.guide-card { position: relative; }
+.guide-card.is-learned::after {
+  content: "✓ Đã học";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--emerald);
+  background: var(--bg-card);
+  border: 1px solid var(--emerald-border);
+  box-shadow: var(--shadow-sm);
+}
+.guide-card--compact.is-learned::after { position: static; align-self: flex-start; margin: 16px 20px -8px; order: -1; }
+
+/* End-of-article learn box */
+.learn-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 44px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+}
+.learn-box[hidden] { display: none; }
+.learn-box-text { display: grid; gap: 2px; min-width: 0; flex: 1 1 260px; }
+.learn-box-text strong { font-size: 16px; }
+.learn-box-text span { font-size: 14px; color: var(--text-muted); }
+.learn-box.is-learned { background: var(--emerald-bg); border-color: var(--emerald-border); }
+.learn-box.is-learned .btn-primary { background: var(--bg-card); color: var(--text); border-color: var(--border); box-shadow: none; }
+.learn-box + .article-nav { margin-top: 24px; }
+
+/* Mobile hero: keep the learning path within reach of the first screen */
+@media (max-width: 560px) {
+  .home-hero { padding: 28px 0 20px; }
+  .home-hero .hero-kicker { font-size: 12px; padding: 5px 12px; margin-bottom: 14px; }
+  .home-hero p.lead { font-size: 1rem; }
+  .home-hero .hero-actions { margin-top: 20px; gap: 8px; }
+  .home-hero .hero-actions .btn-primary { flex: 1 1 100%; height: 46px; font-size: 15px; }
+  .home-hero .hero-actions .btn:not(.btn-primary) { flex: 1 1 0; min-width: 0; height: 38px; padding: 0 10px; font-size: 13px; white-space: normal; line-height: 1.2; text-align: center; }
+  .home-hero .stats-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 20px; border-radius: 14px; background: var(--bg-card); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+  .home-hero .stat-cell { padding: 10px 6px; border: 0; border-radius: 0; background: none; box-shadow: none; text-align: center; }
+  .home-hero .stat-cell + .stat-cell { border-left: 1px solid var(--border); }
+  .home-hero .stat-val { font-size: 1.15rem; }
+  .home-hero .stat-lbl { font-size: 11px; line-height: 1.3; }
+}
+.learn-box.is-learned .btn-primary:hover { background: var(--bg-card-hover); border-color: var(--border-strong); box-shadow: none; }
+
+/* ── Typography & reading system v3 (2026-11-29) ───────────────── */
+::selection { background: var(--accent-soft); color: var(--text); }
+[data-theme="dark"] ::selection { background: rgba(124, 168, 255, 0.30); }
+
+h1, h2, h3, h4 { color: var(--text); font-feature-settings: 'kern', 'liga', 'ss01'; }
+.hero h1 { font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; }
+.hero p.lead, .article-subtitle { color: var(--text-muted); }
+.section-head h2 { font-weight: 700; letter-spacing: -0.028em; }
+.guide-card h3 { font-weight: 650; }
+
+/* Reading column: ~70 characters per line, centred with its table of contents */
+.article-layout {
+  grid-template-columns: minmax(0, 720px) 248px;
+  justify-content: center;
+  gap: 64px;
+}
+@media (max-width: 980px) { .article-layout { grid-template-columns: minmax(0, 720px); } }
+
+.article-header h1 { font-weight: 800; letter-spacing: -0.034em; line-height: 1.14; }
+.article-subtitle { font-size: 1.16rem; line-height: 1.65; }
+
+.prose {
+  font-size: calc(var(--prose-size) + var(--reader-delta, 0px));
+  line-height: 1.82; /* Vietnamese stacks diacritics above and below: needs extra leading */
+  color: var(--text-body);
+  counter-reset: sec;
+  hanging-punctuation: first;
+}
+.prose p, .prose li { color: var(--text-body); text-wrap: pretty; }
+.prose p { margin: 0 0 1.15em; }
+.prose li { margin-bottom: 0.5em; padding-left: 4px; }
+.prose li::marker { color: var(--accent); font-weight: 600; }
+.prose ul > li::marker { content: "•  "; font-size: 1.05em; }
+
+/* Numbered sections: a learner always knows where they are */
+.prose h2 {
+  margin: 2.6em 0 0.6em;
+  padding-top: 1.4em;
+  border-top: 1px solid var(--border);
+  font-size: 1.62em;
+  font-weight: 700;
+  letter-spacing: -0.026em;
+  line-height: 1.28;
+}
+.prose h2::before {
+  counter-increment: sec;
+  content: "Phần " counter(sec, decimal-leading-zero);
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.5em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.prose > h2:first-child { margin-top: 0.4em; }
+.prose h3 { margin: 1.9em 0 0.5em; font-size: 1.24em; font-weight: 650; letter-spacing: -0.018em; line-height: 1.35; }
+.prose h4 { font-size: 1.06em; }
+
+/* Key phrases read like a highlighter pass */
+.prose strong {
+  font-weight: 650;
+  color: var(--text);
+  background: linear-gradient(transparent 62%, var(--mark) 62%, var(--mark) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.prose em { font-style: italic; color: var(--text); }
+
+.prose a {
+  color: var(--link);
+  font-weight: 500;
+  border-bottom: 0;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--link) 35%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 140ms ease-out;
+}
+.prose a:hover { text-decoration-color: var(--link); }
+
+/* Blockquotes become "ghi nhớ" callouts */
+.prose blockquote {
+  margin: 1.6em 0;
+  padding: 16px 20px;
+  border: 1px solid var(--tip-border);
+  border-left: 4px solid var(--amber);
+  border-radius: 12px;
+  background: var(--tip-bg);
+  color: var(--text-body);
+  font-size: 0.97em;
+}
+.prose blockquote > :last-child { margin-bottom: 0; }
+
+.prose code { font-size: 0.86em; color: var(--text); }
+.code-wrap pre { font-size: 13.5px; line-height: 1.7; color: var(--text); }
+.code-header { letter-spacing: 0.01em; }
+.prose figcaption { font-size: 13.5px; line-height: 1.55; }
+.prose table { font-size: 0.88em; }
+
+/* Serif reading mode (Literata: designed for long-form screen reading, full Vietnamese) */
+:root[data-reader-font="serif"] .prose { font-family: var(--font-serif); line-height: 1.78; }
+:root[data-reader-font="serif"] .prose h2,
+:root[data-reader-font="serif"] .prose h3,
+:root[data-reader-font="serif"] .prose h4 { font-family: var(--font-sans); }
+:root[data-reader-font="serif"] .prose strong { font-weight: 600; }
+
+/* Reader tools: text size and typeface */
+.reader-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+.reader-tools button {
+  height: 28px;
+  min-width: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 130ms ease-out, color 130ms ease-out;
+}
+.reader-tools button:hover { background: var(--bg-subtle); color: var(--text); }
+.reader-tools button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+.reader-tools button:disabled { opacity: 0.4; cursor: default; background: none; }
+.reader-tools .reader-sep { width: 1px; height: 16px; background: var(--border); margin: 0 4px; }
+.reader-tools [data-reader-font-toggle] { font-family: var(--font-serif); font-weight: 600; }
+
+@media (max-width: 560px) {
+  :root { --prose-size: 16.5px; }
+  .prose h2 { font-size: 1.48em; }
+  .article-header h1 { font-size: 2rem; }
+}
+/* TOC numbers mirror the "Phần 0N" section labels */
+.toc-list { counter-reset: toc; }
+.toc-list a:not(.toc-h3) { display: flex; gap: 8px; }
+.toc-list a:not(.toc-h3)::before {
+  counter-increment: toc;
+  content: counter(toc, decimal-leading-zero);
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+  padding-top: 1px;
+}
+.toc-list a.active::before { color: var(--accent); }

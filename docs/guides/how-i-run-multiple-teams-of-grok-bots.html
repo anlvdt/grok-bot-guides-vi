@@ -5,10 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Cách tôi điều hành nhiều nhóm Grok Bot cùng lúc · Hướng dẫn Grok Bot</title>
   <meta name="description" content="Mỗi dự án có một kênh riêng, một đội hình bot phụ trách và một bảng Notion. Một mô hình thử nghiệm để điều phối các bot như một đội ngũ nhân sự thực thụ."/>
+  <meta name="theme-color" content="#FAF8F4"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:locale" content="vi_VN"/>
+  <meta property="og:site_name" content="Hướng dẫn Grok Bot tiếng Việt"/>
+  <meta property="og:title" content="Cách tôi điều hành nhiều nhóm Grok Bot cùng lúc"/>
+  <meta property="og:description" content="Mỗi dự án có một kênh riêng, một đội hình bot phụ trách và một bảng Notion. Một mô hình thử nghiệm để điều phối các bot như một đội ngũ nhân sự thực thụ."/>
+  <meta property="og:url" content="https://anlvdt.github.io/grok-bot-guides-vi/guides/how-i-run-multiple-teams-of-grok-bots.html"/>
+  <meta property="og:image" content="https://anlvdt.github.io/grok-bot-guides-vi/assets/images/how-i-run-multiple-teams-of-grok-bots__01_grok-bot-guides-how-i-run-multiple-teams-of-grok-bots-02-channel-b9dc982a.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-  <script>(function(){try{var t=localStorage.getItem('gb-theme-v2');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;650;700;800&family=Literata:opsz,wght@7..72,400;7..72,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <script>(function(){var d=document.documentElement;try{var t=localStorage.getItem('gb-theme-v2');if(t==='dark'||t==='light')d.setAttribute('data-theme',t);var r=JSON.parse(localStorage.getItem('gb-reader-v1')||'{}');if(r.font==='serif')d.setAttribute('data-reader-font','serif');if(typeof r.step==='number')d.style.setProperty('--reader-delta',(r.step*1.5)+'px');}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/css/style.css"/>
 </head>
 <body>
@@ -60,25 +69,31 @@
           </nav>
 
           <div class="article-layout">
-            <article>
+            <article data-article-slug="how-i-run-multiple-teams-of-grok-bots">
               <header class="article-header">
                 <div class="article-date">
                   <span class="badge"><span class="cat-dot" data-cat-accent="engineering"></span>Kỹ thuật</span>
                   <span>27/08/2026</span>
                   <span>·</span>
-                  <span class="reading-time">~4 phút đọc</span>
+                  <span class="reading-time">4 phút đọc</span>
                 </div>
                 <h1>Cách tôi điều hành nhiều nhóm Grok Bot cùng lúc</h1>
                 <p class="article-subtitle">Mỗi dự án có một kênh riêng, một đội hình bot phụ trách và một bảng Notion. Một mô hình thử nghiệm để điều phối các bot như một đội ngũ nhân sự thực thụ.</p>
                 <div class="article-author-bar">
                   <div class="author-pill"><span>Tác giả: <strong>Eric Zakariasson</strong></span></div>
-                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                    <div class="reader-tools" role="group" aria-label="Tùy chỉnh cách đọc">
+                      <button type="button" data-reader-size="-1" aria-label="Giảm cỡ chữ">A−</button>
+                      <button type="button" data-reader-size="1" aria-label="Tăng cỡ chữ">A+</button>
+                      <span class="reader-sep" aria-hidden="true"></span>
+                      <button type="button" data-reader-font-toggle aria-pressed="false" title="Đổi sang font có chân, dễ đọc bài dài">Có chân</button>
+                    </div>
                     <a class="btn btn-sm translator-pill" href="../credits.html"><img class="credits-avatar-xs" src="../assets/avatars/le-an.png" alt="Lê Ẩn" width="22" height="22"/><span>Bản dịch: Lê Ẩn</span></a>
                     <a class="btn btn-sm" href="https://x.ai/bot/guides/how-i-run-multiple-teams-of-grok-bots" target="_blank" rel="noopener noreferrer">Bài gốc tiếng Anh &nearr;</a>
                   </div>
                 </div>
               </header>
-              <details class="mobile-toc"><summary>Mục lục bài viết (2 mục)</summary><ul class="toc-list"><li><a class="" href="#c-ch-thi-t-l-p-1">Cách thiết lập</a></li><li><a class="" href="#c-ch-t-i-s-d-ng-2">Cách tôi sử dụng</a></li></ul></details>
+              <details class="mobile-toc"><summary>Mục lục bài viết (2 mục)</summary><ul class="toc-list"><li><a class="" href="#cach-thiet-lap-1">Cách thiết lập</a></li><li><a class="" href="#cach-toi-su-dung-2">Cách tôi sử dụng</a></li></ul></details>
               <div class="prose">
                 <p>Phần lớn thời gian tôi chạy các Grok Bot của mình ở những khung chat tách biệt. Bot Coder ở một chat, Writer ở một chat khác, Researcher ở chat thứ ba. Cách đó vẫn ổn cho tới khi bạn cần xoay xở vài dự án khác nhau cùng lúc. Lúc này rất khó tách lọc tín hiệu quan trọng khỏi thông tin nhiễu và giữ cho mọi thứ đồng bộ với nhau.</p><p>Khi làm việc cùng đồng đội là con người, chúng ta thường điều phối công việc theo từng dự án. Mỗi dự án có một bản đặc tả (spec), một kế hoạch, và có thể là một kênh Slack để trao đổi. Rồi trong mỗi dự án lại chia thành các đầu việc khác nhau để từng người phụ trách.</p><p>Vì vậy tôi đã mô phỏng lại đúng mô hình đó. Mỗi dự án có một kênh Grok Bot riêng và một mục trong cơ sở dữ liệu Notion. Lưu ý rằng đây vẫn là một mô hình thử nghiệm mà tôi đang tiếp tục hoàn thiện.</p>
                 <div class="video-figure">
@@ -87,14 +102,21 @@
                     <div class="video-caption-title">Video minh họa quy trình thiết lập kênh dự án Grok Bot và đồng bộ với cơ sở dữ liệu Notion</div>
                     <p class="video-caption-desc">Video demo không lời ghi lại cách tác giả điều phối nhiều nhóm Grok Bot song song: mỗi dự án được mở một kênh riêng ở thanh bên kèm đội hình các bot chuyên trách và liên kết trực tiếp với hai cơ sở dữ liệu Projects và Tasks trên Notion để phân công và theo dõi tiến độ.</p>
                   </div>
-                </div><h2 id="c-ch-thi-t-l-p-1">Cách thiết lập</h2><p>Tôi tạo hai cơ sở dữ liệu trong Notion là Projects và Tasks. Sau đó tôi tạo một bot quản lý <strong>projects</strong> (số nhiều) Manager. Bot này lo phần điều phối cấp cao cho các dự án và tác vụ. Nó có skill Project Ops phụ trách tạo dự án mới, mở kênh trao đổi và phân bổ đúng các bot vào nhóm. Nó chịu trách nhiệm cho phần công việc điều phối tổng thể (meta work).</p><p>Một dự án tương ứng với một kênh ở thanh bên, và trong kênh đó có cả đội ngũ bot (cùng với tôi).</p><figure><img src="../assets/images/how-i-run-multiple-teams-of-grok-bots__01_grok-bot-guides-how-i-run-multiple-teams-of-grok-bots-02-channel-b9dc982a.png" alt="Một kênh dự án hiển thị ở thanh bên" loading="lazy"/></figure><figure><img src="../assets/images/how-i-run-multiple-teams-of-grok-bots__02_grok-bot-guides-how-i-run-multiple-teams-of-grok-bots-03-roster-b29d7a60.png" alt="Danh sách thành viên bot trong kênh" loading="lazy"/></figure><p>Các quy tắc phân bổ nhân sự bot mà tôi đã thêm vào:</p><ul><li>Ưu tiên dùng lại các bot hiện có trước. Đó có thể là Coder, Researcher, Writer hoặc bất kỳ bot nào khác tôi đã định nghĩa sẵn.</li><li>Đề xuất tối đa năm bot bên cạnh PM. Mỗi kênh bị giới hạn ở sáu bot (chỉ là một con số tùy ý tôi tự đặt ra).</li><li>Chỉ tạo bot mới khi không có bot sẵn có nào phù hợp, và chỉ tạo sau khi tôi đồng ý. Đó có thể là một bot chuyên sâu trong một lĩnh vực nào đó để tái sử dụng về sau, hoặc một bot tạm thời chỉ dùng riêng cho dự án này.</li></ul><p>Dưới đây là giao diện cơ sở dữ liệu Projects trong Notion:</p><figure><img src="../assets/images/how-i-run-multiple-teams-of-grok-bots__03_grok-bot-guides-how-i-run-multiple-teams-of-grok-bots-04-projects-efc1a6d9.jpg" alt="Cơ sở dữ liệu Projects trong Notion" loading="lazy"/></figure><h2 id="c-ch-t-i-s-d-ng-2">Cách tôi sử dụng</h2><p>Khi kênh đã được tạo, tôi trao đổi trực tiếp trong kênh cùng đội hình bot để cùng nhau xác định phạm vi các đầu việc cho dự án.</p><p>PM cũng tham gia trong kênh, nhưng chủ yếu theo dõi tiến độ và đảm bảo các cơ sở dữ liệu luôn được cập nhật mới nhất.</p><p>Khi một bot bị kẹt hoặc cần thêm thông tin đầu vào, nó sẽ đánh dấu tác vụ của mình là <em>Blocked</em> rồi gắn thẻ gọi tôi ngay trong kênh. Thông thường các bot có thể tự hoàn thành rất nhiều việc, và tôi chỉ việc ngồi xem các thẻ công việc tự động di chuyển qua các cột. Thành thật mà nói, cảm giác khá là đã.</p><figure><img src="../assets/images/how-i-run-multiple-teams-of-grok-bots__04_grok-bot-guides-how-i-run-multiple-teams-of-grok-bots-05-tasks-f231942a.png" alt="Các thẻ công việc di chuyển qua các cột trên bảng" loading="lazy"/></figure><p>Điều thú vị là càng xây dựng thêm trên mô hình này, nó lại càng giống một hệ thống vốn được thiết kế cho con người. Một bảng công việc, một người quản lý, các chuyên gia tự nhận đầu việc, một cột bị chặn (blocked) và một kênh trao đổi chung.</p><p>Đó là kết quả thử nghiệm cho đến lúc này. Nếu bạn cũng đang vận hành một đội ngũ bot, tôi rất muốn xem cách bạn tổ chức. Bạn vận hành đội hình của mình như thế nào?</p>
+                </div><h2 id="cach-thiet-lap-1">Cách thiết lập<a class="h-anchor" href="#cach-thiet-lap-1" aria-label="Liên kết tới mục này">#</a></h2><p>Tôi tạo hai cơ sở dữ liệu trong Notion là Projects và Tasks. Sau đó tôi tạo một bot quản lý <strong>projects</strong> (số nhiều) Manager. Bot này lo phần điều phối cấp cao cho các dự án và tác vụ. Nó có skill Project Ops phụ trách tạo dự án mới, mở kênh trao đổi và phân bổ đúng các bot vào nhóm. Nó chịu trách nhiệm cho phần công việc điều phối tổng thể (meta work).</p><p>Một dự án tương ứng với một kênh ở thanh bên, và trong kênh đó có cả đội ngũ bot (cùng với tôi).</p><figure><img src="../assets/images/how-i-run-multiple-teams-of-grok-bots__01_grok-bot-guides-how-i-run-multiple-teams-of-grok-bots-02-channel-b9dc982a.png" alt="Một kênh dự án hiển thị ở thanh bên" width="1200" height="896" loading="lazy"/></figure><figure><img src="../assets/images/how-i-run-multiple-teams-of-grok-bots__02_grok-bot-guides-how-i-run-multiple-teams-of-grok-bots-03-roster-b29d7a60.png" alt="Danh sách thành viên bot trong kênh" width="1200" height="896" loading="lazy"/></figure><p>Các quy tắc phân bổ nhân sự bot mà tôi đã thêm vào:</p><ul><li>Ưu tiên dùng lại các bot hiện có trước. Đó có thể là Coder, Researcher, Writer hoặc bất kỳ bot nào khác tôi đã định nghĩa sẵn.</li><li>Đề xuất tối đa năm bot bên cạnh PM. Mỗi kênh bị giới hạn ở sáu bot (chỉ là một con số tùy ý tôi tự đặt ra).</li><li>Chỉ tạo bot mới khi không có bot sẵn có nào phù hợp, và chỉ tạo sau khi tôi đồng ý. Đó có thể là một bot chuyên sâu trong một lĩnh vực nào đó để tái sử dụng về sau, hoặc một bot tạm thời chỉ dùng riêng cho dự án này.</li></ul><p>Dưới đây là giao diện cơ sở dữ liệu Projects trong Notion:</p><figure><img src="../assets/images/how-i-run-multiple-teams-of-grok-bots__03_grok-bot-guides-how-i-run-multiple-teams-of-grok-bots-04-projects-efc1a6d9.jpg" alt="Cơ sở dữ liệu Projects trong Notion" width="1920" height="1434" loading="lazy"/></figure><h2 id="cach-toi-su-dung-2">Cách tôi sử dụng<a class="h-anchor" href="#cach-toi-su-dung-2" aria-label="Liên kết tới mục này">#</a></h2><p>Khi kênh đã được tạo, tôi trao đổi trực tiếp trong kênh cùng đội hình bot để cùng nhau xác định phạm vi các đầu việc cho dự án.</p><p>PM cũng tham gia trong kênh, nhưng chủ yếu theo dõi tiến độ và đảm bảo các cơ sở dữ liệu luôn được cập nhật mới nhất.</p><p>Khi một bot bị kẹt hoặc cần thêm thông tin đầu vào, nó sẽ đánh dấu tác vụ của mình là <em>Blocked</em> rồi gắn thẻ gọi tôi ngay trong kênh. Thông thường các bot có thể tự hoàn thành rất nhiều việc, và tôi chỉ việc ngồi xem các thẻ công việc tự động di chuyển qua các cột. Thành thật mà nói, cảm giác khá là đã.</p><figure><img src="../assets/images/how-i-run-multiple-teams-of-grok-bots__04_grok-bot-guides-how-i-run-multiple-teams-of-grok-bots-05-tasks-f231942a.png" alt="Các thẻ công việc di chuyển qua các cột trên bảng" width="1200" height="896" loading="lazy"/></figure><p>Điều thú vị là càng xây dựng thêm trên mô hình này, nó lại càng giống một hệ thống vốn được thiết kế cho con người. Một bảng công việc, một người quản lý, các chuyên gia tự nhận đầu việc, một cột bị chặn (blocked) và một kênh trao đổi chung.</p><p>Đó là kết quả thử nghiệm cho đến lúc này. Nếu bạn cũng đang vận hành một đội ngũ bot, tôi rất muốn xem cách bạn tổ chức. Bạn vận hành đội hình của mình như thế nào?</p>
+              </div>
+              <div class="learn-box" data-learn-box hidden>
+                <div class="learn-box-text">
+                  <strong data-learn-title>Đọc xong bài này?</strong>
+                  <span data-learn-sub>Đánh dấu để theo dõi tiến độ học trên thiết bị này.</span>
+                </div>
+                <button class="btn btn-primary btn-sm" type="button" data-learn-toggle>Đánh dấu đã học</button>
               </div>
               <nav class="article-nav"><a class="nav-card" href="./templates-for-grok-bot.html"><small>&larr; Bài trước</small><strong>Mẫu bot (Template) cho Grok Bot</strong></a><a class="nav-card" href="./designing-grok-bot-with-grok-bot.html" style="text-align:right;"><small>Bài tiếp theo &rarr;</small><strong>Thiết kế Grok Bot bằng chính Grok Bot</strong></a></nav>
             </article>
             
         <aside class="toc-aside" aria-label="Mục lục bài viết">
           <div class="toc-title">Mục lục</div>
-          <ul class="toc-list"><li><a class="" href="#c-ch-thi-t-l-p-1">Cách thiết lập</a></li><li><a class="" href="#c-ch-t-i-s-d-ng-2">Cách tôi sử dụng</a></li></ul>
+          <ul class="toc-list"><li><a class="" href="#cach-thiet-lap-1">Cách thiết lập</a></li><li><a class="" href="#cach-toi-su-dung-2">Cách tôi sử dụng</a></li></ul>
         </aside>
           </div>
         </div>
