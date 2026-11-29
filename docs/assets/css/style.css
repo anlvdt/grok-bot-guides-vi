@@ -2053,3 +2053,12 @@ picture { display: contents; }
 
 .not-found { padding: 72px 0 40px; }
 .bot-banner-title, .prose .bot-banner-title { display: block; color: var(--text); background: none; }
+/* Videos page on phones: keep the first episode card on the first screen */
+@media (max-width: 560px) {
+  .vs-list-head .section-sub { display: none; }
+  .vs-list-head { margin-bottom: 12px; }
+  .vs-list-head h2 { font-size: 1.3rem; }
+  .vs-list-head ~ * { scroll-margin-top: 72px; }
+  main > .hero:has(+ .section .vs-list-head) { padding-bottom: 8px; }
+  .section:has(.vs-list-head) { padding-top: 14px; }
+}

@@ -208,6 +208,24 @@ def build_assets() -> None:
         if out.stat().st_size >= img.stat().st_size * 0.9:  # not worth it
             out.unlink()
 
+    thumbs = DOCS / "assets" / "thumbs"
+    thumbs.mkdir(exist_ok=True)
+    for a in SITE_DATA["articles"]:
+        g = json.loads((CONTENT_VI / "guides" / f"{a['slug']}.json").read_text(encoding="utf-8"))
+        rel = first_image(g)
+        if not rel:
+            continue
+        stem = Path(rel).stem
+        if (thumbs / f"{stem}-800.jpg").exists():
+            continue
+        with Image.open(DOCS / "assets" / "images" / rel) as im:
+            im = im.convert("RGBA")
+            flat = Image.new("RGB", im.size, "#FFFFFF")
+            flat.paste(im, mask=im.split()[-1])
+            flat = flat.resize((800, round(800 * flat.height / flat.width)), Image.LANCZOS)
+            flat.save(thumbs / f"{stem}-800.jpg", "JPEG", quality=80, optimize=True, progressive=True)
+            flat.save(thumbs / f"{stem}-800.webp", "WEBP", quality=78, method=6)
+
     for vid in (DOCS / "assets" / "videos").glob("*.mp4"):
         poster = vid.with_suffix(".jpg")
         if not poster.exists():
@@ -249,6 +267,17 @@ def picture(rel: str, prefix: str, alt: str, *, cls: str = "", lazy: bool = True
     if (DOCS / "assets" / "images" / f"{rel}.webp").exists():
         return f'<picture><source type="image/webp" srcset="{prefix}assets/images/{rel}.webp"/>{img}</picture>'
     return img
+
+
+def card_thumb(rel: str, prefix: str, *, lazy: bool = True) -> str:
+    """800px card thumbnail (JPEG + WebP) instead of the full-size article image."""
+    stem = Path(rel).stem
+    jpg = DOCS / "assets" / "thumbs" / f"{stem}-800.jpg"
+    if not jpg.exists():
+        return picture(rel, prefix, "", cls="guide-thumb", lazy=lazy)
+    loading = ' loading="lazy"' if lazy else ' fetchpriority="high"'
+    return (f'<picture><source type="image/webp" srcset="{prefix}assets/thumbs/{stem}-800.webp"/>'
+            f'<img class="guide-thumb" src="{prefix}assets/thumbs/{stem}-800.jpg" alt=""{file_size_attrs(jpg)}{loading} decoding="async"/></picture>')
 
 
 def file_size_attrs(path: Path) -> str:
@@ -487,7 +516,7 @@ def build_index(guides: dict[str, dict[str, Any]]) -> None:
     for idx, slug in enumerate(SITE_META["featured_slugs"]):
         g = guides[slug]
         first_img = first_image(g)
-        thumb_html = picture(first_img, "./", "", cls="guide-thumb") if first_img else ""
+        thumb_html = card_thumb(first_img, "./") if first_img else ""
         mins = estimate_reading_minutes(g)
         hero_cls = " featured-hero" if idx == 0 else ""
         featured_cards.append(f"""
@@ -704,11 +733,12 @@ def build_categories(guides: dict[str, dict[str, Any]]) -> None:
         cm = SITE_META["categories"][slug]
 
         guide_cards = []
-        for g_slug in cat_raw["guides"]:
+        for card_idx, g_slug in enumerate(cat_raw["guides"]):
             g = guides[g_slug]
             mins = estimate_reading_minutes(g)
             first_img = first_image(g)
-            thumb_html = picture(first_img, "../", "", cls="guide-thumb") if first_img else ""
+            # the first row of cards sits in the first screen: load those thumbnails immediately
+            thumb_html = card_thumb(first_img, "../", lazy=card_idx >= 2) if first_img else ""
             guide_cards.append(f"""
             <a class="guide-card" href="../guides/{g_slug}.html" data-slug="{g_slug}">
               {thumb_html}
@@ -1001,7 +1031,7 @@ def build_videos_page() -> None:
         </div>
       </section>
       <section class="section">
-        <div class="section-head">
+        <div class="section-head vs-list-head">
           <h2>Danh sách {total_cnt} tập</h2>
           <span class="section-sub">Tập đã lên lịch mở thẳng YouTube · tập khác hiện ngày dự kiến</span>
         </div>
@@ -1103,7 +1133,15 @@ def build_credits_page() -> None:
     </main>"""
 
     (DOCS / "credits.html").write_text(
-        render_shell(f"Ghi công · {cred['author_name']}", cred["subtitle"], "./", "credits", body, page_path="credits.html"),
+        render_shell(f"Ghi công · {cred['author_name']}", cred["subtitle"], "./", "credits", body, page_path="credits.html",
+                     json_ld=[{"@context": "https://schema.org", "@type": "ProfilePage", "url": f"{PAGES_URL}credits.html",
+                               "inLanguage": "vi", "mainEntity": {
+                                   "@type": "Person", "name": cred["author_name"],
+                                   "alternateName": cred["author_handle"],
+                                   "description": cred["subtitle"],
+                                   "image": f"{PAGES_URL}assets/avatars/le-an-224.png",
+                                   "sameAs": [ch["url"] for ch in cred["channels"] if ch.get("url")]}},
+                              breadcrumb_ld(("Hướng dẫn", "index.html"), ("Ghi công", "credits.html"))]),
         encoding="utf-8",
     )
 
