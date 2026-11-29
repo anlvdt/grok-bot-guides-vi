@@ -318,6 +318,9 @@ h1, h2, h3 { text-wrap: balance; }
 [data-cat-accent="recruiting"] { --cat-color: var(--cat-recruiting); --cat-tint: var(--cat-recruiting-tint); }
 [data-cat-accent="sales"] { --cat-color: var(--cat-sales); --cat-tint: var(--cat-sales-tint); }
 [data-cat-accent="legal"] { --cat-color: var(--cat-legal); --cat-tint: var(--cat-legal-tint); }
+/* Text-safe category colour: darkened in light mode so it reads on its own tint (>= 4.5:1) */
+[data-cat-accent] { --cat-text: color-mix(in srgb, var(--cat-color) 70%, #000); }
+[data-theme="dark"] [data-cat-accent], [data-theme="dark"][data-cat-accent] { --cat-text: var(--cat-color); }
 
 .header-actions {
   display: flex;
@@ -570,7 +573,7 @@ h1, h2, h3 { text-wrap: balance; }
   padding: 3px 10px;
   border-radius: 999px;
   background: var(--cat-tint, var(--accent-soft));
-  color: var(--cat-color, var(--accent));
+  color: var(--cat-text, var(--accent));
   font-size: 12px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -639,7 +642,7 @@ h1, h2, h3 { text-wrap: balance; }
 .path-chip:hover {
   background: var(--cat-tint, var(--accent-soft));
   border-color: color-mix(in srgb, var(--cat-color, var(--accent)) 45%, var(--border));
-  color: var(--cat-color, var(--accent));
+  color: var(--cat-text, var(--accent));
 }
 
 /* 3x3 Categories Grid */
@@ -680,7 +683,7 @@ h1, h2, h3 { text-wrap: balance; }
   height: 36px;
   border-radius: 10px;
   background: var(--cat-tint, var(--badge-bg));
-  color: var(--cat-color, var(--accent));
+  color: var(--cat-text, var(--accent));
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1995,4 +1998,25 @@ h1, h2, h3, h4 { color: var(--text); font-feature-settings: 'kern', 'liga', 'ss0
 .vs-thumb:not(.is-playable) img { filter: saturate(0.85); }
 @media (max-width: 560px) {
   .video-series-grid { grid-template-columns: minmax(0, 1fr); }
+}
+/* Short intros on phones: keep the first sentence, drop the detail */
+@media (max-width: 560px) {
+  .lead-more { display: none; }
+}
+
+/* Buttons placed inside article prose must keep button colours, not link colours */
+.prose a.btn { text-decoration: none; font-weight: 500; }
+.prose a.btn:not(.btn-primary), .prose a.btn:not(.btn-primary):hover { color: var(--text); }
+.prose a.btn-primary, .prose a.btn-primary:hover { color: var(--accent-contrast); }
+
+/* Touch targets: at least ~40px tall on phones (logo, footer links, TOC, copy button) */
+@media (max-width: 760px) {
+  .brand { min-height: 44px; }
+  .footer-links a { display: inline-flex; align-items: center; min-height: 40px; }
+  .mobile-toc { padding: 0 16px; }
+  .mobile-toc summary { padding: 12px 0; }
+  .mobile-toc[open] summary { border-bottom: 1px solid var(--border); }
+  .mobile-toc .toc-list { margin: 8px 0 10px; }
+  .mobile-toc .toc-list a { padding-top: 9px; padding-bottom: 9px; }
+  .copy-btn { min-height: 32px; padding: 4px 14px; }
 }

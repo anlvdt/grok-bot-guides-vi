@@ -857,7 +857,7 @@ def build_videos_page() -> None:
       <section class="hero" style="padding-top:16px;">
         <div class="hero-kicker"><span class="hero-kicker-dot" aria-hidden="true"></span>{scheduled_cnt}/{total_cnt} tập đã lên lịch YouTube · Bản ngang 16:9 &amp; dọc 9:16</div>
         <h1>Series Video Hướng dẫn Grok Bot Lồng Tiếng Việt</h1>
-        <p class="lead">Tổng hợp trọn bộ {total_cnt} video hướng dẫn chính thức từ các chuyên mục trên x.ai/bot/guides. Được biên tập và sản xuất lồng tiếng Việt bởi Lê Ẩn (giọng Đăng Quân, phụ đề tiếng Việt căn chỉnh từng từ) để phát hành theo lịch trên YouTube (@5phutcongnghevaai), TikTok (@namphut.congnghe) và Facebook Reels.</p>
+        <p class="lead">Trọn bộ {total_cnt} video hướng dẫn chính thức từ x.ai/bot/guides, lồng tiếng Việt bởi Lê Ẩn.<span class="lead-more"> Giọng Đăng Quân, phụ đề tiếng Việt căn chỉnh từng từ, phát hành theo lịch trên YouTube (@5phutcongnghevaai), TikTok (@namphut.congnghe) và Facebook Reels.</span></p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="https://www.youtube.com/@5phutcongnghevaai" target="_blank" rel="noopener noreferrer">Kênh YouTube @5phutcongnghevaai &nearr;</a>
           <a class="btn" href="./credits.html">Xem trang Ghi công Lê Ẩn</a>
