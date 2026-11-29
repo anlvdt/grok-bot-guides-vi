@@ -426,7 +426,8 @@
           "speaker": "Krista Letz và Mark Wright",
           "duration": "21:07",
           "src": "https://media.x.ai/v1/website/grok-bot-for-sales-106f6e86.webm",
-          "dub_status": "queued",
+          "dub_status": "scheduled",
+          "youtube_url": "https://youtu.be/Cq8zq_3Suyk",
           "scheduled_display": "19/01/2027 · 09:00",
           "job_id": "703cbcf897b834ed0d9b72b2"
         },
@@ -437,7 +438,8 @@
           "speaker": "Simon Lackowski",
           "duration": "34:04",
           "src": "https://media.x.ai/v1/website/grok-bot-for-sdrs-c38cc822.webm",
-          "dub_status": "queued",
+          "dub_status": "scheduled",
+          "youtube_url": "https://youtu.be/jO3NwPlS_kk",
           "scheduled_display": "20/01/2027 · 07:00",
           "job_id": "c31f2de93a854743ebef386c"
         },
@@ -448,7 +450,8 @@
           "speaker": "Amrita Venkatraman",
           "duration": "45:58",
           "src": "https://media.x.ai/v1/website/grok-bot-for-ses-4d2c5c87.webm",
-          "dub_status": "queued",
+          "dub_status": "scheduled",
+          "youtube_url": "https://youtu.be/sIyWpFcwC78",
           "scheduled_display": "21/01/2027 · 17:00",
           "job_id": "2a6e2d51bd50551835aace03"
         },
@@ -459,7 +462,8 @@
           "speaker": "Blake Schuller",
           "duration": "30:03",
           "src": "https://media.x.ai/v1/website/grok-bot-for-ps-9f4ba1e7.webm",
-          "dub_status": "queued",
+          "dub_status": "scheduled",
+          "youtube_url": "https://youtu.be/u6CqUmPQR48",
           "scheduled_display": "22/01/2027 · 12:00",
           "job_id": "1a4f55d12dbd66509fe8c6d0"
         }
