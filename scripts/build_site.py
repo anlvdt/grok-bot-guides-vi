@@ -41,6 +41,19 @@ SVG_ICONS = {
     "tiktok": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>',
     "facebook": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>',
     "github": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>',
+    "arrow": '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+}
+
+CAT_ICONS = {
+    "getting-started": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+    "design": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19 19 12 22 15 15 22z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18z"/><path d="m2 2 7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>',
+    "product": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+    "engineering": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+    "support": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>',
+    "marketing": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>',
+    "recruiting": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    "sales": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>',
+    "legal": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
 }
 
 
@@ -156,7 +169,7 @@ def render_shell(
     progress_el = '<div id="reading-progress" class="reading-progress" aria-hidden="true"></div>' if is_article else ""
 
     return f"""<!DOCTYPE html>
-<html lang="vi" data-theme="dark" data-root-prefix="{prefix}">
+<html lang="vi" data-theme="light" data-root-prefix="{prefix}">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -165,6 +178,7 @@ def render_shell(
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <script>(function(){{try{{var t=localStorage.getItem('gb-theme-v2');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script>
   <link rel="stylesheet" href="{prefix}assets/css/style.css"/>
 </head>
 <body>
@@ -323,14 +337,15 @@ def build_index(guides: dict[str, dict[str, Any]]) -> None:
           </div>
         </a>""")
 
-    # Categories grid (perfect 3x3)
+    # Categories grid (perfect 3x3 with semantic icon badges)
     cat_cards = []
     for c in CAT_ORDER:
         cm = cats[c]
+        c_icon = CAT_ICONS.get(c, "")
         cat_cards.append(f"""
-        <a class="cat-card" href="./categories/{c}.html">
+        <a class="cat-card" data-cat-accent="{c}" href="./categories/{c}.html">
           <div class="cat-card-top">
-            <div class="cat-title-wrap"><span class="cat-dot" data-cat-accent="{c}"></span><h3>{html_lib.escape(cm["name_vi"])}</h3></div>
+            <div class="cat-title-wrap"><span class="cat-icon-badge" data-cat-accent="{c}">{c_icon}</span><h3>{html_lib.escape(cm["name_vi"])}</h3></div>
             <span class="badge">{cat_counts.get(c, 0)} bài</span>
           </div>
           <p>{html_lib.escape(cm["description_vi"])}</p>
@@ -367,22 +382,74 @@ def build_index(guides: dict[str, dict[str, Any]]) -> None:
         </a>""")
 
     cred = SITE_META["credits"]
+    role_chips = "".join(
+        f'<a class="path-chip" data-cat-accent="{r_slug}" href="./categories/{r_slug}.html"><span class="cat-dot" data-cat-accent="{r_slug}"></span>{html_lib.escape(cats[r_slug]["name_vi"])}</a>'
+        for r_slug in ("engineering", "product", "marketing", "sales", "support", "design")
+    )
     body = f"""
     <main class="container">
       <section class="hero">
-        <div class="hero-kicker"><span class="hero-kicker-dot" aria-hidden="true"></span>Chuyển ngữ tiếng Việt 100% từ x.ai/bot/guides · Đã kiểm định toàn bộ liên kết</div>
+        <div class="hero-kicker"><span class="hero-kicker-dot" aria-hidden="true"></span>Chuyển ngữ tiếng Việt 100% từ x.ai/bot/guides · Học qua bài viết &amp; 11 video thực chiến</div>
         <h1>{html_lib.escape(SITE_META["site"]["title"])}</h1>
         <p class="lead">{html_lib.escape(SITE_META["site"]["hero_description"])}</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#all-guides">Xem toàn bộ 19 hướng dẫn</a>
+          <a class="btn btn-primary" href="#learning-path">Bắt đầu lộ trình 3 bước</a>
+          <a class="btn" href="#all-guides">Xem toàn bộ 19 hướng dẫn</a>
           <a class="btn" href="./videos.html">Series 11 Video Lồng Tiếng</a>
-          <a class="btn" href="./credits.html">Ghi công · {html_lib.escape(cred["author_name"])}</a>
         </div>
         <div class="stats-strip">
           <div class="stat-cell"><div class="stat-val">19</div><div class="stat-lbl">Bài hướng dẫn đầy đủ</div></div>
           <div class="stat-cell"><div class="stat-val">9</div><div class="stat-lbl">Chuyên mục vai trò</div></div>
           <div class="stat-cell"><div class="stat-val">66</div><div class="stat-lbl">Hình ảnh đã Việt hóa</div></div>
           <div class="stat-cell"><div class="stat-val">11</div><div class="stat-lbl">Tập video lồng tiếng Việt</div></div>
+        </div>
+      </section>
+
+      <section class="section" id="learning-path">
+        <div class="learning-path-shell">
+          <div class="section-head">
+            <h2>Lộ trình học nhanh Grok Bot</h2>
+            <span class="section-sub">3 bước từ nhập môn đến thực chiến theo đúng công việc của bạn</span>
+          </div>
+          <div class="path-grid">
+            <div class="path-step" data-cat-accent="getting-started">
+              <div class="path-step-head">
+                <span class="path-step-num">Bước 01</span>
+                <span class="badge">~15 phút · Nhập môn</span>
+              </div>
+              <h3>Hiểu Grok Bot &amp; tự tạo bot đầu tiên</h3>
+              <p>Nắm vững khái niệm máy tính cho bot, cấu trúc prompt 3 phần và cách chuỗi nhiều bot phối hợp tự động.</p>
+              <div class="path-links">
+                <a class="path-link" href="./guides/grok-bot-101.html"><span>Đọc Grok Bot 101</span>{SVG_ICONS["arrow"]}</a>
+                <a class="path-link" href="./guides/templates-for-grok-bot.html"><span>10 mẫu Bot sẵn dùng</span>{SVG_ICONS["arrow"]}</a>
+              </div>
+            </div>
+
+            <div class="path-step" data-cat-accent="engineering">
+              <div class="path-step-head">
+                <span class="path-step-num">Bước 02</span>
+                <span class="badge">~15 phút · Theo vai trò</span>
+              </div>
+              <h3>Áp dụng đúng quy trình cho nghề của bạn</h3>
+              <p>Chọn ngay lĩnh vực của bạn để đọc case study thực tế, prompt mẫu và các bot gợi ý từ đội ngũ xAI.</p>
+              <div class="path-chip-group">
+                {role_chips}
+              </div>
+            </div>
+
+            <div class="path-step" data-cat-accent="marketing">
+              <div class="path-step-head">
+                <span class="path-step-num">Bước 03</span>
+                <span class="badge">11 tập · Thực chiến</span>
+              </div>
+              <h3>Học qua Series 11 Video Lồng Tiếng Việt</h3>
+              <p>Xem trực tiếp từng thao tác màn hình thực tế với thuyết minh tiếng Việt (giọng Đăng Quân) và phụ đề chi tiết.</p>
+              <div class="path-links">
+                <a class="path-link" href="./videos.html"><span>Mở danh sách 11 video</span>{SVG_ICONS["arrow"]}</a>
+                <a class="path-link" href="./videos.html#g01"><span>Xem tập G01: Grok Bot 101</span>{SVG_ICONS["arrow"]}</a>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

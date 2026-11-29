@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark" data-root-prefix="./">
+<html lang="vi" data-theme="light" data-root-prefix="./">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <script>(function(){try{var t=localStorage.getItem('gb-theme-v2');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="./assets/css/style.css"/>
 </head>
 <body>
@@ -53,13 +54,13 @@
   
     <main class="container">
       <section class="hero">
-        <div class="hero-kicker"><span class="hero-kicker-dot" aria-hidden="true"></span>Chuyển ngữ tiếng Việt 100% từ x.ai/bot/guides · Đã kiểm định toàn bộ liên kết</div>
+        <div class="hero-kicker"><span class="hero-kicker-dot" aria-hidden="true"></span>Chuyển ngữ tiếng Việt 100% từ x.ai/bot/guides · Học qua bài viết &amp; 11 video thực chiến</div>
         <h1>Hướng dẫn Grok Bot</h1>
         <p class="lead">Toàn bộ 19 bài hướng dẫn chính thức từ x.ai/bot/guides được chuyển ngữ đầy đủ sang tiếng Việt, kèm 66 hình ảnh Việt hóa và series 11 video lồng tiếng Việt.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#all-guides">Xem toàn bộ 19 hướng dẫn</a>
+          <a class="btn btn-primary" href="#learning-path">Bắt đầu lộ trình 3 bước</a>
+          <a class="btn" href="#all-guides">Xem toàn bộ 19 hướng dẫn</a>
           <a class="btn" href="./videos.html">Series 11 Video Lồng Tiếng</a>
-          <a class="btn" href="./credits.html">Ghi công · Lê Ẩn</a>
         </div>
         <div class="stats-strip">
           <div class="stat-cell"><div class="stat-val">19</div><div class="stat-lbl">Bài hướng dẫn đầy đủ</div></div>
@@ -69,71 +70,119 @@
         </div>
       </section>
 
+      <section class="section" id="learning-path">
+        <div class="learning-path-shell">
+          <div class="section-head">
+            <h2>Lộ trình học nhanh Grok Bot</h2>
+            <span class="section-sub">3 bước từ nhập môn đến thực chiến theo đúng công việc của bạn</span>
+          </div>
+          <div class="path-grid">
+            <div class="path-step" data-cat-accent="getting-started">
+              <div class="path-step-head">
+                <span class="path-step-num">Bước 01</span>
+                <span class="badge">~15 phút · Nhập môn</span>
+              </div>
+              <h3>Hiểu Grok Bot &amp; tự tạo bot đầu tiên</h3>
+              <p>Nắm vững khái niệm máy tính cho bot, cấu trúc prompt 3 phần và cách chuỗi nhiều bot phối hợp tự động.</p>
+              <div class="path-links">
+                <a class="path-link" href="./guides/grok-bot-101.html"><span>Đọc Grok Bot 101</span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+                <a class="path-link" href="./guides/templates-for-grok-bot.html"><span>10 mẫu Bot sẵn dùng</span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+              </div>
+            </div>
+
+            <div class="path-step" data-cat-accent="engineering">
+              <div class="path-step-head">
+                <span class="path-step-num">Bước 02</span>
+                <span class="badge">~15 phút · Theo vai trò</span>
+              </div>
+              <h3>Áp dụng đúng quy trình cho nghề của bạn</h3>
+              <p>Chọn ngay lĩnh vực của bạn để đọc case study thực tế, prompt mẫu và các bot gợi ý từ đội ngũ xAI.</p>
+              <div class="path-chip-group">
+                <a class="path-chip" data-cat-accent="engineering" href="./categories/engineering.html"><span class="cat-dot" data-cat-accent="engineering"></span>Kỹ thuật</a><a class="path-chip" data-cat-accent="product" href="./categories/product.html"><span class="cat-dot" data-cat-accent="product"></span>Sản phẩm</a><a class="path-chip" data-cat-accent="marketing" href="./categories/marketing.html"><span class="cat-dot" data-cat-accent="marketing"></span>Marketing</a><a class="path-chip" data-cat-accent="sales" href="./categories/sales.html"><span class="cat-dot" data-cat-accent="sales"></span>Kinh doanh</a><a class="path-chip" data-cat-accent="support" href="./categories/support.html"><span class="cat-dot" data-cat-accent="support"></span>Hỗ trợ khách hàng</a><a class="path-chip" data-cat-accent="design" href="./categories/design.html"><span class="cat-dot" data-cat-accent="design"></span>Thiết kế</a>
+              </div>
+            </div>
+
+            <div class="path-step" data-cat-accent="marketing">
+              <div class="path-step-head">
+                <span class="path-step-num">Bước 03</span>
+                <span class="badge">11 tập · Thực chiến</span>
+              </div>
+              <h3>Học qua Series 11 Video Lồng Tiếng Việt</h3>
+              <p>Xem trực tiếp từng thao tác màn hình thực tế với thuyết minh tiếng Việt (giọng Đăng Quân) và phụ đề chi tiết.</p>
+              <div class="path-links">
+                <a class="path-link" href="./videos.html"><span>Mở danh sách 11 video</span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+                <a class="path-link" href="./videos.html#g01"><span>Xem tập G01: Grok Bot 101</span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="section">
         <div class="section-head">
           <h2>Khám phá theo chuyên mục</h2>
           <span class="section-sub">Bấm vào chuyên mục để xem bài viết, video &amp; bot gợi ý</span>
         </div>
         <div class="cat-grid">
-        <a class="cat-card" href="./categories/getting-started.html">
+        <a class="cat-card" data-cat-accent="getting-started" href="./categories/getting-started.html">
           <div class="cat-card-top">
-            <div class="cat-title-wrap"><span class="cat-dot" data-cat-accent="getting-started"></span><h3>Bắt đầu nhanh</h3></div>
+            <div class="cat-title-wrap"><span class="cat-icon-badge" data-cat-accent="getting-started"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span><h3>Bắt đầu nhanh</h3></div>
             <span class="badge">3 bài</span>
           </div>
           <p>Mới làm quen với Grok Bot? Hãy bắt đầu từ đây. Các bài hướng dẫn này giải thích bản chất của một bot — một tác tử có máy tính riêng — cách khởi tạo và cách đóng gói thành mẫu bot (template) để người khác cài đặt lại. Đọc phần này trước để nắm nền tảng chung cho mọi cẩm nang từ kỹ thuật đến kinh doanh.</p>
         </a>
-        <a class="cat-card" href="./categories/design.html">
+        <a class="cat-card" data-cat-accent="design" href="./categories/design.html">
           <div class="cat-card-top">
-            <div class="cat-title-wrap"><span class="cat-dot" data-cat-accent="design"></span><h3>Thiết kế</h3></div>
+            <div class="cat-title-wrap"><span class="cat-icon-badge" data-cat-accent="design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19 19 12 22 15 15 22z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18z"/><path d="m2 2 7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></span><h3>Thiết kế</h3></div>
             <span class="badge">1 bài</span>
           </div>
           <p>Các nhà thiết kế dùng Grok Bot để thử nghiệm nhiều phương án hơn trực tiếp trên tài sản sản phẩm thật mà không đánh mất gu thẩm mỹ. Cẩm nang này trình bày cách vận hành các tác tử thiết kế trực chiến 24/7, thiết kế chuyển động và quy trình làm việc với Figma — nơi con người giữ quyền đánh giá còn bot gánh phần việc lặp lại.</p>
         </a>
-        <a class="cat-card" href="./categories/product.html">
+        <a class="cat-card" data-cat-accent="product" href="./categories/product.html">
           <div class="cat-card-top">
-            <div class="cat-title-wrap"><span class="cat-dot" data-cat-accent="product"></span><h3>Sản phẩm</h3></div>
+            <div class="cat-title-wrap"><span class="cat-icon-badge" data-cat-accent="product"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span><h3>Sản phẩm</h3></div>
             <span class="badge">2 bài</span>
           </div>
           <p>Lần đầu tiên, một Product Manager (PM) có thể sở hữu một đội ngũ trực thuộc mình. Các cẩm nang này cho thấy cách PM dùng Grok Bot để duy trì danh sách việc cần chú ý, phát hành phần mềm và điều phối các bot chuyên trách giúp sản phẩm tiến lên — tạo đòn bẩy lớn mà không cần tuyển cả đội ngay từ đầu.</p>
         </a>
-        <a class="cat-card" href="./categories/engineering.html">
+        <a class="cat-card" data-cat-accent="engineering" href="./categories/engineering.html">
           <div class="cat-card-top">
-            <div class="cat-title-wrap"><span class="cat-dot" data-cat-accent="engineering"></span><h3>Kỹ thuật</h3></div>
+            <div class="cat-title-wrap"><span class="cat-icon-badge" data-cat-accent="engineering"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><h3>Kỹ thuật</h3></div>
             <span class="badge">4 bài</span>
           </div>
           <p>Grok Bot dành cho các đội kỹ thuật muốn có đồng đội trực chiến ngay trên kho mã nguồn (repo), chứ không phải thêm một cửa sổ chat. Cẩm nang bao gồm cách vận hành cloud agent, vòng lặp review mã và các bot chuyên trách hoạt động như một tổ chức thu nhỏ.</p>
         </a>
-        <a class="cat-card" href="./categories/support.html">
+        <a class="cat-card" data-cat-accent="support" href="./categories/support.html">
           <div class="cat-card-top">
-            <div class="cat-title-wrap"><span class="cat-dot" data-cat-accent="support"></span><h3>Hỗ trợ khách hàng</h3></div>
+            <div class="cat-title-wrap"><span class="cat-icon-badge" data-cat-accent="support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></span><h3>Hỗ trợ khách hàng</h3></div>
             <span class="badge">1 bài</span>
           </div>
           <p>Đội ngũ hỗ trợ dùng Grok Bot để xử lý hàng đợi ticket ngay cả sau khi bạn gập máy tính: trình kết nối (connectors), năm đầu việc cốt lõi và các routine chạy liên tục. Cẩm nang hướng dẫn cách bố trí bot chuyên trách cho bàn hỗ trợ và giữ con người cho những ca đòi hỏi phán đoán.</p>
         </a>
-        <a class="cat-card" href="./categories/marketing.html">
+        <a class="cat-card" data-cat-accent="marketing" href="./categories/marketing.html">
           <div class="cat-card-top">
-            <div class="cat-title-wrap"><span class="cat-dot" data-cat-accent="marketing"></span><h3>Marketing</h3></div>
+            <div class="cat-title-wrap"><span class="cat-icon-badge" data-cat-accent="marketing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span><h3>Marketing</h3></div>
             <span class="badge">2 bài</span>
           </div>
           <p>Đội ngũ Marketing sử dụng Grok Bot như một dàn chuyên gia: nghiên cứu đối thủ, soạn định vị sản phẩm, dựng khung chiến dịch quảng cáo và mở PR trên website marketing. Cẩm nang hướng dẫn cách giao việc cho bot nhưng vẫn giữ con người quyết định gu nội dung và nút bấm xuất bản cuối cùng.</p>
         </a>
-        <a class="cat-card" href="./categories/recruiting.html">
+        <a class="cat-card" data-cat-accent="recruiting" href="./categories/recruiting.html">
           <div class="cat-card-top">
-            <div class="cat-title-wrap"><span class="cat-dot" data-cat-accent="recruiting"></span><h3>Tuyển dụng</h3></div>
+            <div class="cat-title-wrap"><span class="cat-icon-badge" data-cat-accent="recruiting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h3>Tuyển dụng</h3></div>
             <span class="badge">1 bài</span>
           </div>
           <p>Đội ngũ tuyển dụng dùng Grok Bot cho chuẩn bị phỏng vấn, bảng điểm đánh giá (scorecards), tìm kiếm ứng viên (sourcing) và phân tích vòng phỏng vấn trên ATS. Cẩm nang hướng dẫn cách giao việc vận hành cho bot chuyên trách và để con người tập trung vào các cuộc trò chuyện quyết định việc tuyển dụng.</p>
         </a>
-        <a class="cat-card" href="./categories/sales.html">
+        <a class="cat-card" data-cat-accent="sales" href="./categories/sales.html">
           <div class="cat-card-top">
-            <div class="cat-title-wrap"><span class="cat-dot" data-cat-accent="sales"></span><h3>Kinh doanh</h3></div>
+            <div class="cat-title-wrap"><span class="cat-icon-badge" data-cat-accent="sales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span><h3>Kinh doanh</h3></div>
             <span class="badge">5 bài</span>
           </div>
           <p>Đội ngũ kinh doanh dùng Grok Bot làm bot Chánh văn phòng cho các chuyên viên phụ trách tài khoản, chuẩn bị trước cuộc gọi và chạy các routine giữ cho lời hứa với khách hàng không bị trôi. Cẩm nang hướng dẫn cách giao danh mục khách hàng cho bot hỗ trợ để con người toàn tâm xây dựng mối quan hệ.</p>
         </a>
-        <a class="cat-card" href="./categories/legal.html">
+        <a class="cat-card" data-cat-accent="legal" href="./categories/legal.html">
           <div class="cat-card-top">
-            <div class="cat-title-wrap"><span class="cat-dot" data-cat-accent="legal"></span><h3>Pháp chế</h3></div>
+            <div class="cat-title-wrap"><span class="cat-icon-badge" data-cat-accent="legal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><h3>Pháp chế</h3></div>
             <span class="badge">1 bài</span>
           </div>
           <p>Bộ phận Vận hành Pháp chế (Legal Ops) dùng Grok Bot để chuẩn bị cho các buổi họp 1:1 với luật sư, phân loại yêu cầu trên Slack, xử lý quy trình hợp đồng và rà soát theo nguyên tắc soạn nháp trước, người thật duyệt gửi — giúp luật sư giữ quyền phán đoán chuyên môn.</p>

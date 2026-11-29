@@ -119,6 +119,18 @@ def check_playwright() -> None:
             for rel, name in pages_to_test:
                 page.goto(f"{base}/{rel}", wait_until="networkidle")
                 page.evaluate("() => document.fonts.ready")
+                if rel == "index.html":
+                    theme_default = page.evaluate("() => document.documentElement.getAttribute('data-theme')")
+                    assert theme_default == "light", f"Expected default light theme on index.html, got {theme_default}"
+                    path_steps = page.locator("#learning-path .path-step").count()
+                    assert path_steps == 3, f"Expected 3 learning path steps, got {path_steps}"
+                    page.click("[data-theme-toggle]")
+                    theme_dark = page.evaluate("() => document.documentElement.getAttribute('data-theme')")
+                    assert theme_dark == "dark", f"Expected dark theme after toggle, got {theme_dark}"
+                    page.screenshot(path=str(out_shots / "index_dark_desktop.png"))
+                    page.click("[data-theme-toggle]")
+                    theme_back = page.evaluate("() => document.documentElement.getAttribute('data-theme')")
+                    assert theme_back == "light", f"Expected light theme after toggling back, got {theme_back}"
                 page.evaluate("""async () => {
                     document.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
                     for (let y = 0; y <= document.body.scrollHeight; y += 600) {

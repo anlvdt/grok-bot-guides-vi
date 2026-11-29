@@ -1,7 +1,7 @@
 (function () {
   const root = document.documentElement;
   const prefix = root.getAttribute('data-root-prefix') || './';
-  const saved = localStorage.getItem('gb-theme') || 'dark';
+  const saved = localStorage.getItem('gb-theme-v2') || 'light';
   root.setAttribute('data-theme', saved);
 
   function normVi(s) {
@@ -30,7 +30,7 @@
     btn.addEventListener('click', () => {
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
-      localStorage.setItem('gb-theme', next);
+      localStorage.setItem('gb-theme-v2', next);
       updateThemeButtons();
     });
   });
