@@ -1,5 +1,7 @@
 # Ghi công — Lê Ẩn (@anlvdt)
 
+<img src="../docs/assets/avatars/le-an.png" alt="Lê Ẩn" width="96" />
+
 > Biên tập, chuyển ngữ toàn phần, Việt hóa 66 hình ảnh và sản xuất series 11 video lồng tiếng Việt (5 Phút Công Nghệ & AI).
 
 Dự án cộng đồng phi thương mại nhằm giúp kỹ sư, nhà sáng lập và các đội ngũ sản phẩm, marketing, kinh doanh, pháp chế tại Việt Nam tiếp cận trọn vẹn bộ tài liệu thực chiến chính thức của Grok Bot (xAI) bằng tiếng Việt mạch lạc, chính xác thuật ngữ và dễ áp dụng ngay.

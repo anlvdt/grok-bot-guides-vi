@@ -52,4 +52,6 @@ Kho lưu trữ này chuyển ngữ **100% nội dung và hình ảnh** từ bộ
 
 ## Ghi công
 
+<img src="./docs/assets/avatars/le-an.png" alt="Lê Ẩn" width="56" />
+
 Biên tập, chuyển ngữ, Việt hóa hình ảnh và sản xuất series video lồng tiếng Việt bởi **Lê Ẩn (`@anlvdt`)** — [Trang ghi công](https://anlvdt.github.io/grok-bot-guides-vi/credits.html).

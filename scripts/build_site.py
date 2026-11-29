@@ -222,7 +222,10 @@ def render_shell(
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>Bản chuyển ngữ tiếng Việt toàn phần từ <a href="https://x.ai/bot/guides" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">x.ai/bot/guides</a> · Thực hiện bởi <strong>Lê Ẩn</strong> (5 Phút Công Nghệ &amp; AI).</div>
+      <div class="footer-credit">
+        <span>Bản chuyển ngữ tiếng Việt toàn phần từ <a href="https://x.ai/bot/guides" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">x.ai/bot/guides</a> ·</span>
+        <a class="footer-credit" href="{prefix}credits.html"><img class="credits-avatar-xs" src="{prefix}assets/avatars/{html_lib.escape(SITE_META['credits']['avatar_filename'])}" alt="{html_lib.escape(SITE_META['credits']['author_name'])}" width="22" height="22"/><span>Thực hiện bởi <strong>{html_lib.escape(SITE_META['credits']['author_name'])}</strong> (5 Phút Công Nghệ &amp; AI)</span></a>
+      </div>
       <div class="footer-links">
         <a href="{prefix}credits.html">Ghi công &amp; Kênh chính thức</a>
         <a href="{prefix}videos.html">Series Video</a>
@@ -424,7 +427,7 @@ def build_index(guides: dict[str, dict[str, Any]]) -> None:
       <section class="section" style="padding-top:10px;">
         <div class="attribution-strip">
           <div class="attribution-left">
-            <div class="credits-monogram-sm">{html_lib.escape(cred["monogram"])}</div>
+            <img class="credits-avatar-sm" src="./assets/avatars/{html_lib.escape(cred['avatar_filename'])}" alt="{html_lib.escape(cred['author_name'])}" width="52" height="52"/>
             <div>
               <strong>Dự án chuyển ngữ &amp; lồng tiếng bởi {html_lib.escape(cred["author_name"])} ({html_lib.escape(cred["author_handle"])})</strong>
               <span>{html_lib.escape(cred["subtitle"])}</span>
@@ -665,7 +668,7 @@ def build_articles(guides: dict[str, dict[str, Any]]) -> None:
                 <div class="article-author-bar">
                   {author_line}
                   <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                    <a class="btn btn-sm" href="../credits.html">Bản dịch: Lê Ẩn</a>
+                    <a class="btn btn-sm translator-pill" href="../credits.html"><img class="credits-avatar-xs" src="../assets/avatars/{html_lib.escape(SITE_META['credits']['avatar_filename'])}" alt="{html_lib.escape(SITE_META['credits']['author_name'])}" width="22" height="22"/><span>Bản dịch: {html_lib.escape(SITE_META['credits']['author_name'])}</span></a>
                     <a class="btn btn-sm" href="{html_lib.escape(g["source_url"])}" target="_blank" rel="noopener noreferrer">Bài gốc tiếng Anh &nearr;</a>
                   </div>
                 </div>
@@ -768,7 +771,7 @@ def build_credits_page() -> None:
       </nav>
 
       <section class="credits-hero">
-        <div class="credits-monogram" aria-hidden="true">{html_lib.escape(cred['monogram'])}</div>
+        <img class="credits-avatar" src="./assets/avatars/{html_lib.escape(cred['avatar_filename'])}" alt="{html_lib.escape(cred['author_name'])}" width="112" height="112"/>
         <div>
           <div class="hero-kicker" style="margin-bottom:12px;"><span class="hero-kicker-dot" aria-hidden="true"></span>Biên tập · Chuyển ngữ · Sản xuất Video AI</div>
           <h1>{html_lib.escape(cred['author_name'])} <span style="font-weight:400;color:var(--text-dim);">({html_lib.escape(cred['author_handle'])})</span></h1>
@@ -813,6 +816,8 @@ def build_credits_page() -> None:
 
     md_content = "\n".join([
         f"# Ghi công — {cred['author_name']} ({cred['author_handle']})",
+        "",
+        f'<img src="../docs/assets/avatars/{cred["avatar_filename"]}" alt="{cred["author_name"]}" width="96" />',
         "",
         f"> {cred['subtitle']}",
         "",
@@ -1023,6 +1028,8 @@ def build_root_readme_and_gitignore(guides: dict[str, dict[str, Any]]) -> None:
     lines.extend([
         "",
         "## Ghi công",
+        "",
+        f'<img src="./docs/assets/avatars/{SITE_META["credits"]["avatar_filename"]}" alt="{SITE_META["credits"]["author_name"]}" width="56" />',
         "",
         f"Biên tập, chuyển ngữ, Việt hóa hình ảnh và sản xuất series video lồng tiếng Việt bởi **Lê Ẩn (`@anlvdt`)** — [Trang ghi công]({PAGES_URL}credits.html).",
     ])

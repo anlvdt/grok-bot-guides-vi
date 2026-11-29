@@ -25,6 +25,7 @@ def check_files_and_links() -> None:
     assert (DOCS / "index.html").exists(), "Missing docs/index.html"
     assert (DOCS / "videos.html").exists(), "Missing docs/videos.html"
     assert (DOCS / "credits.html").exists(), "Missing docs/credits.html"
+    assert (DOCS / "assets" / "avatars" / "le-an.png").exists(), "Missing docs/assets/avatars/le-an.png"
     assert (DOCS / "assets" / "js" / "search-index.json").exists(), "Missing docs/assets/js/search-index.json"
     assert (MD_DIR / "README.md").exists(), "Missing markdown/README.md"
     assert (MD_DIR / "CREDITS.md").exists(), "Missing markdown/CREDITS.md"
