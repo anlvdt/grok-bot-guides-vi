@@ -3,14 +3,18 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Grok Bot cho đội ngũ Kỹ thuật · Hướng dẫn Grok Bot</title>
-  <meta name="description" content="Grok Bot dành cho các đội kỹ thuật muốn có đồng đội trực chiến ngay trên kho mã nguồn (repo), chứ không phải thêm một cửa sổ chat. Cẩm nang bao gồm cách vận hành cloud agent, vòng lặp review mã và các bot chuyên trách hoạt động như một tổ chức thu nhỏ."/>
+  <title>Chuyên mục Kỹ thuật · Hướng dẫn Grok Bot</title>
+  <link rel="canonical" href="https://anlvdt.github.io/grok-bot-guides-vi/categories/engineering.html"/>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml"/>
+  <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32"/>
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png"/>
+  <meta name="description" content="Grok Bot dành cho các đội kỹ thuật muốn có đồng đội trực chiến ngay trên kho mã nguồn (repo), chứ không phải thêm một cửa sổ chat. Cẩm nang bao gồm cách vận…"/>
   <meta name="theme-color" content="#FAF9F6"/>
   <meta property="og:type" content="website"/>
   <meta property="og:locale" content="vi_VN"/>
   <meta property="og:site_name" content="Hướng dẫn Grok Bot tiếng Việt"/>
   <meta property="og:title" content="Grok Bot cho đội ngũ Kỹ thuật"/>
-  <meta property="og:description" content="Grok Bot dành cho các đội kỹ thuật muốn có đồng đội trực chiến ngay trên kho mã nguồn (repo), chứ không phải thêm một cửa sổ chat. Cẩm nang bao gồm cách vận hành cloud agent, vòng lặp review mã và các bot chuyên trách hoạt động như một tổ chức thu nhỏ."/>
+  <meta property="og:description" content="Grok Bot dành cho các đội kỹ thuật muốn có đồng đội trực chiến ngay trên kho mã nguồn (repo), chứ không phải thêm một cửa sổ chat. Cẩm nang bao gồm cách vận…"/>
   <meta property="og:url" content="https://anlvdt.github.io/grok-bot-guides-vi/categories/engineering.html"/>
   <meta property="og:image" content="https://anlvdt.github.io/grok-bot-guides-vi/assets/images/grok-bot-for-engineering__01_grok-bot-guides-grok-bot-for-engineering-hero-dc639380.jpg"/>
   <meta name="twitter:card" content="summary_large_image"/>
@@ -19,8 +23,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;650;700;800&family=Literata:opsz,wght@7..72,400;7..72,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
   <script>(function(){var d=document.documentElement;try{var t=localStorage.getItem('gb-theme-v2');if(t==='dark'||t==='light')d.setAttribute('data-theme',t);var r=JSON.parse(localStorage.getItem('gb-reader-v1')||'{}');if(r.font==='serif')d.setAttribute('data-reader-font','serif');if(typeof r.step==='number')d.style.setProperty('--reader-delta',(r.step*1.5)+'px');}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/css/style.css"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hướng dẫn", "item": "https://anlvdt.github.io/grok-bot-guides-vi/index.html"}, {"@type": "ListItem", "position": 2, "name": "Kỹ thuật", "item": "https://anlvdt.github.io/grok-bot-guides-vi/categories/engineering.html"}]}</script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Bỏ qua, đến nội dung chính</a>
   
   <header class="site-header">
     <div class="container header-inner">
@@ -61,7 +67,7 @@
   </header>
 
   
-        <main class="container">
+        <main id="main" class="container">
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <a href="../index.html">Hướng dẫn</a><span>/</span><span>Kỹ thuật</span>
           </nav>
@@ -74,7 +80,7 @@
             <div class="section-head"><h2>Bài hướng dẫn (4)</h2></div>
             <div class="featured-grid">
             <a class="guide-card" href="../guides/grok-bot-for-engineering.html" data-slug="grok-bot-for-engineering">
-              <img class="guide-thumb" src="../assets/images/grok-bot-for-engineering__01_grok-bot-guides-grok-bot-for-engineering-hero-dc639380.jpg" alt="" width="1600" height="840" loading="lazy"/>
+              <picture><source type="image/webp" srcset="../assets/images/grok-bot-for-engineering__01_grok-bot-guides-grok-bot-for-engineering-hero-dc639380.jpg.webp"/><img class="guide-thumb" src="../assets/images/grok-bot-for-engineering__01_grok-bot-guides-grok-bot-for-engineering-hero-dc639380.jpg" alt="" width="1600" height="840" loading="lazy" decoding="async"/></picture>
               <div class="guide-card-body">
                 <div class="guide-meta-row">
                   <span class="badge"><span class="cat-dot" data-cat-accent="engineering"></span>Kỹ thuật</span>
@@ -89,7 +95,7 @@
               </div>
             </a>
             <a class="guide-card" href="../guides/how-i-run-multiple-teams-of-grok-bots.html" data-slug="how-i-run-multiple-teams-of-grok-bots">
-              <img class="guide-thumb" src="../assets/images/how-i-run-multiple-teams-of-grok-bots__01_grok-bot-guides-how-i-run-multiple-teams-of-grok-bots-02-channel-b9dc982a.png" alt="" width="1200" height="896" loading="lazy"/>
+              <picture><source type="image/webp" srcset="../assets/images/how-i-run-multiple-teams-of-grok-bots__01_grok-bot-guides-how-i-run-multiple-teams-of-grok-bots-02-channel-b9dc982a.png.webp"/><img class="guide-thumb" src="../assets/images/how-i-run-multiple-teams-of-grok-bots__01_grok-bot-guides-how-i-run-multiple-teams-of-grok-bots-02-channel-b9dc982a.png" alt="" width="1200" height="896" loading="lazy" decoding="async"/></picture>
               <div class="guide-card-body">
                 <div class="guide-meta-row">
                   <span class="badge"><span class="cat-dot" data-cat-accent="engineering"></span>Kỹ thuật</span>
@@ -104,7 +110,7 @@
               </div>
             </a>
             <a class="guide-card" href="../guides/grok-bot-for-mobile-app-development.html" data-slug="grok-bot-for-mobile-app-development">
-              <img class="guide-thumb" src="../assets/images/grok-bot-for-mobile-app-development__01_grok-bot-guides-grok-bot-for-mobile-app-development-bots-handoff-chat-a5851460.jpg" alt="" width="1920" height="1072" loading="lazy"/>
+              <picture><source type="image/webp" srcset="../assets/images/grok-bot-for-mobile-app-development__01_grok-bot-guides-grok-bot-for-mobile-app-development-bots-handoff-chat-a5851460.jpg.webp"/><img class="guide-thumb" src="../assets/images/grok-bot-for-mobile-app-development__01_grok-bot-guides-grok-bot-for-mobile-app-development-bots-handoff-chat-a5851460.jpg" alt="" width="1920" height="1072" loading="lazy" decoding="async"/></picture>
               <div class="guide-card-body">
                 <div class="guide-meta-row">
                   <span class="badge"><span class="cat-dot" data-cat-accent="engineering"></span>Kỹ thuật</span>
@@ -119,7 +125,7 @@
               </div>
             </a>
             <a class="guide-card" href="../guides/grok-bot-101.html" data-slug="grok-bot-101">
-              <img class="guide-thumb" src="../assets/images/grok-bot-101__01_grok-bot-guides-grok-bot-101-hero-7d861d71.jpg" alt="" width="1600" height="840" loading="lazy"/>
+              <picture><source type="image/webp" srcset="../assets/images/grok-bot-101__01_grok-bot-guides-grok-bot-101-hero-7d861d71.jpg.webp"/><img class="guide-thumb" src="../assets/images/grok-bot-101__01_grok-bot-guides-grok-bot-101-hero-7d861d71.jpg" alt="" width="1600" height="840" loading="lazy" decoding="async"/></picture>
               <div class="guide-card-body">
                 <div class="guide-meta-row">
                   <span class="badge"><span class="cat-dot" data-cat-accent="engineering"></span>Bắt đầu nhanh</span>
@@ -139,16 +145,16 @@
               <div class="section-head"><h2>Video hướng dẫn chuyên sâu</h2></div>
               <div class="video-series-grid">
     <div class="vs-card" id="g04">
-      <div class="vs-thumb"><img src="../assets/video-covers/g04.jpg" srcset="../assets/video-covers/g04-480.jpg 480w, ../assets/video-covers/g04.jpg 960w" sizes="(max-width: 600px) 92vw, 400px" width="960" height="540" loading="lazy" alt="Ảnh bìa G04: Grok Bot cho Kỹ sư phần mềm"/><span class="vs-thumb-soon">Đang sản xuất</span><span class="vs-thumb-dur">45:10</span></div>
+      <a class="vs-thumb is-playable" href="https://youtu.be/BxCeG1UJaMc" target="_blank" rel="noopener noreferrer" aria-label="Xem G04 trên YouTube"><img src="../assets/video-covers/g04.jpg" srcset="../assets/video-covers/g04-480.jpg 480w, ../assets/video-covers/g04.jpg 960w" sizes="(max-width: 600px) 92vw, 400px" width="960" height="540" loading="lazy" alt="Ảnh bìa G04: Grok Bot cho Kỹ sư phần mềm"/><span class="vs-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z"/></svg><span>Xem trên YouTube</span></span><span class="vs-thumb-dur">45:10</span></a>
       <div class="vs-head">
         <span class="vs-ep"><span class="cat-dot" data-cat-accent="engineering"></span>G04 · Kỹ thuật</span>
         
       </div>
       <h3>Grok Bot cho Kỹ sư phần mềm</h3>
       <div class="vs-meta">Diễn giả: <strong>Lingxi Li</strong></div>
-      <div class="status-pill progress">Đang sản xuất · Dự kiến 15/01/2027 · 12:00</div>
+      <div class="status-pill scheduled">Đã lên lịch YouTube · 15/01/2027 · 12:00</div>
       <div class="vs-actions">
-        
+        <a class="btn btn-primary btn-sm" href="https://youtu.be/BxCeG1UJaMc" target="_blank" rel="noopener noreferrer">Xem / Đặt nhắc YouTube &nearr;</a>
         <a class="btn btn-sm" href="../videos.html#g04">Lịch Series Video</a>
         <a class="btn btn-sm" href="https://media.x.ai/v1/website/grok-bot-for-engineers-be4762b8.webm" target="_blank" rel="noopener noreferrer">Video gốc (.webm)</a>
       </div>
@@ -160,9 +166,9 @@
               <div class="bots-grid">
                 <a class="bot-item" href="https://x.ai/bot/engineer-bot" target="_blank" rel="noopener noreferrer">
                   <div class="bot-item-head">
-                    <img class="avatar" src="../assets/avatars/c21be108-f52c-4efd-9913-f03230caff30.jpg" alt="Lingxi Li"/>
+                    <img class="avatar" src="../assets/avatars/c21be108-f52c-4efd-9913-f03230caff30.jpg" alt="Lingxi Li" width="400" height="400" loading="lazy"/>
                     <div>
-                      <h4>Lingxi&#x27;s Engineer Bot</h4>
+                      <h3>Lingxi&#x27;s Engineer Bot</h3>
                       <div class="creator">bởi Lingxi Li</div>
                     </div>
                   </div>
@@ -170,9 +176,9 @@
                 </a>
                 <a class="bot-item" href="https://x.ai/bot/nightly-audit-engineer" target="_blank" rel="noopener noreferrer">
                   <div class="bot-item-head">
-                    <img class="avatar" src="../assets/avatars/c21be108-f52c-4efd-9913-f03230caff30.jpg" alt="Lingxi Li"/>
+                    <img class="avatar" src="../assets/avatars/c21be108-f52c-4efd-9913-f03230caff30.jpg" alt="Lingxi Li" width="400" height="400" loading="lazy"/>
                     <div>
-                      <h4>Nightly Audit Engineer</h4>
+                      <h3>Nightly Audit Engineer</h3>
                       <div class="creator">bởi Lingxi Li</div>
                     </div>
                   </div>
@@ -180,9 +186,9 @@
                 </a>
                 <a class="bot-item" href="https://x.ai/bot/projects-manager" target="_blank" rel="noopener noreferrer">
                   <div class="bot-item-head">
-                    <img class="avatar" src="../assets/avatars/632a54d5-8979-413a-b388-48fe88b2d2d3.jpg" alt="Eric Zakariasson"/>
+                    <img class="avatar" src="../assets/avatars/632a54d5-8979-413a-b388-48fe88b2d2d3.jpg" alt="Eric Zakariasson" width="400" height="400" loading="lazy"/>
                     <div>
-                      <h4>Projects Manager</h4>
+                      <h3>Projects Manager</h3>
                       <div class="creator">bởi Eric Zakariasson</div>
                     </div>
                   </div>
@@ -190,9 +196,9 @@
                 </a>
                 <a class="bot-item" href="https://x.ai/bot/tinkabot" target="_blank" rel="noopener noreferrer">
                   <div class="bot-item-head">
-                    <img class="avatar" src="../assets/avatars/8172289b-4cc4-4d64-bed4-783080233ba3.png" alt="Lauren Tan"/>
+                    <img class="avatar" src="../assets/avatars/8172289b-4cc4-4d64-bed4-783080233ba3.png" alt="Lauren Tan" width="769" height="512" loading="lazy"/>
                     <div>
-                      <h4>tinkabot</h4>
+                      <h3>tinkabot</h3>
                       <div class="creator">bởi Lauren Tan</div>
                     </div>
                   </div>
@@ -200,9 +206,9 @@
                 </a>
                 <a class="bot-item" href="https://x.ai/bot/seed-a91e4c" target="_blank" rel="noopener noreferrer">
                   <div class="bot-item-head">
-                    <img class="avatar" src="../assets/avatars/apple-touch-icon.png" alt="Cursor"/>
+                    <img class="avatar" src="../assets/avatars/apple-touch-icon.png" alt="Cursor" width="180" height="180" loading="lazy"/>
                     <div>
-                      <h4>SWE</h4>
+                      <h3>SWE</h3>
                       <div class="creator">bởi Cursor</div>
                     </div>
                   </div>
@@ -226,7 +232,7 @@
     <div class="container footer-inner">
       <div class="footer-credit">
         <span>Bản chuyển ngữ tiếng Việt toàn phần từ <a href="https://x.ai/bot/guides" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">x.ai/bot/guides</a> ·</span>
-        <a class="footer-credit" href="../credits.html"><img class="credits-avatar-xs" src="../assets/avatars/le-an.png" alt="Lê Ẩn" width="22" height="22"/><span>Thực hiện bởi <strong>Lê Ẩn</strong> (5 Phút Công Nghệ &amp; AI)</span></a>
+        <a class="footer-credit" href="../credits.html"><img class="credits-avatar-xs" src="../assets/avatars/le-an-48.png" alt="Lê Ẩn" width="22" height="22"/><span>Thực hiện bởi <strong>Lê Ẩn</strong> (5 Phút Công Nghệ &amp; AI)</span></a>
       </div>
       <div class="footer-links">
         <a href="../credits.html">Ghi công &amp; Kênh chính thức</a>

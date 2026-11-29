@@ -962,7 +962,7 @@ h1, h2, h3 { text-wrap: balance; }
   border: 1px solid var(--border);
   flex-shrink: 0;
 }
-.bot-item h4 { margin: 0; font-size: 15.5px; font-weight: 600; }
+.bot-item h3 { margin: 0; font-size: 15.5px; font-weight: 600; }
 .bot-item .creator { font-size: 12.5px; color: var(--text-dim); }
 .bot-item p { margin: 0; font-size: 13.5px; color: var(--text-muted); text-wrap: pretty; }
 
@@ -1223,7 +1223,7 @@ h1, h2, h3 { text-wrap: balance; }
   border: 1px solid var(--border);
 }
 .bot-subcard-kicker { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); margin-bottom: 4px; }
-.bot-subcard h4 { margin: 0 0 10px; font-size: 16px; }
+.bot-subcard h3 { margin: 0 0 10px; font-size: 16px; }
 .bot-subcard p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 10px; }
 .bot-subcard p:last-child { margin-bottom: 0; }
 
@@ -1239,7 +1239,7 @@ h1, h2, h3 { text-wrap: balance; }
   justify-content: space-between;
   gap: 16px;
 }
-.bot-banner h4 { margin: 0 0 4px; font-size: 16px; }
+.bot-banner-title { margin: 0 0 4px; font-size: 16px; }
 .bot-banner p { margin: 0; font-size: 14px; color: var(--text-muted); max-width: 560px; }
 
 /* Series Video cards */
@@ -2020,3 +2020,36 @@ h1, h2, h3, h4 { color: var(--text); font-feature-settings: 'kern', 'liga', 'ss0
   .mobile-toc .toc-list a { padding-top: 9px; padding-bottom: 9px; }
   .copy-btn { min-height: 32px; padding: 4px 14px; }
 }
+
+/* Skip link: first Tab stop on every page */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 600;
+  font-size: 14px;
+  transition: top 120ms ease-out;
+}
+.skip-link:focus { top: 12px; }
+main:focus { outline: none; }
+
+/* Cards that became h3 inside article prose keep their compact card style */
+.prose .bot-subcard h3, .prose .bot-banner-title {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+.prose .bot-subcard h3 { margin-bottom: 10px; }
+
+/* <picture> wrappers must not change how thumbnails and figures lay out */
+picture { display: contents; }
+
+.not-found { padding: 72px 0 40px; }
+.bot-banner-title, .prose .bot-banner-title { display: block; color: var(--text); background: none; }

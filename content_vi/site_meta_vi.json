@@ -199,7 +199,8 @@
           "speaker": "Lingxi Li",
           "duration": "45:10",
           "src": "https://media.x.ai/v1/website/grok-bot-for-engineers-be4762b8.webm",
-          "dub_status": "in_progress",
+          "dub_status": "scheduled",
+          "youtube_url": "https://youtu.be/BxCeG1UJaMc",
           "scheduled_display": "15/01/2027 · 12:00",
           "job_id": "3f6d6108e6ce3e462b660376"
         }

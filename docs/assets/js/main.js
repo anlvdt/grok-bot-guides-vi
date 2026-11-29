@@ -303,7 +303,7 @@
   if (lb && lbImg) {
     document.querySelectorAll('.prose figure img').forEach((img) => {
       img.addEventListener('click', () => {
-        lbImg.src = img.src;
+        lbImg.src = img.currentSrc || img.src;
         lbImg.alt = img.alt;
         const cap = img.closest('figure')?.querySelector('figcaption')?.textContent || img.alt || '';
         if (lbCap) lbCap.textContent = cap;

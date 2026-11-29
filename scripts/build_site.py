@@ -159,6 +159,107 @@ def size_attrs(rel_path: str) -> str:
     return f' width="{sz[0]}" height="{sz[1]}"' if sz else ""
 
 
+BRAND_COLOR = "#A63F18"
+FAVICON_SVG = (
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+    f'<rect width="64" height="64" rx="16" fill="{BRAND_COLOR}"/>'
+    '<rect x="21" y="19" width="7" height="26" rx="3.5" fill="#fff" transform="rotate(-9 24.5 32)"/>'
+    '<rect x="36" y="19" width="7" height="26" rx="3.5" fill="#fff" transform="rotate(-9 39.5 32)"/></svg>'
+)
+WEBP_MIN_BYTES = 150_000  # raster images heavier than this also get a .webp sibling
+
+
+def build_assets() -> None:
+    """Generate favicons, small avatar variants, WebP siblings and video posters (idempotent)."""
+    from PIL import Image, ImageDraw
+    import subprocess
+
+    (DOCS / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
+    big = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+    d = ImageDraw.Draw(big)
+    d.rounded_rectangle((0, 0, 511, 511), radius=128, fill=BRAND_COLOR)
+    for cx in (196, 316):
+        bar = Image.new("RGBA", (56, 208), (0, 0, 0, 0))
+        ImageDraw.Draw(bar).rounded_rectangle((0, 0, 55, 207), radius=28, fill="#FFFFFF")
+        bar = bar.rotate(9, resample=Image.BICUBIC, expand=True)
+        big.alpha_composite(bar, (cx - bar.width // 2, 256 - bar.height // 2))
+    big.resize((180, 180), Image.LANCZOS).save(DOCS / "apple-touch-icon.png", optimize=True)
+    big.resize((32, 32), Image.LANCZOS).save(DOCS / "favicon-32.png", optimize=True)
+    big.save(DOCS / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
+
+    av = DOCS / "assets" / "avatars" / SITE_META["credits"]["avatar_filename"]
+    with Image.open(av) as im:
+        for px in (48, 112, 224):
+            out = av.with_name(f"{av.stem}-{px}.png")
+            if not out.exists():
+                im.convert("RGBA").resize((px, px), Image.LANCZOS).save(out, optimize=True)
+
+    for img in (DOCS / "assets" / "images").iterdir():
+        if img.suffix.lower() not in (".png", ".jpg", ".jpeg", ".gif") or img.stat().st_size < WEBP_MIN_BYTES:
+            continue
+        out = img.with_suffix(img.suffix + ".webp")
+        if out.exists():
+            continue
+        with Image.open(img) as im:
+            if getattr(im, "is_animated", False):
+                im.save(out, "WEBP", save_all=True, quality=78, method=6)
+            else:
+                im.save(out, "WEBP", quality=82, method=6)
+        if out.stat().st_size >= img.stat().st_size * 0.9:  # not worth it
+            out.unlink()
+
+    for vid in (DOCS / "assets" / "videos").glob("*.mp4"):
+        poster = vid.with_suffix(".jpg")
+        if not poster.exists():
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", "0.5", "-i", str(vid), "-frames:v", "1",
+                            "-vf", "scale='min(1280,iw)':-2", "-q:v", "4", str(poster)], check=False)
+
+
+def meta_desc(text: str, limit: int = 158) -> str:
+    """Search-snippet sized description: cut at a word boundary, end with an ellipsis."""
+    text = re.sub(r"\s+", " ", text or "").strip()
+    if len(text) <= limit:
+        return text
+    cut = text[: limit - 1].rsplit(" ", 1)[0].rstrip(",;:·-–— ")
+    return cut + "…"
+
+
+TRANSLATOR_LD = {"@type": "Person", "name": "Lê Ẩn", "url": f"{PAGES_URL}credits.html"}
+PUBLISHER_LD = {"@type": "Organization", "name": "Hướng dẫn Grok Bot tiếng Việt", "url": PAGES_URL,
+                "logo": {"@type": "ImageObject", "url": f"{PAGES_URL}apple-touch-icon.png"}}
+
+
+def breadcrumb_ld(*items: tuple[str, str]) -> dict[str, Any]:
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": name, "item": f"{PAGES_URL}{path}"}
+        for i, (name, path) in enumerate(items)]}
+
+
+def avatar_src(prefix: str, px: int) -> str:
+    """Pre-sized translator avatar (2x the CSS size) instead of the 512px original."""
+    stem = Path(SITE_META["credits"]["avatar_filename"]).stem
+    return f"{prefix}assets/avatars/{stem}-{px}.png"
+
+
+def picture(rel: str, prefix: str, alt: str, *, cls: str = "", lazy: bool = True) -> str:
+    """<img> for docs/assets/images/<rel>, wrapped in <picture> with a WebP source when one exists."""
+    attrs = f' class="{cls}"' if cls else ""
+    loading = ' loading="lazy"' if lazy else ""
+    img = f'<img{attrs} src="{prefix}assets/images/{rel}" alt="{alt}"{size_attrs(rel)}{loading} decoding="async"/>'
+    if (DOCS / "assets" / "images" / f"{rel}.webp").exists():
+        return f'<picture><source type="image/webp" srcset="{prefix}assets/images/{rel}.webp"/>{img}</picture>'
+    return img
+
+
+def file_size_attrs(path: Path) -> str:
+    try:
+        from PIL import Image
+        with Image.open(path) as im:
+            return f' width="{im.size[0]}" height="{im.size[1]}"'
+    except Exception:
+        return ""
+
+
 def first_image(g: dict[str, Any]) -> str:
     return next((b["localized_filename"] for b in g["blocks"] if b["type"] == "image"), "")
 
@@ -173,6 +274,8 @@ def render_shell(
     is_article: bool = False,
     og_image: str = "",
     page_path: str = "",
+    json_ld: list[dict[str, Any]] | None = None,
+    doc_title: str = "",
 ) -> str:
     """Wrap page content in the shared responsive navigation, search palette, CTA, and footer."""
     cats = SITE_META["categories"]
@@ -197,12 +300,24 @@ def render_shell(
     cat_active = "active" if active_nav in CAT_ORDER else ""
     progress_el = '<div id="reading-progress" class="reading-progress" aria-hidden="true"></div>' if is_article else ""
 
+    description = meta_desc(description)
+    ld_html = "".join(
+        f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (json_ld or [])
+    )
+    if "<main" in body_html:
+        body_html = body_html.replace("<main", '<main id="main"', 1)
+    else:
+        body_html = f'<main id="main">{body_html}</main>'
     return f"""<!DOCTYPE html>
 <html lang="vi" data-theme="light" data-root-prefix="{prefix}">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>{html_lib.escape(title)} · Hướng dẫn Grok Bot</title>
+  <title>{html_lib.escape(doc_title or title)} · Hướng dẫn Grok Bot</title>
+  <link rel="canonical" href="{PAGES_URL}{page_path}"/>
+  <link rel="icon" href="{prefix}favicon.svg" type="image/svg+xml"/>
+  <link rel="icon" href="{prefix}favicon-32.png" type="image/png" sizes="32x32"/>
+  <link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png"/>
   <meta name="description" content="{html_lib.escape(description)}"/>
   <meta name="theme-color" content="#FAF9F6"/>
   <meta property="og:type" content="{"article" if is_article else "website"}"/>
@@ -218,8 +333,10 @@ def render_shell(
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;650;700;800&family=Literata:opsz,wght@7..72,400;7..72,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
   <script>(function(){{var d=document.documentElement;try{{var t=localStorage.getItem('gb-theme-v2');if(t==='dark'||t==='light')d.setAttribute('data-theme',t);var r=JSON.parse(localStorage.getItem('gb-reader-v1')||'{{}}');if(r.font==='serif')d.setAttribute('data-reader-font','serif');if(typeof r.step==='number')d.style.setProperty('--reader-delta',(r.step*1.5)+'px');}}catch(e){{}}}})();</script>
   <link rel="stylesheet" href="{prefix}assets/css/style.css"/>
+  {ld_html}
 </head>
 <body>
+  <a class="skip-link" href="#main">Bỏ qua, đến nội dung chính</a>
   {progress_el}
   <header class="site-header">
     <div class="container header-inner">
@@ -276,7 +393,7 @@ def render_shell(
     <div class="container footer-inner">
       <div class="footer-credit">
         <span>Bản chuyển ngữ tiếng Việt toàn phần từ <a href="https://x.ai/bot/guides" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">x.ai/bot/guides</a> ·</span>
-        <a class="footer-credit" href="{prefix}credits.html"><img class="credits-avatar-xs" src="{prefix}assets/avatars/{html_lib.escape(SITE_META['credits']['avatar_filename'])}" alt="{html_lib.escape(SITE_META['credits']['author_name'])}" width="22" height="22"/><span>Thực hiện bởi <strong>{html_lib.escape(SITE_META['credits']['author_name'])}</strong> (5 Phút Công Nghệ &amp; AI)</span></a>
+        <a class="footer-credit" href="{prefix}credits.html"><img class="credits-avatar-xs" src="{avatar_src(prefix, 48)}" alt="{html_lib.escape(SITE_META['credits']['author_name'])}" width="22" height="22"/><span>Thực hiện bởi <strong>{html_lib.escape(SITE_META['credits']['author_name'])}</strong> (5 Phút Công Nghệ &amp; AI)</span></a>
       </div>
       <div class="footer-links">
         <a href="{prefix}credits.html">Ghi công &amp; Kênh chính thức</a>
@@ -370,7 +487,7 @@ def build_index(guides: dict[str, dict[str, Any]]) -> None:
     for idx, slug in enumerate(SITE_META["featured_slugs"]):
         g = guides[slug]
         first_img = first_image(g)
-        thumb_html = f'<img class="guide-thumb" src="./assets/images/{first_img}" alt=""{size_attrs(first_img)} loading="lazy"/>' if first_img else ""
+        thumb_html = picture(first_img, "./", "", cls="guide-thumb") if first_img else ""
         mins = estimate_reading_minutes(g)
         hero_cls = " featured-hero" if idx == 0 else ""
         featured_cards.append(f"""
@@ -559,7 +676,7 @@ def build_index(guides: dict[str, dict[str, Any]]) -> None:
       <section class="section" style="padding-top:10px;">
         <div class="attribution-strip">
           <div class="attribution-left">
-            <img class="credits-avatar-sm" src="./assets/avatars/{html_lib.escape(cred['avatar_filename'])}" alt="{html_lib.escape(cred['author_name'])}" width="52" height="52"/>
+            <img class="credits-avatar-sm" src="{avatar_src("./", 112)}" alt="{html_lib.escape(cred['author_name'])}" width="52" height="52"/>
             <div>
               <strong>Dự án chuyển ngữ &amp; lồng tiếng bởi {html_lib.escape(cred["author_name"])} ({html_lib.escape(cred["author_handle"])})</strong>
               <span>{html_lib.escape(cred["subtitle"])}</span>
@@ -571,7 +688,12 @@ def build_index(guides: dict[str, dict[str, Any]]) -> None:
     </main>"""
 
     (DOCS / "index.html").write_text(
-        render_shell("Trang chủ", SITE_META["site"]["tagline"], "./", "index", body),
+        render_shell("Trang chủ",
+                     "19 bài hướng dẫn Grok Bot chính thức của xAI, chuyển ngữ tiếng Việt đầy đủ: lộ trình học 3 bước, "
+                     "66 hình minh họa Việt hóa và 11 video lồng tiếng.",
+                     "./", "index", body, doc_title="Hướng dẫn Grok Bot tiếng Việt", json_ld=[{
+                         "@context": "https://schema.org", "@type": "WebSite", "name": "Hướng dẫn Grok Bot tiếng Việt",
+                         "url": PAGES_URL, "inLanguage": "vi", "publisher": PUBLISHER_LD}]),
         encoding="utf-8",
     )
 
@@ -586,7 +708,7 @@ def build_categories(guides: dict[str, dict[str, Any]]) -> None:
             g = guides[g_slug]
             mins = estimate_reading_minutes(g)
             first_img = first_image(g)
-            thumb_html = f'<img class="guide-thumb" src="../assets/images/{first_img}" alt=""{size_attrs(first_img)} loading="lazy"/>' if first_img else ""
+            thumb_html = picture(first_img, "../", "", cls="guide-thumb") if first_img else ""
             guide_cards.append(f"""
             <a class="guide-card" href="../guides/{g_slug}.html" data-slug="{g_slug}">
               {thumb_html}
@@ -618,13 +740,13 @@ def build_categories(guides: dict[str, dict[str, Any]]) -> None:
             bcards = []
             for b in cm["recommended_bots_vi"]:
                 av = b.get("avatar_filename", "")
-                av_img = f'<img class="avatar" src="../assets/avatars/{av}" alt="{html_lib.escape(b["creatorName"])}"/>' if av else ""
+                av_img = f'<img class="avatar" src="../assets/avatars/{av}" alt="{html_lib.escape(b["creatorName"])}"{file_size_attrs(DOCS / "assets" / "avatars" / av)} loading="lazy"/>' if av else ""
                 bcards.append(f"""
                 <a class="bot-item" href="https://x.ai/bot/{b['id']}" target="_blank" rel="noopener noreferrer">
                   <div class="bot-item-head">
                     {av_img}
                     <div>
-                      <h4>{html_lib.escape(b["name"])}</h4>
+                      <h3>{html_lib.escape(b["name"])}</h3>
                       <div class="creator">bởi {html_lib.escape(b["creatorName"])}</div>
                     </div>
                   </div>
@@ -656,6 +778,8 @@ def build_categories(guides: dict[str, dict[str, Any]]) -> None:
 
         (DOCS / "categories" / f"{slug}.html").write_text(
             render_shell(cm["title_vi"], cm["description_vi"], "../", slug, body,
+                         doc_title=f"Chuyên mục {cm['name_vi']}",
+                         json_ld=[breadcrumb_ld(("Hướng dẫn", "index.html"), (cm["name_vi"], f"categories/{slug}.html"))],
                          og_image=first_image(guides[cat_raw["guides"][0]]) if cat_raw["guides"] else "",
                          page_path=f"categories/{slug}.html"),
             encoding="utf-8",
@@ -675,6 +799,7 @@ def build_articles(guides: dict[str, dict[str, Any]]) -> None:
         toc_items = []
         blocks_html = []
         h_idx = 0
+        image_seen = False  # first article image is the LCP candidate: load it eagerly
         for b in g["blocks"]:
             t = b["type"]
             if t == "heading":
@@ -717,17 +842,19 @@ def build_articles(guides: dict[str, dict[str, Any]]) -> None:
                 blocks_html.append(f'<div class="table-wrap"><table><thead><tr>{ths}</tr></thead><tbody>{"".join(trs)}</tbody></table></div>')
             elif t == "image":
                 fn = b["localized_filename"]
+                first_fig_done = image_seen
+                image_seen = True
                 alt = html_lib.escape(b.get("alt", ""))
                 cap = b.get("caption") or ""
                 cap_html = f"<figcaption>{html_lib.escape(cap)}</figcaption>" if cap else ""
-                blocks_html.append(f'<figure><img src="../assets/images/{fn}" alt="{alt}"{size_attrs(fn)} loading="lazy"/>{cap_html}</figure>')
+                blocks_html.append(f'<figure>{picture(fn, "../", alt, lazy=not first_fig_done)}{cap_html}</figure>')
             elif t == "video":
                 fn = b["local_filename"]
                 cap_vi = html_lib.escape(b.get("caption_vi", "Video minh họa"))
                 desc_vi = html_lib.escape(b.get("description_vi", ""))
                 blocks_html.append(f"""
                 <div class="video-figure">
-                  <video controls playsinline preload="metadata" src="../assets/videos/{fn}"></video>
+                  <video controls playsinline preload="none" poster="../assets/videos/{Path(fn).stem}.jpg"{file_size_attrs(DOCS / "assets" / "videos" / (Path(fn).stem + ".jpg"))} src="../assets/videos/{fn}"></video>
                   <div class="video-caption-box">
                     <div class="video-caption-title">{cap_vi}</div>
                     <p class="video-caption-desc">{desc_vi}</p>
@@ -740,7 +867,7 @@ def build_articles(guides: dict[str, dict[str, Any]]) -> None:
                     cards_h.append(f"""
                     <div class="bot-subcard">
                       <div class="bot-subcard-kicker">{html_lib.escape(card.get("kicker", ""))}</div>
-                      <h4>{html_lib.escape(card.get("title", ""))}</h4>
+                      <h3>{html_lib.escape(card.get("title", ""))}</h3>
                       {ps}
                     </div>""")
                 blocks_html.append(f'<div class="bot-grid-box">{"".join(cards_h)}</div>')
@@ -749,7 +876,7 @@ def build_articles(guides: dict[str, dict[str, Any]]) -> None:
                 blocks_html.append(f"""
                 <div class="bot-banner">
                   <div>
-                    <h4>{html_lib.escape(b.get("title", ""))}</h4>
+                    <strong class="bot-banner-title">{html_lib.escape(b.get("title", ""))}</strong>
                     <p>{html_lib.escape(b.get("description", ""))}</p>
                   </div>
                   <a class="btn btn-primary" href="{href}" target="_blank" rel="noopener noreferrer">{html_lib.escape(b.get("cta_text", "Thêm vào Grok Bot"))}</a>
@@ -758,7 +885,7 @@ def build_articles(guides: dict[str, dict[str, Any]]) -> None:
                 blocks_html.append("<hr/>")
 
         av_fn = g.get("author_avatar_filename", "")
-        av_html = f'<img class="avatar" src="../assets/avatars/{av_fn}" alt="{html_lib.escape(g.get("author_name", ""))}"/>' if av_fn else ""
+        av_html = f'<img class="avatar" src="../assets/avatars/{av_fn}" alt="{html_lib.escape(g.get("author_name", ""))}"{file_size_attrs(DOCS / "assets" / "avatars" / av_fn)}/>' if av_fn else ""
         author_name = g.get("author_name", "")
         author_line = f'<div class="author-pill">{av_html}<span>Tác giả: <strong>{html_lib.escape(author_name)}</strong></span></div>' if author_name else ""
 
@@ -808,7 +935,7 @@ def build_articles(guides: dict[str, dict[str, Any]]) -> None:
                       <span class="reader-sep" aria-hidden="true"></span>
                       <button type="button" data-reader-font-toggle aria-pressed="false" title="Đổi sang font có chân, dễ đọc bài dài">Có chân</button>
                     </div>
-                    <a class="btn btn-sm translator-pill" href="../credits.html"><img class="credits-avatar-xs" src="../assets/avatars/{html_lib.escape(SITE_META['credits']['avatar_filename'])}" alt="{html_lib.escape(SITE_META['credits']['author_name'])}" width="22" height="22"/><span>Bản dịch: {html_lib.escape(SITE_META['credits']['author_name'])}</span></a>
+                    <a class="btn btn-sm translator-pill" href="../credits.html"><img class="credits-avatar-xs" src="{avatar_src("../", 48)}" alt="{html_lib.escape(SITE_META['credits']['author_name'])}" width="22" height="22"/><span>Bản dịch: {html_lib.escape(SITE_META['credits']['author_name'])}</span></a>
                     <a class="btn btn-sm" href="{html_lib.escape(g["source_url"])}" target="_blank" rel="noopener noreferrer">Bài gốc tiếng Anh &nearr;</a>
                   </div>
                 </div>
@@ -832,7 +959,17 @@ def build_articles(guides: dict[str, dict[str, Any]]) -> None:
 
         (DOCS / "guides" / f"{slug}.html").write_text(
             render_shell(g["title"], g["subtitle"], "../", cat_slug, body, is_article=True,
-                         og_image=first_image(g), page_path=f"guides/{slug}.html"),
+                         og_image=first_image(g), page_path=f"guides/{slug}.html", json_ld=[
+                             {"@context": "https://schema.org", "@type": "Article", "headline": g["title"],
+                              "description": meta_desc(g["subtitle"]), "inLanguage": "vi",
+                              "image": [f"{PAGES_URL}assets/images/{first_image(g)}"] if first_image(g) else [],
+                              "datePublished": g.get("date_iso", ""),
+                              "author": {"@type": "Person", "name": g.get("author_name") or "xAI"},
+                              "translator": TRANSLATOR_LD, "publisher": PUBLISHER_LD,
+                              "isBasedOn": g["source_url"],
+                              "mainEntityOfPage": f"{PAGES_URL}guides/{slug}.html"},
+                             breadcrumb_ld(("Hướng dẫn", "index.html"), (cat_name_vi, f"categories/{cat_slug}.html"),
+                                           (g["title"], f"guides/{slug}.html"))]),
             encoding="utf-8",
         )
 
@@ -864,12 +1001,20 @@ def build_videos_page() -> None:
         </div>
       </section>
       <section class="section">
+        <div class="section-head">
+          <h2>Danh sách {total_cnt} tập</h2>
+          <span class="section-sub">Tập đã lên lịch mở thẳng YouTube · tập khác hiện ngày dự kiến</span>
+        </div>
         <div class="video-series-grid">{"".join(rows)}</div>
       </section>
     </main>"""
 
     (DOCS / "videos.html").write_text(
-        render_shell("Series 11 Video Lồng Tiếng Việt", "Danh sách 11 tập video Grok Bot lồng tiếng Việt", "./", "videos", body, page_path="videos.html"),
+        render_shell("Series 11 Video Lồng Tiếng Việt",
+                     "11 video hướng dẫn Grok Bot chính thức của xAI, lồng tiếng Việt bởi Lê Ẩn với phụ đề căn từng từ. "
+                     "Lịch phát hành trên YouTube, TikTok và Facebook Reels.",
+                     "./", "videos", body, page_path="videos.html",
+                     json_ld=[breadcrumb_ld(("Hướng dẫn", "index.html"), ("Series Video", "videos.html"))]),
         encoding="utf-8",
     )
 
@@ -919,7 +1064,7 @@ def build_credits_page() -> None:
       </nav>
 
       <section class="credits-hero">
-        <img class="credits-avatar" src="./assets/avatars/{html_lib.escape(cred['avatar_filename'])}" alt="{html_lib.escape(cred['author_name'])}" width="112" height="112"/>
+        <img class="credits-avatar" src="{avatar_src("./", 224)}" alt="{html_lib.escape(cred['author_name'])}" width="112" height="112"/>
         <div>
           <div class="hero-kicker" style="margin-bottom:12px;"><span class="hero-kicker-dot" aria-hidden="true"></span>Biên tập · Chuyển ngữ · Sản xuất Video AI</div>
           <h1>{html_lib.escape(cred['author_name'])} <span style="font-weight:400;color:var(--text-dim);">({html_lib.escape(cred['author_handle'])})</span></h1>
@@ -1187,14 +1332,50 @@ def build_root_readme_and_gitignore(guides: dict[str, dict[str, Any]]) -> None:
     (ROOT / ".gitignore").write_text("source/\n__pycache__/\n*.pyc\n.DS_Store\n*.log\n", encoding="utf-8")
 
 
+def build_404() -> None:
+    """Branded 404 (served by GitHub Pages at any depth, so links use the absolute site path)."""
+    base = "/grok-bot-guides-vi/"
+    body = f"""
+    <main class="container">
+      <section class="hero not-found">
+        <div class="hero-kicker"><span class="hero-kicker-dot" aria-hidden="true"></span>Lỗi 404</div>
+        <h1>Không tìm thấy trang này</h1>
+        <p class="lead">Đường dẫn có thể đã đổi hoặc gõ nhầm. Thử tìm nhanh bài bạn cần, hoặc quay lại lộ trình học.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="{base}index.html">Về trang chủ</a>
+          <button class="btn" type="button" data-open-search>Tìm bài hướng dẫn</button>
+          <a class="btn" href="{base}videos.html">Series video</a>
+        </div>
+      </section>
+    </main>"""
+    html = render_shell("Không tìm thấy trang", "Trang bạn tìm không tồn tại trên Hướng dẫn Grok Bot tiếng Việt.",
+                        base, "", body, page_path="404.html")
+    html = html.replace('<meta name="description"', '<meta name="robots" content="noindex"/>\n  <meta name="description"', 1)
+    (DOCS / "404.html").write_text(html, encoding="utf-8")
+
+
+def build_sitemap(guides: dict[str, dict[str, Any]]) -> None:
+    urls = [("", "1.0"), ("videos.html", "0.8"), ("credits.html", "0.5")]
+    urls += [(f"categories/{c}.html", "0.7") for c in CAT_ORDER]
+    urls += [(f"guides/{a['slug']}.html", "0.9") for a in SITE_DATA["articles"]]
+    rows = "".join(f"  <url><loc>{PAGES_URL}{u}</loc><priority>{pr}</priority></url>\n" for u, pr in urls)
+    (DOCS / "sitemap.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n',
+        encoding="utf-8")
+    (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {PAGES_URL}sitemap.xml\n", encoding="utf-8")
+
+
 def main() -> None:
     guides = load_guides()
     assert len(guides) == 19, f"Expected 19 guides, got {len(guides)}"
+    build_assets()
     build_index(guides)
     build_categories(guides)
     build_articles(guides)
     build_videos_page()
     build_credits_page()
+    build_404()
+    build_sitemap(guides)
     build_search_index(guides)
     build_markdown(guides)
     build_root_readme_and_gitignore(guides)

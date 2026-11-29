@@ -217,7 +217,8 @@ def serve() -> tuple[socketserver.TCPServer, int]:
 
 
 def main() -> int:
-    pages = sorted(str(p.relative_to(DOCS)) for p in DOCS.rglob("*.html"))
+    # 404.html uses absolute /grok-bot-guides-vi/ paths (served at any depth), so it is checked on the live site
+    pages = sorted(str(p.relative_to(DOCS)) for p in DOCS.rglob("*.html") if p.name != "404.html")
     httpd, port = serve()
     failures: dict[tuple, dict] = {}
     layout: dict[tuple, dict] = {}
