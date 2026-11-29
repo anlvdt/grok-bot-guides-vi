@@ -44,6 +44,7 @@ SVG_ICONS = {
     "tiktok": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>',
     "facebook": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>',
     "github": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>',
+    "play": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z"/></svg>',
     "arrow": '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
 }
 
@@ -327,12 +328,27 @@ def render_video_card(v: dict[str, Any], cat_slug: str, cat_name_vi: str, prefix
         status_label = f"Đã xếp hàng · Dự kiến {sched}" if sched else "Đã xếp hàng sản xuất"
         watch_btn = ""
 
+    ep_id = v["ep"].lower()
+    thumb_html = ""
+    if (DOCS / "assets" / "video-covers" / f"{ep_id}.jpg").exists():
+        cover = f"{prefix}assets/video-covers/{ep_id}"
+        img = (f'<img src="{cover}.jpg" srcset="{cover}-480.jpg 480w, {cover}.jpg 960w" '
+               f'sizes="(max-width: 600px) 92vw, 400px" width="960" height="540" loading="lazy" alt="Ảnh bìa {v["ep"]}: {html_lib.escape(v["title_vi"])}"/>')
+        dur = f'<span class="vs-thumb-dur">{v["duration"]}</span>'
+        if st == "scheduled" and yt:
+            thumb_html = (f'<a class="vs-thumb is-playable" href="{html_lib.escape(yt)}" target="_blank" rel="noopener noreferrer" '
+                          f'aria-label="Xem {v["ep"]} trên YouTube">{img}<span class="vs-play" aria-hidden="true">{SVG_ICONS["play"]}<span>Xem trên YouTube</span></span>{dur}</a>')
+        else:
+            soon = "Đang sản xuất" if st == "in_progress" else "Sắp ra mắt"
+            thumb_html = f'<div class="vs-thumb">{img}<span class="vs-thumb-soon">{soon}</span>{dur}</div>'
+
     cat_btn = f'<a class="btn btn-sm" href="{prefix}categories/{cat_slug}.html">Xem chuyên mục</a>' if include_category_link else f'<a class="btn btn-sm" href="{prefix}videos.html#{v["ep"].lower()}">Lịch Series Video</a>'
     return f"""
     <div class="vs-card" id="{v['ep'].lower()}">
+      {thumb_html}
       <div class="vs-head">
         <span class="vs-ep"><span class="cat-dot" data-cat-accent="{cat_slug}"></span>{v['ep']} · {html_lib.escape(cat_name_vi)}</span>
-        <span class="badge">{v['duration']}</span>
+        {"" if thumb_html else f'<span class="badge">{v["duration"]}</span>'}
       </div>
       <h3>{html_lib.escape(v['title_vi'])}</h3>
       <div class="vs-meta">Diễn giả: <strong>{html_lib.escape(spk)}</strong></div>

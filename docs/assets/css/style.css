@@ -1939,3 +1939,60 @@ h1, h2, h3, h4 { color: var(--text); font-feature-settings: 'kern', 'liga', 'ss0
   padding-top: 1px;
 }
 .toc-list a.active::before { color: var(--accent); }
+
+/* Video cover thumbnails (Series Video + category pages) */
+.vs-card { overflow: hidden; }
+.vs-thumb {
+  position: relative;
+  display: block;
+  margin: -20px -20px 6px;
+  aspect-ratio: 16 / 9;
+  background: #0E1420;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+.vs-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  outline: 0;
+  transition: transform 300ms ease-out;
+}
+.vs-thumb.is-playable:hover img { transform: scale(1.03); }
+.vs-play {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px 5px 9px;
+  border-radius: 999px;
+  background: #E62117;
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  transition: transform 160ms ease-out;
+}
+.vs-play svg { width: 14px; height: 14px; }
+.vs-thumb.is-playable:hover .vs-play { transform: translateY(-1px); }
+.vs-thumb-dur, .vs-thumb-soon {
+  position: absolute;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #FFFFFF;
+  background: rgba(10, 12, 16, 0.78);
+  font-variant-numeric: tabular-nums;
+}
+.vs-thumb-dur { right: 10px; bottom: 10px; }
+.vs-thumb-soon { right: 10px; top: 10px; background: rgba(154, 74, 6, 0.92); }
+.vs-thumb:not(.is-playable) img { filter: saturate(0.85); }
+@media (max-width: 560px) {
+  .video-series-grid { grid-template-columns: minmax(0, 1fr); }
+}
