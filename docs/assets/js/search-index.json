@@ -1,0 +1,282 @@
+[
+  {
+    "kind": "Hướng dẫn",
+    "title": "Grok Bot 101",
+    "subtitle": "Bắt đầu nhanh · Matt Palmer",
+    "meta": "Grok Bot là một tác tử sở hữu máy tính riêng. Tìm hiểu cách thiết lập một bot, kết nối các bot chuyên trách theo chuỗi và vận hành những quy trình làm việc tôi đang dùng hằng ngày.",
+    "url": "guides/grok-bot-101.html"
+  },
+  {
+    "kind": "Hướng dẫn",
+    "title": "Grok Bot cho công việc",
+    "subtitle": "Bắt đầu nhanh · Josh Kim",
+    "meta": "Bốn bot đã thay đổi năng suất làm việc của tôi: Inbox Manager, Calendar EA, Intel Scout và Bot Boss đóng vai trò cổng điều phối duy nhất.",
+    "url": "guides/grok-bot-for-work.html"
+  },
+  {
+    "kind": "Hướng dẫn",
+    "title": "Mẫu bot (Template) cho Grok Bot",
+    "subtitle": "Bắt đầu nhanh · Matt Palmer",
+    "meta": "Mẫu bot (template) chia sẻ một bot dưới dạng công thức, không phải bản sao y hệt. Những gì được đóng gói, cách xuất bản một mẫu và cách cài đặt mẫu của người khác.",
+    "url": "guides/templates-for-grok-bot.html"
+  },
+  {
+    "kind": "Hướng dẫn",
+    "title": "Cách tôi điều hành nhiều nhóm Grok Bot cùng lúc",
+    "subtitle": "Kỹ thuật · Eric Zakariasson",
+    "meta": "Mỗi dự án có một kênh riêng, một đội hình bot phụ trách và một bảng Notion. Một mô hình thử nghiệm để điều phối các bot như một đội ngũ nhân sự thực thụ.",
+    "url": "guides/how-i-run-multiple-teams-of-grok-bots.html"
+  },
+  {
+    "kind": "Hướng dẫn",
+    "title": "Thiết kế Grok Bot bằng chính Grok Bot",
+    "subtitle": "Thiết kế · John Bai",
+    "meta": "Cách một nhà thiết kế sử dụng các tác tử Grok Bot luôn sẵn sàng hoạt động để khám phá nhiều ý tưởng hơn, làm việc với tài nguyên sản phẩm thật và giữ quyền đánh giá của con người trong vòng lặp.",
+    "url": "guides/designing-grok-bot-with-grok-bot.html"
+  },
+  {
+    "kind": "Hướng dẫn",
+    "title": "Grok Bot cho đội ngũ Kỹ thuật",
+    "subtitle": "Kỹ thuật · Lingxi Li",
+    "meta": "Cách tôi vận hành một dàn bot kỹ sư chuyên quản lý các tác tử đám mây, khép kín vòng phản hồi và điều phối phần việc còn lại của một tổ chức kỹ thuật thu nhỏ.",
+    "url": "guides/grok-bot-for-engineering.html"
+  },
+  {
+    "kind": "Hướng dẫn",
+    "title": "Grok Bot cho Linear",
+    "subtitle": "Sản phẩm · Cristina Cordova",
+    "meta": "Kết nối Linear và Grok Bot để điều tra vấn đề sản phẩm, lập kế hoạch công việc và điều phối các tác tử lập trình. Mọi quyết định đều giữ nguyên lý do đi kèm.",
+    "url": "guides/grok-bot-for-linear.html"
+  },
+  {
+    "kind": "Hướng dẫn",
+    "title": "Grok Bot cho phát triển ứng dụng di động",
+    "subtitle": "Kỹ thuật · Ryan Perry",
+    "meta": "Sáu bot, một studio game di động. Cách tôi dùng Grok Bot để xây dựng, phát hành và cải tiến Rank’em.",
+    "url": "guides/grok-bot-for-mobile-app-development.html"
+  },
+  {
+    "kind": "Hướng dẫn",
+    "title": "Grok Bot dành cho PM",
+    "subtitle": "Sản phẩm · Kevin Niparko",
+    "meta": "Lần đầu tiên, một PM có thể sở hữu đội ngũ báo cáo trực tiếp cho mình. Danh sách việc cần chú ý, xuất xưởng phần mềm, và những con bot tôi thực sự đang vận hành.",
+    "url": "guides/grok-bot-for-pms.html"
+  },
+  {
+    "kind": "Hướng dẫn",
+    "title": "Grok Bot dành cho Marketing",
+    "subtitle": "Marketing · Josh Kim",
+    "meta": "Sáu con bot marketing tự nghiên cứu đối thủ, soạn thảo định vị trên Google Docs, dựng bộ khung chiến dịch Google Ads và mở PR trên trang web marketing.",
+    "url": "guides/grok-bot-for-marketing.html"
+  },
+  {
+    "kind": "Hướng dẫn",
+    "title": "Grok Bot dành cho Performance Marketing",
+    "subtitle": "Marketing · Miguel Cruz",
+    "meta": "Cách chúng tôi dựng cả một chương trình quảng cáo hoàn chỉnh với một đội ngũ bot, và những phần việc chúng tôi vẫn tự tay đảm nhiệm.",
+    "url": "guides/grok-bot-for-performance-marketing.html"
+  },
+  {
+    "kind": "Hướng dẫn",
+    "title": "Grok Bot dành cho GTM",
+    "subtitle": "Kinh doanh · Krista Letz",
+    "meta": "Cách tôi sử dụng Grok Bot cho mảng Enterprise GTM tại SpaceXSI: bot Chánh văn phòng, các prompt tìm kiếm khách hàng và theo dõi tài khoản, cập nhật slide trực tiếp, cùng phần còn lại của đội ngũ.",
+    "url": "guides/grok-bot-for-gtm.html"
+  },
+  {
+    "kind": "Hướng dẫn",
+    "title": "Grok Bot cho bán hàng do nhà sáng lập dẫn dắt",
+    "subtitle": "Kinh doanh · Simon Lackowski",
+    "meta": "Cách bán hàng ở vai trò nhà sáng lập với Grok Bot: nghiên cứu ICP, tiếp cận đối tác đồng thiết kế (design partner), chuẩn bị cuộc gọi, xây dựng cẩm nang thực chiến cho khách hàng đầu tiên và dự báo pipeline.",
+    "url": "guides/grok-bot-for-founder-led-sales.html"
+  },
+  {
+    "kind": "Hướng dẫn",
+    "title": "Grok Bot cho SDR",
+    "subtitle": "Kinh doanh · Stefan Markarian",
+    "meta": "Cách tôi vận hành quy trình outbound cho SDR bằng Cursor và Grok Bot: gói tài liệu nghiên cứu, sàng lọc CLEAR so với FLAG, và các bot chuẩn bị sẵn công việc để tôi trực tiếp gửi.",
+    "url": "guides/grok-bot-for-sdrs.html"
+  },
+  {
+    "kind": "Hướng dẫn",
+    "title": "Grok Bot cho Clay",
+    "subtitle": "Kinh doanh · Alex Lindahl",
+    "meta": "Grok Bot xây dựng các quy trình làm việc GTM của bạn, còn Clay cung cấp dữ liệu để vận hành chúng. Bộ đôi này cùng xử lý từ làm giàu dữ liệu, nghiên cứu, nắm bắt tín hiệu đến chuỗi tiếp cận outbound.",
+    "url": "guides/grok-bot-for-clay.html"
+  },
+  {
+    "kind": "Hướng dẫn",
+    "title": "Grok Bot cho hậu mãi (Post-Sales)",
+    "subtitle": "Kinh doanh · Blake Schuller",
+    "meta": "Cách tôi vận hành mảng hậu mãi với một bot Chánh văn phòng, các bot chuyên trách từng tài khoản và những routine (tác vụ định kỳ) giúp chuẩn bị cuộc gọi cũng như ngăn lời hứa bị trôi mất.",
+    "url": "guides/grok-bot-for-post-sales.html"
+  },
+  {
+    "kind": "Hướng dẫn",
+    "title": "Grok Bot cho Hỗ trợ khách hàng",
+    "subtitle": "Hỗ trợ khách hàng · David Gan",
+    "meta": "Cách chúng tôi dùng Grok Bot để xử lý hàng đợi hỗ trợ: trình kết nối, năm đầu việc và các routine (tác vụ định kỳ) vẫn tiếp tục chạy ngay cả khi bạn đã gập máy tính.",
+    "url": "guides/grok-bot-for-support.html"
+  },
+  {
+    "kind": "Hướng dẫn",
+    "title": "Grok Bot cho Tuyển dụng",
+    "subtitle": "Tuyển dụng · Holly Dyche",
+    "meta": "Cách đội ngũ tuyển dụng của chúng tôi dùng Grok Bot để chuẩn bị phỏng vấn, viết phiếu đánh giá (scorecard), tìm nguồn ứng viên và phân tích vòng phỏng vấn xuyên suốt ATS.",
+    "url": "guides/grok-bot-for-recruiting.html"
+  },
+  {
+    "kind": "Hướng dẫn",
+    "title": "Grok Bot cho Vận hành Pháp chế (Legal Ops)",
+    "subtitle": "Pháp chế · Kelly Noguchi",
+    "meta": "Cách đội ngũ Legal Ops dùng Grok Bot để chuẩn bị họp 1:1 với luật sư, phân loại Slack, xử lý quy trình hợp đồng và duyệt rà soát theo nguyên tắc soạn nháp trước, người thật duyệt gửi.",
+    "url": "guides/grok-bot-for-legal-ops.html"
+  },
+  {
+    "kind": "Chuyên mục",
+    "title": "Bắt đầu với Grok Bot",
+    "subtitle": "Mới làm quen với Grok Bot? Hãy bắt đầu từ đây. Các bài hướng dẫn này giải thích bản chất của một bot — một tác...",
+    "meta": "Bắt đầu nhanh",
+    "url": "categories/getting-started.html"
+  },
+  {
+    "kind": "Video G01",
+    "title": "G01: Grok Bot 101",
+    "subtitle": "Bắt đầu nhanh · Roman và Amrita Venkatraman · 44:38",
+    "meta": "12/01/2027 · 09:00",
+    "url": "videos.html#g01"
+  },
+  {
+    "kind": "Video G02",
+    "title": "G02: Grok Bot cho Nhà sáng lập (Founders)",
+    "subtitle": "Bắt đầu nhanh · Shub Gaur · 37:14",
+    "meta": "13/01/2027 · 07:00",
+    "url": "videos.html#g02"
+  },
+  {
+    "kind": "Chuyên mục",
+    "title": "Grok Bot cho đội ngũ Thiết kế",
+    "subtitle": "Các nhà thiết kế dùng Grok Bot để thử nghiệm nhiều phương án hơn trực tiếp trên tài sản sản phẩm thật mà không...",
+    "meta": "Thiết kế",
+    "url": "categories/design.html"
+  },
+  {
+    "kind": "Chuyên mục",
+    "title": "Grok Bot cho đội ngũ Sản phẩm",
+    "subtitle": "Lần đầu tiên, một Product Manager (PM) có thể sở hữu một đội ngũ trực thuộc mình. Các cẩm nang này cho thấy cá...",
+    "meta": "Sản phẩm",
+    "url": "categories/product.html"
+  },
+  {
+    "kind": "Video G03",
+    "title": "G03: Grok Bot cho Product Manager",
+    "subtitle": "Sản phẩm · Kevin Niparko và Roshan Sadanani · 35:12",
+    "meta": "14/01/2027 · 17:00",
+    "url": "videos.html#g03"
+  },
+  {
+    "kind": "Chuyên mục",
+    "title": "Grok Bot cho đội ngũ Kỹ thuật",
+    "subtitle": "Grok Bot dành cho các đội kỹ thuật muốn có đồng đội trực chiến ngay trên kho mã nguồn (repo), chứ không phải t...",
+    "meta": "Kỹ thuật",
+    "url": "categories/engineering.html"
+  },
+  {
+    "kind": "Video G04",
+    "title": "G04: Grok Bot cho Kỹ sư phần mềm",
+    "subtitle": "Kỹ thuật · Lingxi Li · 45:10",
+    "meta": "15/01/2027 · 12:00",
+    "url": "videos.html#g04"
+  },
+  {
+    "kind": "Chuyên mục",
+    "title": "Grok Bot cho Hỗ trợ khách hàng",
+    "subtitle": "Đội ngũ hỗ trợ dùng Grok Bot để xử lý hàng đợi ticket ngay cả sau khi bạn gập máy tính: trình kết nối (connect...",
+    "meta": "Hỗ trợ khách hàng",
+    "url": "categories/support.html"
+  },
+  {
+    "kind": "Video G05",
+    "title": "G05: Grok Bot cho Hỗ trợ khách hàng",
+    "subtitle": "Hỗ trợ khách hàng · David Gan · 31:24",
+    "meta": "16/01/2027 · 12:00",
+    "url": "videos.html#g05"
+  },
+  {
+    "kind": "Chuyên mục",
+    "title": "Grok Bot cho đội ngũ Marketing",
+    "subtitle": "Đội ngũ Marketing sử dụng Grok Bot như một dàn chuyên gia: nghiên cứu đối thủ, soạn định vị sản phẩm, dựng khu...",
+    "meta": "Marketing",
+    "url": "categories/marketing.html"
+  },
+  {
+    "kind": "Video G06",
+    "title": "G06: Grok Bot cho Marketing",
+    "subtitle": "Marketing · Josh Kim · 30:11",
+    "meta": "17/01/2027 · 10:00",
+    "url": "videos.html#g06"
+  },
+  {
+    "kind": "Video G07",
+    "title": "G07: Grok Bot cho Vận hành Marketing (Marketing Ops)",
+    "subtitle": "Marketing · Matthew Silberman và Teresa Hsu · 21:45",
+    "meta": "18/01/2027 · 09:00",
+    "url": "videos.html#g07"
+  },
+  {
+    "kind": "Chuyên mục",
+    "title": "Grok Bot cho đội ngũ Tuyển dụng",
+    "subtitle": "Đội ngũ tuyển dụng dùng Grok Bot cho chuẩn bị phỏng vấn, bảng điểm đánh giá (scorecards), tìm kiếm ứng viên (s...",
+    "meta": "Tuyển dụng",
+    "url": "categories/recruiting.html"
+  },
+  {
+    "kind": "Chuyên mục",
+    "title": "Grok Bot cho đội ngũ Kinh doanh",
+    "subtitle": "Đội ngũ kinh doanh dùng Grok Bot làm bot Chánh văn phòng cho các chuyên viên phụ trách tài khoản, chuẩn bị trư...",
+    "meta": "Kinh doanh",
+    "url": "categories/sales.html"
+  },
+  {
+    "kind": "Video G08",
+    "title": "G08: Grok Bot cho Kinh doanh (Sales)",
+    "subtitle": "Kinh doanh · Krista Letz và Mark Wright · 21:07",
+    "meta": "19/01/2027 · 09:00",
+    "url": "videos.html#g08"
+  },
+  {
+    "kind": "Video G09",
+    "title": "G09: Grok Bot cho SDR (Tìm kiếm khách hàng mới)",
+    "subtitle": "Kinh doanh · Simon Lackowski · 34:04",
+    "meta": "20/01/2027 · 07:00",
+    "url": "videos.html#g09"
+  },
+  {
+    "kind": "Video G10",
+    "title": "G10: Grok Bot cho Kỹ sư Bán hàng (Sales Engineers)",
+    "subtitle": "Kinh doanh · Amrita Venkatraman · 45:58",
+    "meta": "21/01/2027 · 17:00",
+    "url": "videos.html#g10"
+  },
+  {
+    "kind": "Video G11",
+    "title": "G11: Grok Bot cho Chăm sóc sau bán hàng (Post-Sales)",
+    "subtitle": "Kinh doanh · Blake Schuller · 30:03",
+    "meta": "22/01/2027 · 12:00",
+    "url": "videos.html#g11"
+  },
+  {
+    "kind": "Chuyên mục",
+    "title": "Grok Bot cho Pháp chế",
+    "subtitle": "Bộ phận Vận hành Pháp chế (Legal Ops) dùng Grok Bot để chuẩn bị cho các buổi họp 1:1 với luật sư, phân loại yê...",
+    "meta": "Pháp chế",
+    "url": "categories/legal.html"
+  },
+  {
+    "kind": "Ghi công",
+    "title": "Lê Ẩn (@anlvdt) — Ghi công & Kênh phát hành",
+    "subtitle": "Biên tập, chuyển ngữ toàn phần, Việt hóa 66 hình ảnh và sản xuất series 11 video lồng tiếng Việt (5 Phút Công Nghệ & AI).",
+    "meta": "5 Phút Công Nghệ & AI, TikTok, Facebook, GitHub",
+    "url": "credits.html"
+  }
+]

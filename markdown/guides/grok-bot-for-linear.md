@@ -6,6 +6,7 @@
 - **Ngày đăng:** 02/11/2026
 - **Tác giả:** Cristina Cordova
 - **Nguồn gốc:** https://x.ai/bot/guides/grok-bot-for-linear
+- **Bản chuyển ngữ tiếng Việt:** [Lê Ẩn](../CREDITS.md)
 
 ---
 

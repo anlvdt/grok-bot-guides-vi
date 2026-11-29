@@ -29,7 +29,9 @@
           "speaker": "Roman và Amrita Venkatraman",
           "duration": "44:38",
           "src": "https://media.x.ai/v1/website/grok-bot-101-cd657ff3.webm",
-          "dub_status": "queued",
+          "dub_status": "scheduled",
+          "youtube_url": "https://youtu.be/LoXXOaNdVVQ",
+          "scheduled_display": "12/01/2027 · 09:00",
           "job_id": "3251a42cd6400d7579edcd09"
         },
         {
@@ -39,7 +41,9 @@
           "speaker": "Shub Gaur",
           "duration": "37:14",
           "src": "https://media.x.ai/v1/website/grok-bot-for-founders-b5f326cc.webm",
-          "dub_status": "queued",
+          "dub_status": "scheduled",
+          "youtube_url": "https://youtu.be/VzmN-ZsHEJg",
+          "scheduled_display": "13/01/2027 · 07:00",
           "job_id": "ff20b1417d86fb70147ea874"
         }
       ],
@@ -138,7 +142,9 @@
           "speaker": "Kevin Niparko và Roshan Sadanani",
           "duration": "35:12",
           "src": "https://media.x.ai/v1/website/grok-for-product-managers-28aee325.webm",
-          "dub_status": "queued",
+          "dub_status": "scheduled",
+          "youtube_url": "https://youtu.be/sEjY71t5sMs",
+          "scheduled_display": "14/01/2027 · 17:00",
           "job_id": "b02f3b8b30316021a5d47e98"
         }
       ],
@@ -193,7 +199,8 @@
           "speaker": "Lingxi Li",
           "duration": "45:10",
           "src": "https://media.x.ai/v1/website/grok-bot-for-engineers-be4762b8.webm",
-          "dub_status": "queued",
+          "dub_status": "in_progress",
+          "scheduled_display": "15/01/2027 · 12:00",
           "job_id": "3f6d6108e6ce3e462b660376"
         }
       ],
@@ -249,6 +256,7 @@
           "duration": "31:24",
           "src": "https://media.x.ai/v1/website/grok-bot-for-cs-cf7b8f35.webm",
           "dub_status": "queued",
+          "scheduled_display": "16/01/2027 · 12:00",
           "job_id": "c8324d9ac4b56fa4ef7c38f3"
         }
       ],
@@ -304,6 +312,7 @@
           "duration": "30:11",
           "src": "https://media.x.ai/v1/website/grok-bot-for-marketing-15a57195.webm",
           "dub_status": "queued",
+          "scheduled_display": "17/01/2027 · 10:00",
           "job_id": "475876e1782cb965231cf84b"
         },
         {
@@ -314,6 +323,7 @@
           "duration": "21:45",
           "src": "https://media.x.ai/v1/website/grok-bot-for-marketing-operations-57f2e5fd.webm",
           "dub_status": "queued",
+          "scheduled_display": "18/01/2027 · 09:00",
           "job_id": "09fe9f77d397dcc3aed137c0"
         }
       ],
@@ -413,6 +423,7 @@
           "duration": "21:07",
           "src": "https://media.x.ai/v1/website/grok-bot-for-sales-106f6e86.webm",
           "dub_status": "queued",
+          "scheduled_display": "19/01/2027 · 09:00",
           "job_id": "703cbcf897b834ed0d9b72b2"
         },
         {
@@ -423,6 +434,7 @@
           "duration": "34:04",
           "src": "https://media.x.ai/v1/website/grok-bot-for-sdrs-c38cc822.webm",
           "dub_status": "queued",
+          "scheduled_display": "20/01/2027 · 07:00",
           "job_id": "c31f2de93a854743ebef386c"
         },
         {
@@ -433,6 +445,7 @@
           "duration": "45:58",
           "src": "https://media.x.ai/v1/website/grok-bot-for-ses-4d2c5c87.webm",
           "dub_status": "queued",
+          "scheduled_display": "21/01/2027 · 17:00",
           "job_id": "2a6e2d51bd50551835aace03"
         },
         {
@@ -443,6 +456,7 @@
           "duration": "30:03",
           "src": "https://media.x.ai/v1/website/grok-bot-for-ps-9f4ba1e7.webm",
           "dub_status": "queued",
+          "scheduled_display": "22/01/2027 · 12:00",
           "job_id": "1a4f55d12dbd66509fe8c6d0"
         }
       ],
@@ -535,5 +549,70 @@
     "grok-bot-for-founder-led-sales",
     "grok-bot-for-performance-marketing",
     "grok-bot-for-post-sales"
-  ]
+  ],
+  "credits": {
+    "author_name": "Lê Ẩn",
+    "author_handle": "@anlvdt",
+    "monogram": "LẨ",
+    "title": "Ghi công & Dự án chuyển ngữ",
+    "subtitle": "Biên tập, chuyển ngữ toàn phần, Việt hóa 66 hình ảnh và sản xuất series 11 video lồng tiếng Việt (5 Phút Công Nghệ & AI).",
+    "bio": "Dự án cộng đồng phi thương mại nhằm giúp kỹ sư, nhà sáng lập và các đội ngũ sản phẩm, marketing, kinh doanh, pháp chế tại Việt Nam tiếp cận trọn vẹn bộ tài liệu thực chiến chính thức của Grok Bot (xAI) bằng tiếng Việt mạch lạc, chính xác thuật ngữ và dễ áp dụng ngay.",
+    "channels": [
+      {
+        "id": "youtube",
+        "platform": "YouTube",
+        "label": "5 Phút Công Nghệ & AI (@5phutcongnghevaai)",
+        "description": "Phát hành trọn bộ series 11 video hướng dẫn Grok Bot lồng tiếng Việt (16:9 Full HD, phụ đề đồng bộ từ ngữ).",
+        "url": "https://www.youtube.com/@5phutcongnghevaai"
+      },
+      {
+        "id": "tiktok",
+        "platform": "TikTok",
+        "label": "@namphut.congnghe",
+        "description": "Phiên bản dọc 9:16 tối ưu cho thiết bị di động, tóm lược thực chiến từng vai trò và quy trình vận hành bot.",
+        "url": "https://www.tiktok.com/@namphut.congnghe"
+      },
+      {
+        "id": "facebook",
+        "platform": "Facebook Reels",
+        "label": "Lê Ẩn (@anlvdt)",
+        "description": "Kênh cập nhật nhanh các tập thuyết minh AI, bài viết phân tích và trao đổi ứng dụng AI trong công việc.",
+        "url": "https://www.facebook.com/anlvdt"
+      },
+      {
+        "id": "github",
+        "platform": "GitHub",
+        "label": "anlvdt/grok-bot-guides-vi",
+        "description": "Mã nguồn mở lưu trữ toàn bộ website tĩnh, bộ 19 tài liệu Markdown và 66 hình ảnh đã Việt hóa.",
+        "url": "https://github.com/anlvdt/grok-bot-guides-vi"
+      }
+    ],
+    "pillars": [
+      {
+        "kicker": "01 · Biên dịch chuẩn thuật ngữ",
+        "title": "19 bài hướng dẫn toàn phần",
+        "detail": "Chuyển ngữ đầy đủ cả nội dung chuyên sâu, bảng biểu, trích dẫn, prompt mẫu và thẻ bot gợi ý qua 9 chuyên mục — giữ nguyên các thuật ngữ kỹ thuật cốt lõi song hành."
+      },
+      {
+        "kicker": "02 · Thiết kế lại trực quan",
+        "title": "66 hình ảnh & 5 clip UI",
+        "detail": "Việt hóa đồng bộ 14 ảnh bìa Hero, 12 sơ đồ quy trình & bảng tổng hợp, cùng 40 ảnh chụp giao diện ứng dụng thực tế và 5 clip minh họa giao diện."
+      },
+      {
+        "kicker": "03 · Lồng tiếng & phụ đề AI",
+        "title": "Series 11 video (350+ phút)",
+        "detail": "Dựng kịch bản đọc tự nhiên, tổng hợp giọng đọc Đăng Quân (20 bước chuẩn hóa), căn chỉnh phụ đề theo từng từ (<= 20 ký tự/giây) và kiểm định 2 định dạng 16:9 + 9:16."
+      },
+      {
+        "kicker": "04 · Xuất bản mở",
+        "title": "Web · Markdown · GitHub Pages",
+        "detail": "Đóng gói thành trang web đọc mượt hỗ trợ tìm kiếm tức thời (⌘K), chuyển đổi giao diện Sáng/Tối và kho Markdown sẵn sàng dùng trong IDE hoặc notebook."
+      }
+    ],
+    "pipeline_notes": [
+      "Nội dung gốc thuộc bản quyền của xAI (x.ai/bot/guides) và các tác giả được ghi danh trong từng bài hướng dẫn.",
+      "Kho lưu trữ anlvdt/grok-bot-guides-vi được tạo ra với mục đích chia sẻ tri thức kỹ thuật cho cộng đồng Việt Nam, không mạo danh hay đại diện cho tổ chức gốc.",
+      "Mỗi bài viết và video đều đính kèm liên kết quay về bài gốc và nguồn video chính thức của xAI để người đọc đối chiếu trực tiếp."
+    ]
+  }
 }

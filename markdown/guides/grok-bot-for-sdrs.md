@@ -6,6 +6,7 @@
 - **Ngày đăng:** 24/09/2026
 - **Tác giả:** Stefan Markarian
 - **Nguồn gốc:** https://x.ai/bot/guides/grok-bot-for-sdrs
+- **Bản chuyển ngữ tiếng Việt:** [Lê Ẩn](../CREDITS.md)
 
 ---
 

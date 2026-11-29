@@ -6,6 +6,7 @@
 - **Ngày đăng:** 09/09/2026
 - **Tác giả:** David Gan
 - **Nguồn gốc:** https://x.ai/bot/guides/grok-bot-for-support
+- **Bản chuyển ngữ tiếng Việt:** [Lê Ẩn](../CREDITS.md)
 
 ---
 

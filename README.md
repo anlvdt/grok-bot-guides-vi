@@ -3,6 +3,7 @@
 Kho lưu trữ này chuyển ngữ **100% nội dung và hình ảnh** từ bộ hướng dẫn chính thức [x.ai/bot/guides](https://x.ai/bot/guides) sang tiếng Việt:
 
 - **Website tiếng Việt (GitHub Pages):** [https://anlvdt.github.io/grok-bot-guides-vi/](https://anlvdt.github.io/grok-bot-guides-vi/)
+- **Trang ghi công (Lê Ẩn):** [https://anlvdt.github.io/grok-bot-guides-vi/credits.html](https://anlvdt.github.io/grok-bot-guides-vi/credits.html) · [markdown/CREDITS.md](./markdown/CREDITS.md)
 - **Bộ tài liệu Markdown (19 bài):** [markdown/README.md](./markdown/README.md)
 - **66/66 hình ảnh Việt hóa:** [docs/assets/images/](./docs/assets/images/) (gồm 14 ảnh bìa Hero, các sơ đồ luồng, thẻ tổng hợp và 40 ảnh chụp giao diện ứng dụng đã Việt hóa)
 - **5 clip minh họa UI (không tiếng):** [docs/assets/videos/](./docs/assets/videos/) kèm mô tả tiếng Việt
@@ -48,3 +49,7 @@ Kho lưu trữ này chuyển ngữ **100% nội dung và hình ảnh** từ bộ
 | G09 | Grok Bot cho SDR (Tìm kiếm khách hàng mới) | Simon Lackowski | 34:04 | Kinh doanh |
 | G10 | Grok Bot cho Kỹ sư Bán hàng (Sales Engineers) | Amrita Venkatraman | 45:58 | Kinh doanh |
 | G11 | Grok Bot cho Chăm sóc sau bán hàng (Post-Sales) | Blake Schuller | 30:03 | Kinh doanh |
+
+## Ghi công
+
+Biên tập, chuyển ngữ, Việt hóa hình ảnh và sản xuất series video lồng tiếng Việt bởi **Lê Ẩn (`@anlvdt`)** — [Trang ghi công](https://anlvdt.github.io/grok-bot-guides-vi/credits.html).

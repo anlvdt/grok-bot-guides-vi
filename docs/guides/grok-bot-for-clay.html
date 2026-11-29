@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<html lang="vi" data-theme="dark" data-root-prefix="../">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -11,18 +11,41 @@
   <link rel="stylesheet" href="../assets/css/style.css"/>
 </head>
 <body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="../index.html">
         <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
         <span>Hướng dẫn Grok Bot</span>
       </a>
-      <nav class="nav-links" aria-label="Chuyên mục">
-        <a class="nav-link " href="../index.html">Trang chủ</a><a class="nav-link " href="../categories/getting-started.html">Bắt đầu nhanh</a><a class="nav-link " href="../categories/design.html">Thiết kế</a><a class="nav-link " href="../categories/product.html">Sản phẩm</a><a class="nav-link " href="../categories/engineering.html">Kỹ thuật</a><a class="nav-link " href="../categories/support.html">Hỗ trợ khách hàng</a><a class="nav-link " href="../categories/marketing.html">Marketing</a><a class="nav-link " href="../categories/recruiting.html">Tuyển dụng</a><a class="nav-link active" href="../categories/sales.html">Kinh doanh</a><a class="nav-link " href="../categories/legal.html">Pháp chế</a><a class="nav-link " href="../videos.html">Series Video</a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a class="nav-link " href="../index.html">Trang chủ</a>
+        <div class="nav-dropdown" data-cat-dropdown>
+          <button class="nav-link active" type="button" data-cat-trigger aria-expanded="false">Chuyên mục <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="nav-dropdown-menu" role="menu"><a class="dropdown-item " href="../categories/getting-started.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="getting-started"></span>Bắt đầu nhanh</span><span class="badge">3</span></a><a class="dropdown-item " href="../categories/design.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="design"></span>Thiết kế</span><span class="badge">1</span></a><a class="dropdown-item " href="../categories/product.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="product"></span>Sản phẩm</span><span class="badge">2</span></a><a class="dropdown-item " href="../categories/engineering.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="engineering"></span>Kỹ thuật</span><span class="badge">4</span></a><a class="dropdown-item " href="../categories/support.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="support"></span>Hỗ trợ khách hàng</span><span class="badge">1</span></a><a class="dropdown-item " href="../categories/marketing.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="marketing"></span>Marketing</span><span class="badge">2</span></a><a class="dropdown-item " href="../categories/recruiting.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="recruiting"></span>Tuyển dụng</span><span class="badge">1</span></a><a class="dropdown-item active" href="../categories/sales.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="sales"></span>Kinh doanh</span><span class="badge">5</span></a><a class="dropdown-item " href="../categories/legal.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="legal"></span>Pháp chế</span><span class="badge">1</span></a></div>
+        </div>
+        <a class="nav-link " href="../videos.html">Series Video</a>
+        <a class="nav-link " href="../credits.html">Ghi công</a>
       </nav>
       <div class="header-actions">
-        <button class="icon-btn" type="button" data-theme-toggle>☀ Sáng</button>
-        <a class="icon-btn" href="https://github.com/anlvdt/grok-bot-guides-vi" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button class="icon-btn" type="button" data-open-search aria-label="Tìm kiếm nhanh">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-trigger-label">Tìm</span><span class="kbd">⌘K</span>
+        </button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Chuyển giao diện Sáng/Tối"></button>
+        <a class="icon-btn" href="https://github.com/anlvdt/grok-bot-guides-vi" target="_blank" rel="noopener noreferrer" aria-label="Kho GitHub">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span class="github-label">GitHub</span>
+        </a>
+        <button class="icon-btn mobile-menu-btn" type="button" data-mobile-toggle aria-expanded="false" aria-label="Mở menu điều hướng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-drawer" data-mobile-drawer>
+      <div class="mobile-drawer-links">
+        <a class="" href="../index.html">Trang chủ</a>
+        <a class="" href="../videos.html">Series Video</a>
+        <a class="" href="../credits.html">Ghi công · Lê Ẩn</a>
+        <a class="" href="../categories/getting-started.html"><span class="cat-dot" data-cat-accent="getting-started"></span>Bắt đầu nhanh</a><a class="" href="../categories/design.html"><span class="cat-dot" data-cat-accent="design"></span>Thiết kế</a><a class="" href="../categories/product.html"><span class="cat-dot" data-cat-accent="product"></span>Sản phẩm</a><a class="" href="../categories/engineering.html"><span class="cat-dot" data-cat-accent="engineering"></span>Kỹ thuật</a><a class="" href="../categories/support.html"><span class="cat-dot" data-cat-accent="support"></span>Hỗ trợ khách hàng</a><a class="" href="../categories/marketing.html"><span class="cat-dot" data-cat-accent="marketing"></span>Marketing</a><a class="" href="../categories/recruiting.html"><span class="cat-dot" data-cat-accent="recruiting"></span>Tuyển dụng</a><a class="active" href="../categories/sales.html"><span class="cat-dot" data-cat-accent="sales"></span>Kinh doanh</a><a class="" href="../categories/legal.html"><span class="cat-dot" data-cat-accent="legal"></span>Pháp chế</a>
       </div>
     </div>
   </header>
@@ -38,14 +61,23 @@
           <div class="article-layout">
             <article>
               <header class="article-header">
-                <div class="article-date">20/10/2026 · Kinh doanh</div>
+                <div class="article-date">
+                  <span class="badge"><span class="cat-dot" data-cat-accent="sales"></span>Kinh doanh</span>
+                  <span>20/10/2026</span>
+                  <span>·</span>
+                  <span class="reading-time">~6 phút đọc</span>
+                </div>
                 <h1>Grok Bot cho Clay</h1>
                 <p class="article-subtitle">Grok Bot xây dựng các quy trình làm việc GTM của bạn, còn Clay cung cấp dữ liệu để vận hành chúng. Bộ đôi này cùng xử lý từ làm giàu dữ liệu, nghiên cứu, nắm bắt tín hiệu đến chuỗi tiếp cận outbound.</p>
                 <div class="article-author-bar">
                   <div class="author-pill"><span>Tác giả: <strong>Alex Lindahl</strong></span></div>
-                  <a class="btn" href="https://x.ai/bot/guides/grok-bot-for-clay" target="_blank" rel="noopener noreferrer">Bài gốc tiếng Anh &nearr;</a>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <a class="btn btn-sm" href="../credits.html">Bản dịch: Lê Ẩn</a>
+                    <a class="btn btn-sm" href="https://x.ai/bot/guides/grok-bot-for-clay" target="_blank" rel="noopener noreferrer">Bài gốc tiếng Anh &nearr;</a>
+                  </div>
                 </div>
               </header>
+              <details class="mobile-toc"><summary>Mục lục bài viết (3 mục)</summary><ul class="toc-list"><li><a class="" href="#c-c-tr-ng-h-p-s-d-ng-gtm-c-a-clay-c-ng-grok-bot-1">Các trường hợp sử dụng GTM của Clay cùng Grok Bot</a></li><li><a class="" href="#c-ch-thi-t-l-p-clay-trong-grok-bot-2">Cách thiết lập Clay trong Grok Bot</a></li><li><a class="" href="#nh-ng-g-plugin-clay-tr-n-grok-bot-m-kh-a-3">Những gì plugin Clay trên Grok Bot mở khóa</a></li></ul></details>
               <div class="prose">
                 <figure><img src="../assets/images/grok-bot-for-clay__01_grok_bot_for_clay-8db85042.png" alt="Grok Bot cho Clay" loading="lazy"/></figure><p>Trước đây tôi thường xây dựng các quy trình làm việc trên Clay bằng cách nhấp chuột qua từng màn hình giao diện. Với plugin Clay dành cho Grok Bot, quy trình làm việc bắt đầu chỉ bằng một câu lệnh thay vì hàng loạt thao tác bấm chuột. Đây là một cách làm việc hoàn toàn khác biệt, mở ra nhiều kịch bản ứng dụng mới giúp mở rộng đáng kể năng lực của Clay.</p><p>Grok Bot xây dựng các quy trình làm việc, còn Clay cung cấp dữ liệu và hạ tầng để vận hành chúng. Kết hợp lại, cả hai xử lý trọn vẹn mọi khâu từ làm giàu dữ liệu và nghiên cứu đến theo dõi tín hiệu và điều phối chuỗi tiếp cận outbound. Có hơn 200 nhà cung cấp dữ liệu trên chợ ứng dụng của Clay mà Grok Bot có thể truy cập. Điều này mở ra vô vàn khả năng phối hợp giữa Grok Bot và Clay trong hoạt động GTM.</p><p>Không chỉ xây dựng sẵn các quy trình làm việc GTM cho bạn, Grok Bot còn làm được những việc mà bản thân Clay không thể tự thực hiện.</p><div class="table-wrap"><table><thead><tr><th>Trường hợp sử dụng</th><th>Ví dụ với Grok Bot</th></tr></thead><tbody><tr><td>Thực thi tác vụ trên web</td><td>Giao cho Grok Bot tự điền một biểu mẫu web như một bước trong quy trình làm việc trên Clay.</td></tr><tr><td>Xây dựng quy trình gốc trên di động</td><td>Dùng ứng dụng di động Grok Bot để kéo dữ liệu hoặc kích hoạt các quy trình làm việc trong Clay.</td></tr><tr><td>Đăng nhập vào các ứng dụng</td><td>Cấp cho Grok Bot một địa chỉ email để bot có thể đăng nhập vào các tài khoản và thực hiện hành động.</td></tr><tr><td>Xây dựng hệ thống liên ứng dụng</td><td>Bắt đầu một quy trình làm việc trong Clay và kết thúc bằng việc Grok Bot cập nhật cơ sở dữ liệu Notion.</td></tr></tbody></table></div><p>Bài kiểm tra <a href="https://gtmengineering.link/speed" target="_blank" rel="noopener noreferrer">Speed to Lead</a> của Clay là minh họa rõ nét cho khả năng này. Chúng tôi muốn trao cho khách hàng một công cụ tự phục vụ để đo tốc độ đội ngũ của họ phản hồi một khách hàng tiềm năng (lead). Điều này đặt ra một bài toán: ai sẽ là người điền biểu mẫu yêu cầu demo? Chúng tôi đã giải quyết bài toán đó bằng Grok Bot.</p><p>Cách bài kiểm tra này vận hành như sau:</p><ol><li>Khách hàng cung cấp địa chỉ email của họ</li><li>Email đó được chuyển tới Clay để làm giàu dữ liệu</li><li>Clay đăng một tác vụ vào Slack (vì chúng tôi muốn theo dõi các yêu cầu gửi về theo thời gian thực)</li><li>Grok Bot tiếp nhận tác vụ và tự động điền hoàn chỉnh biểu mẫu yêu cầu demo</li><li>Vì Grok Bot có địa chỉ email riêng, chúng tôi có thể đo chính xác khoảng thời gian từ lúc gửi biểu mẫu đến khi phía khách hàng gửi email phản hồi lại cho Grok Bot</li><li>Dữ liệu được gửi ngược về Clay, và người yêu cầu kiểm tra nhận được email báo cáo kết quả</li></ol><p>Khách hàng cực kỳ thích thú với biểu mẫu thu hút lead này. Thử tưởng tượng xem... khách hàng chủ động liên hệ lại để khen ngợi một công cụ thu hút khách hàng tiềm năng (lead magnet). Đó là một thành công lớn, và Grok Bot vận hành toàn bộ quy trình đó hoàn toàn tự động.</p><p>Đó mới chỉ là một ví dụ về cách Grok Bot và Clay phát huy sức mạnh vượt trội khi đi cùng nhau.</p><h2 id="c-c-tr-ng-h-p-s-d-ng-gtm-c-a-clay-c-ng-grok-bot-1">Các trường hợp sử dụng GTM của Clay cùng Grok Bot</h2><p>Mọi doanh nghiệp đều cần một nền tảng dữ liệu vững chắc trước khi xây dựng các quy trình làm việc GTM. Dữ liệu kém chất lượng ảnh hưởng tới mọi khâu phía sau, từ phân chia địa bàn (territory planning) đến hiệu suất làm việc của nhân viên kinh doanh. Clay giúp doanh nghiệp nâng cao độ phủ và chất lượng dữ liệu bằng cách cấp quyền truy cập và truy vấn thác đổ (waterfalling) xuyên suốt hơn 200 nhà cung cấp dữ liệu. Nền tảng dữ liệu nên là bài toán đầu tiên bạn triển khai. Sau đó, dưới đây là những kịch bản tạo tác động lớn phổ biến nhất được xây dựng trên nền dữ liệu đó bằng Grok Bot và Clay.</p><ol><li>Tìm kiếm khách hàng chủ động (Outbound prospecting)</li><li>Tự động hóa luồng khách hàng chủ động tìm đến (Automated inbound)</li><li>Hỗ trợ bán hàng từ tăng trưởng sản phẩm (PLG assist)</li><li>Tiếp thị dựa trên tài khoản mục tiêu (ABM)</li><li>Làm giàu dữ liệu CRM (CRM enrichment)</li><li>Thu thập dữ liệu toàn bộ thị trường tiềm năng (TAM sourcing)</li><li>Hoạch định địa bàn phụ trách (Territory planning)</li><li>Đồng bộ dữ liệu ngược từ kho dữ liệu (Reverse ETL)</li><li>Nghiên cứu tài khoản (Account research)</li><li>Hệ thống nâng cao năng suất nhân viên kinh doanh</li></ol><h2 id="c-ch-thi-t-l-p-clay-trong-grok-bot-2">Cách thiết lập Clay trong Grok Bot</h2><p>Việc bắt đầu vô cùng đơn giản.</p><ol><li><strong>Vào mục &#x27;Connect apps&#x27;.</strong> Nằm ở góc dưới bên trái của Grok Bot</li><li><strong>Tìm kiếm Clay.</strong> Và cài đặt chỉ với 1 cú nhấp</li><li><strong>Xác nhận đúng không gian làm việc (workspace).</strong> Bạn sẽ được yêu cầu xác thực và sau đó chọn workspace</li><li><strong>Các trình kết nối bổ trợ tùy chọn.</strong> Kết nối thêm Gmail, Slack, Granola và Notion nếu bạn muốn triển khai quy trình khép kín đầu-cuối (soạn nháp, cập nhật kênh, cuộc họp → hành động tiếp theo, tài liệu)</li><li><strong>Xây dựng.</strong> Mô tả điều bạn muốn và yêu cầu Grok Bot dựng quy trình làm việc đó cho bạn trong Clay</li></ol><h2 id="nh-ng-g-plugin-clay-tr-n-grok-bot-m-kh-a-3">Những gì plugin Clay trên Grok Bot mở khóa</h2><p>Hãy bắt đầu với một quy trình làm việc mà bạn vốn đang làm thủ công. Nói cho Grok Bot biết đầu vào, các bước thực hiện và đầu ra bạn mong muốn, bot sẽ thiết lập toàn bộ quy trình đó trong Clay.</p><p>Những khả năng được mở khóa ngay bên trong bot:</p><ul><li><strong>Tìm kiếm công ty.</strong> Sàng lọc khách hàng tiềm năng theo các bộ lọc như ngành nghề, quy mô, địa điểm, vòng gọi vốn, ngăn xếp công nghệ (tech stack) và nhiều tiêu chí khác</li><li><strong>Tìm kiếm liên hệ.</strong> Tìm đúng người theo vai trò tại các công ty, hoặc tra cứu một cá nhân theo tên</li><li><strong>Làm giàu dữ liệu (Enrich).</strong> Cho cả liên hệ (email, tóm tắt lịch sử công việc, bài viết chuyên môn) lẫn công ty (gọi vốn, tech stack, tốc độ tăng trưởng nhân sự, tin tức, đối thủ cạnh tranh, các câu hỏi nghiên cứu tùy chỉnh)</li><li><strong>Tệp đối tượng/tài khoản (Audiences/accounts).</strong> Truy vấn Clay Audiences và các tài khoản liên kết với CRM của bạn; đặt câu hỏi bằng ngôn ngữ tự nhiên về các giao dịch, các bên liên quan và bối cảnh tài khoản</li><li><strong>Chạy Clay Functions.</strong> Gọi các bảng hoặc hàm con tùy chỉnh trên kết quả tìm kiếm hoặc bằng dữ liệu đầu vào trực tiếp (URL LinkedIn, tên miền, v.v.)</li><li><strong>Tín dụng (Credits) &amp; workspace.</strong> Kiểm tra số credit khả dụng và xác nhận bạn đang thao tác trong đúng Clay workspace nào</li></ul><p>Kết quả thường hiển thị dưới dạng các tác vụ để bạn tiếp tục làm giàu nối tiếp: tìm kiếm trước, sau đó xếp lớp thêm bước làm giàu email, câu hỏi nghiên cứu hoặc một Clay Function lên trên. Bạn không cần phải làm tất cả mọi thứ chỉ trong một lượt.</p>
               </div>
@@ -72,12 +104,33 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>Bản chuyển ngữ tiếng Việt toàn phần (19 hướng dẫn, 66 hình ảnh Việt hóa, 5 video minh họa) từ <a href="https://x.ai/bot/guides" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">x.ai/bot/guides</a>.</div>
-      <div>Lưu trữ tại <a href="https://github.com/anlvdt/grok-bot-guides-vi" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">anlvdt/grok-bot-guides-vi</a></div>
+      <div>Bản chuyển ngữ tiếng Việt toàn phần từ <a href="https://x.ai/bot/guides" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">x.ai/bot/guides</a> · Thực hiện bởi <strong>Lê Ẩn</strong> (5 Phút Công Nghệ &amp; AI).</div>
+      <div class="footer-links">
+        <a href="../credits.html">Ghi công &amp; Kênh chính thức</a>
+        <a href="../videos.html">Series Video</a>
+        <a href="https://github.com/anlvdt/grok-bot-guides-vi" target="_blank" rel="noopener noreferrer">anlvdt/grok-bot-guides-vi</a>
+      </div>
     </div>
   </footer>
 
-  <div id="lightbox" class="lightbox" aria-hidden="true"><img alt=""/></div>
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Cuộn lên đầu trang"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+
+  <div id="cmd-palette" class="cmd-palette" aria-hidden="true" role="dialog" aria-label="Tìm kiếm nhanh">
+    <div class="cmd-dialog">
+      <div class="cmd-input-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="cmd-input" type="search" placeholder="Tìm nhanh 19 bài hướng dẫn, 9 chuyên mục, 11 video hoặc ghi công..." autocomplete="off"/>
+        <span class="kbd">ESC</span>
+      </div>
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="Đóng ảnh">&times;</button>
+    <img alt=""/>
+    <div class="lightbox-caption"></div>
+  </div>
   <script src="../assets/js/main.js"></script>
 </body>
 </html>

@@ -6,6 +6,7 @@
 - **Ngày đăng:** 05/10/2026
 - **Tác giả:** Miguel Cruz
 - **Nguồn gốc:** https://x.ai/bot/guides/grok-bot-for-performance-marketing
+- **Bản chuyển ngữ tiếng Việt:** [Lê Ẩn](../CREDITS.md)
 
 ---
 

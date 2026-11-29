@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<html lang="vi" data-theme="dark" data-root-prefix="../">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -11,18 +11,41 @@
   <link rel="stylesheet" href="../assets/css/style.css"/>
 </head>
 <body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="../index.html">
         <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
         <span>Hướng dẫn Grok Bot</span>
       </a>
-      <nav class="nav-links" aria-label="Chuyên mục">
-        <a class="nav-link " href="../index.html">Trang chủ</a><a class="nav-link " href="../categories/getting-started.html">Bắt đầu nhanh</a><a class="nav-link " href="../categories/design.html">Thiết kế</a><a class="nav-link " href="../categories/product.html">Sản phẩm</a><a class="nav-link active" href="../categories/engineering.html">Kỹ thuật</a><a class="nav-link " href="../categories/support.html">Hỗ trợ khách hàng</a><a class="nav-link " href="../categories/marketing.html">Marketing</a><a class="nav-link " href="../categories/recruiting.html">Tuyển dụng</a><a class="nav-link " href="../categories/sales.html">Kinh doanh</a><a class="nav-link " href="../categories/legal.html">Pháp chế</a><a class="nav-link " href="../videos.html">Series Video</a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a class="nav-link " href="../index.html">Trang chủ</a>
+        <div class="nav-dropdown" data-cat-dropdown>
+          <button class="nav-link active" type="button" data-cat-trigger aria-expanded="false">Chuyên mục <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="nav-dropdown-menu" role="menu"><a class="dropdown-item " href="../categories/getting-started.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="getting-started"></span>Bắt đầu nhanh</span><span class="badge">3</span></a><a class="dropdown-item " href="../categories/design.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="design"></span>Thiết kế</span><span class="badge">1</span></a><a class="dropdown-item " href="../categories/product.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="product"></span>Sản phẩm</span><span class="badge">2</span></a><a class="dropdown-item active" href="../categories/engineering.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="engineering"></span>Kỹ thuật</span><span class="badge">4</span></a><a class="dropdown-item " href="../categories/support.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="support"></span>Hỗ trợ khách hàng</span><span class="badge">1</span></a><a class="dropdown-item " href="../categories/marketing.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="marketing"></span>Marketing</span><span class="badge">2</span></a><a class="dropdown-item " href="../categories/recruiting.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="recruiting"></span>Tuyển dụng</span><span class="badge">1</span></a><a class="dropdown-item " href="../categories/sales.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="sales"></span>Kinh doanh</span><span class="badge">5</span></a><a class="dropdown-item " href="../categories/legal.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="legal"></span>Pháp chế</span><span class="badge">1</span></a></div>
+        </div>
+        <a class="nav-link " href="../videos.html">Series Video</a>
+        <a class="nav-link " href="../credits.html">Ghi công</a>
       </nav>
       <div class="header-actions">
-        <button class="icon-btn" type="button" data-theme-toggle>☀ Sáng</button>
-        <a class="icon-btn" href="https://github.com/anlvdt/grok-bot-guides-vi" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button class="icon-btn" type="button" data-open-search aria-label="Tìm kiếm nhanh">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-trigger-label">Tìm</span><span class="kbd">⌘K</span>
+        </button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Chuyển giao diện Sáng/Tối"></button>
+        <a class="icon-btn" href="https://github.com/anlvdt/grok-bot-guides-vi" target="_blank" rel="noopener noreferrer" aria-label="Kho GitHub">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span class="github-label">GitHub</span>
+        </a>
+        <button class="icon-btn mobile-menu-btn" type="button" data-mobile-toggle aria-expanded="false" aria-label="Mở menu điều hướng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-drawer" data-mobile-drawer>
+      <div class="mobile-drawer-links">
+        <a class="" href="../index.html">Trang chủ</a>
+        <a class="" href="../videos.html">Series Video</a>
+        <a class="" href="../credits.html">Ghi công · Lê Ẩn</a>
+        <a class="" href="../categories/getting-started.html"><span class="cat-dot" data-cat-accent="getting-started"></span>Bắt đầu nhanh</a><a class="" href="../categories/design.html"><span class="cat-dot" data-cat-accent="design"></span>Thiết kế</a><a class="" href="../categories/product.html"><span class="cat-dot" data-cat-accent="product"></span>Sản phẩm</a><a class="active" href="../categories/engineering.html"><span class="cat-dot" data-cat-accent="engineering"></span>Kỹ thuật</a><a class="" href="../categories/support.html"><span class="cat-dot" data-cat-accent="support"></span>Hỗ trợ khách hàng</a><a class="" href="../categories/marketing.html"><span class="cat-dot" data-cat-accent="marketing"></span>Marketing</a><a class="" href="../categories/recruiting.html"><span class="cat-dot" data-cat-accent="recruiting"></span>Tuyển dụng</a><a class="" href="../categories/sales.html"><span class="cat-dot" data-cat-accent="sales"></span>Kinh doanh</a><a class="" href="../categories/legal.html"><span class="cat-dot" data-cat-accent="legal"></span>Pháp chế</a>
       </div>
     </div>
   </header>
@@ -38,14 +61,23 @@
           <div class="article-layout">
             <article>
               <header class="article-header">
-                <div class="article-date">25/08/2026 · Kỹ thuật</div>
+                <div class="article-date">
+                  <span class="badge"><span class="cat-dot" data-cat-accent="engineering"></span>Kỹ thuật</span>
+                  <span>25/08/2026</span>
+                  <span>·</span>
+                  <span class="reading-time">~8 phút đọc</span>
+                </div>
                 <h1>Grok Bot cho phát triển ứng dụng di động</h1>
                 <p class="article-subtitle">Sáu bot, một studio game di động. Cách tôi dùng Grok Bot để xây dựng, phát hành và cải tiến Rank’em.</p>
                 <div class="article-author-bar">
                   <div class="author-pill"><span>Tác giả: <strong>Ryan Perry</strong></span></div>
-                  <a class="btn" href="https://x.ai/bot/guides/grok-bot-for-mobile-app-development" target="_blank" rel="noopener noreferrer">Bài gốc tiếng Anh &nearr;</a>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <a class="btn btn-sm" href="../credits.html">Bản dịch: Lê Ẩn</a>
+                    <a class="btn btn-sm" href="https://x.ai/bot/guides/grok-bot-for-mobile-app-development" target="_blank" rel="noopener noreferrer">Bài gốc tiếng Anh &nearr;</a>
+                  </div>
                 </div>
               </header>
+              <details class="mobile-toc"><summary>Mục lục bài viết (7 mục)</summary><ul class="toc-list"><li><a class="" href="#85-c-ng-vi-c-ph-t-tri-n-di-ng-m-t-ai-nh-n-th-y-1">85% công việc phát triển di động mà ít ai nhìn thấy</a></li><li><a class="" href="#grok-bot-l-g-2">Grok Bot là gì</a></li><li><a class="" href="#g-p-g-i-ng-bot-c-a-t-i-3">Gặp gỡ đội ngũ bot của tôi</a></li><li><a class="" href="#x-y-d-ng-m-t-bot-n-l-4">Xây dựng một bot đơn lẻ</a></li><li><a class="" href="#c-c-bot-t-trao-i-v-i-nhau-5">Các bot tự trao đổi với nhau</a></li><li><a class="" href="#hi-u-qu-roi-t-c-l-g-6">Hiệu quả ROI đạt được là gì?</a></li><li><a class="" href="#b-c-ti-p-theo-7">Bước tiếp theo</a></li></ul></details>
               <div class="prose">
                 <p>Đây là cách tôi sử dụng Grok Bot để vận hành một studio game di động với đội ngũ sáu bot (và vẫn đang tiếp tục mở rộng). Mỗi bot có công việc riêng, máy tính riêng và danh sách việc cần làm riêng; chúng phối hợp cùng nhau để xây dựng, phát hành và cải tiến tựa game di động Rank'em của tôi—trò chơi vừa vượt mốc 1.000 lượt tải trên iOS và Android trong tuần qua.</p><h2 id="85-c-ng-vi-c-ph-t-tri-n-di-ng-m-t-ai-nh-n-th-y-1">85% công việc phát triển di động mà ít ai nhìn thấy</h2><p>Tôi bắt đầu sự nghiệp tại Sensor Tower và Lion Studios (AppLovin) để nghiên cứu cách các game di động được tạo ra, và bài học luôn giống nhau: bản thân trò chơi chỉ chiếm khoảng 15% khối lượng công việc. Đặc biệt là ngày nay với Claude Code, Codex hay các công cụ tương tự, ai cũng có thể tạo nhanh trong một lần chạy một bản sao dùng được của những tựa game triệu đô như Candy Crush hay Wordle. Nhưng ngay sau đó họ bị mắc kẹt ở 85% còn lại:</p><div class="table-wrap"><table><thead><tr><th>Vị trí</th><th>Giai đoạn</th><th>Công việc thực tế</th></tr></thead><tbody><tr><td>Thu hút người dùng (UA)</td><td>Phân tích dữ liệu và UA</td><td>Sống cùng Meta Ads Manager và bảng điều khiển AppLovin. Quyết định nên chi bao nhiêu để mua người chơi ngày mai, chiến dịch nào phải tắt ngay hôm nay và những người đang chơi thực sự đã làm gì trong game.</td></tr><tr><td>Sáng tạo nội dung quảng cáo hiệu suất</td><td>Sáng tạo (Creative)</td><td>Sản xuất hàng trăm biến thể quảng cáo mà bạn từng lướt qua, và tung ra các bản dựng mới mỗi tuần, bởi độ bão hòa nội dung quảng cáo (creative fatigue) chỉ tính bằng ngày.</td></tr><tr><td>Kỹ thuật phía client</td><td>Xây dựng (Build)</td><td>Phát triển bàn chơi, hệ thống tiến trình, các cơ chế meta và đường ống liên tục nạp nội dung mới vào toàn bộ hệ thống.</td></tr><tr><td>Backend và vận hành trực tuyến (live ops)</td><td>Hạ tầng và triển khai</td><td>Lưu tiến trình, bảng xếp hạng, sự kiện và máy chủ chịu tải vững vàng khi chiến dịch quảng cáo bùng nổ. Đó là lý do tiến độ của bạn không mất khi đổi sang điện thoại mới.</td></tr><tr><td>Quản lý phát hành</td><td>Phát hành (Release)</td><td>Đưa bản build vượt qua vòng duyệt của Apple và Google. Nhãn quyền riêng tư, nội dung xin quyền truy cập, TestFlight, phát hành theo từng đợt và những chứng chỉ cứ hết hạn vào lúc éo le nhất.</td></tr><tr><td>QA và ứng phó sự cố</td><td>QA và sự cố</td><td>Bắt những lỗi sập ứng dụng chỉ xuất hiện trên đúng một tổ hợp thiết bị và hệ điều hành, rồi phân loại xử lý ngay khi biểu đồ lỗi tăng vọt chỉ một giờ sau khi phát hành.</td></tr></tbody></table></div><h2 id="grok-bot-l-g-2">Grok Bot là gì</h2><p>Grok Bot vừa ra mắt từ SpaceXSI trong tháng này. Mỗi mục trên thanh bên không phải là một cửa sổ chat thông thường, mà là một tác tử hoạt động dài hạn. Hãy hình dung mỗi mục như một khung nhắn tin riêng với một đồng nghiệp sở hữu:</p><ul><li><strong>Mô tả công việc (nó là ai):</strong> Một system prompt được viết như bản mô tả vị trí: phần việc nó phụ trách và những việc nó từ chối làm.</li><li><strong>Kết nối (những gì nó truy cập được):</strong> Các tài khoản mà nó đã đăng nhập sẵn. Jira, Figma, GSuite, Salesforce, GitHub, hoặc trong trường hợp của tôi là tám công cụ quảng cáo và phân tích dữ liệu.</li><li><strong>Một máy tính đám mây:</strong> Cỗ máy riêng của nó, có trình duyệt và terminal, chạy liên tục bất kể máy tính của bạn có bật hay không.</li><li><strong>Routine (tác vụ định kỳ — khi nào nó hành động):</strong> Các đầu việc thường trực chạy đúng giờ. Không phải lời nhắc bạn tự đặt, cũng không phải thứ bạn phải mở app lên mới kích hoạt được.</li><li><strong>Kỹ năng (cách nó thực hiện tác vụ):</strong> Các cẩm nang thực chiến được ghi lại. Bạn làm mẫu công việc đó một lần trong lúc nó quan sát, và nó ghi nhớ toàn bộ chuỗi thao tác click.</li><li><strong>Bàn giao (nó chuyển việc cho ai):</strong> Khả năng giao thẳng việc cho một bot khác mà không cần vòng qua bạn. Đây chính là yếu tố biến chúng thành một đội ngũ thực thụ.</li></ul><p>Yếu tố cuối cùng mới là điều tạo nên khác biệt lớn. Một bot có thể tự bàn giao công việc cho bot khác chính là nền móng để hình thành một đội ngũ, và là điểm thực sự tách biệt trải nghiệm Grok Bot khỏi các công cụ hỗ trợ công việc tri thức khác.</p><h2 id="g-p-g-i-ng-bot-c-a-t-i-3">Gặp gỡ đội ngũ bot của tôi</h2><p>Tôi viết sáu vị trí dưới dạng mô tả công việc, y như cách một studio game vận hành, rồi giao mỗi vị trí cho một bot. Đầu mỗi ngày, từng bot cũng có một tác vụ cụ thể để tự xử lý xuyên đêm nhằm chuẩn bị sẵn kết quả cho tôi vào buổi sáng.</p><ul><li><strong>Mobile Orchestrator</strong> là quản lý chung. Bot này phụ trách App Store và Google Play, đồng thời điều phối công việc giữa năm bot còn lại.</li><li><strong>Analytics Agent</strong> phụ trách thu hút người dùng trả phí và đọc dữ liệu hành vi thực tế của người chơi. Đây là bot duy nhất được phép chốt kết luận phân tích (finding).</li><li><strong>Creatives Agent</strong> chuyển các kết luận phân tích thành đặc tả quảng cáo và xuất ra các biến thể. Nó không bao giờ tự tay chạy ngân sách mua quảng cáo.</li><li><strong>Rank'em Engineer</strong> phụ trách ứng dụng và backend. Nó tiếp nhận kết luận phân tích như một bản đặc tả bắt buộc, chứ không phải một gợi ý tham khảo.</li><li><strong>GCS agent</strong> xử lý GKE, chứng chỉ, triển khai và khôi phục phiên bản (rollback). Không gì đến tay người chơi mà không đi qua bot này.</li><li><strong>Bug fix Agent</strong> quét Sentry xuyên đêm. Nó tự sửa những lỗi hiển nhiên và báo cáo lên cấp trên với những lỗi phức tạp.</li></ul><h2 id="x-y-d-ng-m-t-bot-n-l-4">Xây dựng một bot đơn lẻ</h2><p>Vòng phản hồi giữa dữ liệu phân tích và lối chơi là khâu tốn thời gian nhất khi vận hành một tựa game đang chạy thực tế, nên đó là ứng viên lý tưởng nhất để chuyển thành bot đầu tiên. Dưới đây là bản phác thảo cấu hình của Analytics bot:</p>
                 <div class="code-wrap">
@@ -99,12 +131,33 @@ Gửi danh sách mẫu quảng cáo thắng và thua cho Creatives Agent. Gửi 
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>Bản chuyển ngữ tiếng Việt toàn phần (19 hướng dẫn, 66 hình ảnh Việt hóa, 5 video minh họa) từ <a href="https://x.ai/bot/guides" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">x.ai/bot/guides</a>.</div>
-      <div>Lưu trữ tại <a href="https://github.com/anlvdt/grok-bot-guides-vi" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">anlvdt/grok-bot-guides-vi</a></div>
+      <div>Bản chuyển ngữ tiếng Việt toàn phần từ <a href="https://x.ai/bot/guides" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">x.ai/bot/guides</a> · Thực hiện bởi <strong>Lê Ẩn</strong> (5 Phút Công Nghệ &amp; AI).</div>
+      <div class="footer-links">
+        <a href="../credits.html">Ghi công &amp; Kênh chính thức</a>
+        <a href="../videos.html">Series Video</a>
+        <a href="https://github.com/anlvdt/grok-bot-guides-vi" target="_blank" rel="noopener noreferrer">anlvdt/grok-bot-guides-vi</a>
+      </div>
     </div>
   </footer>
 
-  <div id="lightbox" class="lightbox" aria-hidden="true"><img alt=""/></div>
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Cuộn lên đầu trang"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+
+  <div id="cmd-palette" class="cmd-palette" aria-hidden="true" role="dialog" aria-label="Tìm kiếm nhanh">
+    <div class="cmd-dialog">
+      <div class="cmd-input-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="cmd-input" type="search" placeholder="Tìm nhanh 19 bài hướng dẫn, 9 chuyên mục, 11 video hoặc ghi công..." autocomplete="off"/>
+        <span class="kbd">ESC</span>
+      </div>
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="Đóng ảnh">&times;</button>
+    <img alt=""/>
+    <div class="lightbox-caption"></div>
+  </div>
   <script src="../assets/js/main.js"></script>
 </body>
 </html>

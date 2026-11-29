@@ -6,6 +6,7 @@
 - **Ngày đăng:** 06/10/2026
 - **Tác giả:** Simon Lackowski
 - **Nguồn gốc:** https://x.ai/bot/guides/grok-bot-for-founder-led-sales
+- **Bản chuyển ngữ tiếng Việt:** [Lê Ẩn](../CREDITS.md)
 
 ---
 

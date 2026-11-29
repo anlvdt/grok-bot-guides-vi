@@ -6,6 +6,7 @@
 - **Ngày đăng:** 15/08/2026
 - **Tác giả:** Kevin Niparko
 - **Nguồn gốc:** https://x.ai/bot/guides/grok-bot-for-pms
+- **Bản chuyển ngữ tiếng Việt:** [Lê Ẩn](../CREDITS.md)
 
 ---
 

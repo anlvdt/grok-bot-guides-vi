@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<html lang="vi" data-theme="dark" data-root-prefix="../">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -11,18 +11,41 @@
   <link rel="stylesheet" href="../assets/css/style.css"/>
 </head>
 <body>
+  
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="../index.html">
         <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
         <span>Hướng dẫn Grok Bot</span>
       </a>
-      <nav class="nav-links" aria-label="Chuyên mục">
-        <a class="nav-link " href="../index.html">Trang chủ</a><a class="nav-link " href="../categories/getting-started.html">Bắt đầu nhanh</a><a class="nav-link " href="../categories/design.html">Thiết kế</a><a class="nav-link " href="../categories/product.html">Sản phẩm</a><a class="nav-link " href="../categories/engineering.html">Kỹ thuật</a><a class="nav-link " href="../categories/support.html">Hỗ trợ khách hàng</a><a class="nav-link active" href="../categories/marketing.html">Marketing</a><a class="nav-link " href="../categories/recruiting.html">Tuyển dụng</a><a class="nav-link " href="../categories/sales.html">Kinh doanh</a><a class="nav-link " href="../categories/legal.html">Pháp chế</a><a class="nav-link " href="../videos.html">Series Video</a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a class="nav-link " href="../index.html">Trang chủ</a>
+        <div class="nav-dropdown" data-cat-dropdown>
+          <button class="nav-link active" type="button" data-cat-trigger aria-expanded="false">Chuyên mục <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="nav-dropdown-menu" role="menu"><a class="dropdown-item " href="../categories/getting-started.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="getting-started"></span>Bắt đầu nhanh</span><span class="badge">3</span></a><a class="dropdown-item " href="../categories/design.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="design"></span>Thiết kế</span><span class="badge">1</span></a><a class="dropdown-item " href="../categories/product.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="product"></span>Sản phẩm</span><span class="badge">2</span></a><a class="dropdown-item " href="../categories/engineering.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="engineering"></span>Kỹ thuật</span><span class="badge">4</span></a><a class="dropdown-item " href="../categories/support.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="support"></span>Hỗ trợ khách hàng</span><span class="badge">1</span></a><a class="dropdown-item active" href="../categories/marketing.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="marketing"></span>Marketing</span><span class="badge">2</span></a><a class="dropdown-item " href="../categories/recruiting.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="recruiting"></span>Tuyển dụng</span><span class="badge">1</span></a><a class="dropdown-item " href="../categories/sales.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="sales"></span>Kinh doanh</span><span class="badge">5</span></a><a class="dropdown-item " href="../categories/legal.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="legal"></span>Pháp chế</span><span class="badge">1</span></a></div>
+        </div>
+        <a class="nav-link " href="../videos.html">Series Video</a>
+        <a class="nav-link " href="../credits.html">Ghi công</a>
       </nav>
       <div class="header-actions">
-        <button class="icon-btn" type="button" data-theme-toggle>☀ Sáng</button>
-        <a class="icon-btn" href="https://github.com/anlvdt/grok-bot-guides-vi" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button class="icon-btn" type="button" data-open-search aria-label="Tìm kiếm nhanh">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-trigger-label">Tìm</span><span class="kbd">⌘K</span>
+        </button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Chuyển giao diện Sáng/Tối"></button>
+        <a class="icon-btn" href="https://github.com/anlvdt/grok-bot-guides-vi" target="_blank" rel="noopener noreferrer" aria-label="Kho GitHub">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span class="github-label">GitHub</span>
+        </a>
+        <button class="icon-btn mobile-menu-btn" type="button" data-mobile-toggle aria-expanded="false" aria-label="Mở menu điều hướng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-drawer" data-mobile-drawer>
+      <div class="mobile-drawer-links">
+        <a class="" href="../index.html">Trang chủ</a>
+        <a class="" href="../videos.html">Series Video</a>
+        <a class="" href="../credits.html">Ghi công · Lê Ẩn</a>
+        <a class="" href="../categories/getting-started.html"><span class="cat-dot" data-cat-accent="getting-started"></span>Bắt đầu nhanh</a><a class="" href="../categories/design.html"><span class="cat-dot" data-cat-accent="design"></span>Thiết kế</a><a class="" href="../categories/product.html"><span class="cat-dot" data-cat-accent="product"></span>Sản phẩm</a><a class="" href="../categories/engineering.html"><span class="cat-dot" data-cat-accent="engineering"></span>Kỹ thuật</a><a class="" href="../categories/support.html"><span class="cat-dot" data-cat-accent="support"></span>Hỗ trợ khách hàng</a><a class="active" href="../categories/marketing.html"><span class="cat-dot" data-cat-accent="marketing"></span>Marketing</a><a class="" href="../categories/recruiting.html"><span class="cat-dot" data-cat-accent="recruiting"></span>Tuyển dụng</a><a class="" href="../categories/sales.html"><span class="cat-dot" data-cat-accent="sales"></span>Kinh doanh</a><a class="" href="../categories/legal.html"><span class="cat-dot" data-cat-accent="legal"></span>Pháp chế</a>
       </div>
     </div>
   </header>
@@ -33,6 +56,7 @@
             <a href="../index.html">Hướng dẫn</a><span>/</span><span>Marketing</span>
           </nav>
           <section class="hero" style="padding-top:16px;">
+            <div class="hero-kicker"><span class="cat-dot" data-cat-accent="marketing"></span>Chuyên mục · 2 bài hướng dẫn</div>
             <h1>Grok Bot cho đội ngũ Marketing</h1>
             <p class="lead">Đội ngũ Marketing sử dụng Grok Bot như một dàn chuyên gia: nghiên cứu đối thủ, soạn định vị sản phẩm, dựng khung chiến dịch quảng cáo và mở PR trên website marketing. Cẩm nang hướng dẫn cách giao việc cho bot nhưng vẫn giữ con người quyết định gu nội dung và nút bấm xuất bản cuối cùng.</p>
           </section>
@@ -43,22 +67,30 @@
               <img class="guide-thumb" src="../assets/images/grok-bot-for-performance-marketing__01_grok_bot_for_performance_marketing-copy-13908a90.png" alt="Grok Bot dành cho Performance Marketing" loading="lazy"/>
               <div class="guide-card-body">
                 <div class="guide-meta-row">
-                  <span class="badge">Marketing</span>
+                  <span class="badge"><span class="cat-dot" data-cat-accent="marketing"></span>Marketing</span>
                   <span>05/10/2026</span>
                 </div>
                 <h3>Grok Bot dành cho Performance Marketing</h3>
                 <p>Cách chúng tôi dựng cả một chương trình quảng cáo hoàn chỉnh với một đội ngũ bot, và những phần việc chúng tôi vẫn tự tay đảm nhiệm.</p>
+                <div class="guide-card-foot">
+                  <span>Miguel Cruz</span>
+                  <span class="reading-time">~13 phút đọc</span>
+                </div>
               </div>
             </a>
             <a class="guide-card" href="../guides/grok-bot-for-marketing.html">
               <img class="guide-thumb" src="../assets/images/grok-bot-for-marketing__01_grok_bot_for_marketing-4b741aaf.png" alt="Grok Bot dành cho Marketing" loading="lazy"/>
               <div class="guide-card-body">
                 <div class="guide-meta-row">
-                  <span class="badge">Marketing</span>
+                  <span class="badge"><span class="cat-dot" data-cat-accent="marketing"></span>Marketing</span>
                   <span>24/09/2026</span>
                 </div>
                 <h3>Grok Bot dành cho Marketing</h3>
                 <p>Sáu con bot marketing tự nghiên cứu đối thủ, soạn thảo định vị trên Google Docs, dựng bộ khung chiến dịch Google Ads và mở PR trên trang web marketing.</p>
+                <div class="guide-card-foot">
+                  <span>Josh Kim</span>
+                  <span class="reading-time">~9 phút đọc</span>
+                </div>
               </div>
             </a></div>
           </section>
@@ -66,30 +98,34 @@
             <section class="section">
               <div class="section-head"><h2>Video hướng dẫn chuyên sâu</h2></div>
               <div class="video-series-grid">
-                <div class="vs-card">
-                  <div class="vs-head">
-                    <span class="vs-ep">G06</span>
-                    <span class="badge">30:11</span>
-                  </div>
-                  <h3>Grok Bot cho Marketing</h3>
-                  <div class="vs-meta">Diễn giả: Josh Kim</div>
-                  <div class="hero-actions" style="margin-top:8px;">
-                    <a class="btn" href="../videos.html#g06">Xem thông tin Series</a>
-                    <a class="btn" href="https://media.x.ai/v1/website/grok-bot-for-marketing-15a57195.webm" target="_blank" rel="noopener noreferrer">Video gốc (.webm)</a>
-                  </div>
-                </div>
-                <div class="vs-card">
-                  <div class="vs-head">
-                    <span class="vs-ep">G07</span>
-                    <span class="badge">21:45</span>
-                  </div>
-                  <h3>Grok Bot cho Vận hành Marketing (Marketing Ops)</h3>
-                  <div class="vs-meta">Diễn giả: Matthew Silberman và Teresa Hsu</div>
-                  <div class="hero-actions" style="margin-top:8px;">
-                    <a class="btn" href="../videos.html#g07">Xem thông tin Series</a>
-                    <a class="btn" href="https://media.x.ai/v1/website/grok-bot-for-marketing-operations-57f2e5fd.webm" target="_blank" rel="noopener noreferrer">Video gốc (.webm)</a>
-                  </div>
-                </div></div>
+    <div class="vs-card" id="g06">
+      <div class="vs-head">
+        <span class="vs-ep"><span class="cat-dot" data-cat-accent="marketing"></span>G06 · Marketing</span>
+        <span class="badge">30:11</span>
+      </div>
+      <h3>Grok Bot cho Marketing</h3>
+      <div class="vs-meta">Diễn giả: <strong>Josh Kim</strong></div>
+      <div class="status-pill ">Đã xếp hàng · Dự kiến 17/01/2027 · 10:00</div>
+      <div class="vs-actions">
+        
+        <a class="btn btn-sm" href="../videos.html#g06">Lịch Series Video</a>
+        <a class="btn btn-sm" href="https://media.x.ai/v1/website/grok-bot-for-marketing-15a57195.webm" target="_blank" rel="noopener noreferrer">Video gốc (.webm)</a>
+      </div>
+    </div>
+    <div class="vs-card" id="g07">
+      <div class="vs-head">
+        <span class="vs-ep"><span class="cat-dot" data-cat-accent="marketing"></span>G07 · Marketing</span>
+        <span class="badge">21:45</span>
+      </div>
+      <h3>Grok Bot cho Vận hành Marketing (Marketing Ops)</h3>
+      <div class="vs-meta">Diễn giả: <strong>Matthew Silberman và Teresa Hsu</strong></div>
+      <div class="status-pill ">Đã xếp hàng · Dự kiến 18/01/2027 · 09:00</div>
+      <div class="vs-actions">
+        
+        <a class="btn btn-sm" href="../videos.html#g07">Lịch Series Video</a>
+        <a class="btn btn-sm" href="https://media.x.ai/v1/website/grok-bot-for-marketing-operations-57f2e5fd.webm" target="_blank" rel="noopener noreferrer">Video gốc (.webm)</a>
+      </div>
+    </div></div>
             </section>
           
             <section class="section">
@@ -161,12 +197,33 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>Bản chuyển ngữ tiếng Việt toàn phần (19 hướng dẫn, 66 hình ảnh Việt hóa, 5 video minh họa) từ <a href="https://x.ai/bot/guides" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">x.ai/bot/guides</a>.</div>
-      <div>Lưu trữ tại <a href="https://github.com/anlvdt/grok-bot-guides-vi" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">anlvdt/grok-bot-guides-vi</a></div>
+      <div>Bản chuyển ngữ tiếng Việt toàn phần từ <a href="https://x.ai/bot/guides" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">x.ai/bot/guides</a> · Thực hiện bởi <strong>Lê Ẩn</strong> (5 Phút Công Nghệ &amp; AI).</div>
+      <div class="footer-links">
+        <a href="../credits.html">Ghi công &amp; Kênh chính thức</a>
+        <a href="../videos.html">Series Video</a>
+        <a href="https://github.com/anlvdt/grok-bot-guides-vi" target="_blank" rel="noopener noreferrer">anlvdt/grok-bot-guides-vi</a>
+      </div>
     </div>
   </footer>
 
-  <div id="lightbox" class="lightbox" aria-hidden="true"><img alt=""/></div>
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Cuộn lên đầu trang"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+
+  <div id="cmd-palette" class="cmd-palette" aria-hidden="true" role="dialog" aria-label="Tìm kiếm nhanh">
+    <div class="cmd-dialog">
+      <div class="cmd-input-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="cmd-input" type="search" placeholder="Tìm nhanh 19 bài hướng dẫn, 9 chuyên mục, 11 video hoặc ghi công..." autocomplete="off"/>
+        <span class="kbd">ESC</span>
+      </div>
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="Đóng ảnh">&times;</button>
+    <img alt=""/>
+    <div class="lightbox-caption"></div>
+  </div>
   <script src="../assets/js/main.js"></script>
 </body>
 </html>

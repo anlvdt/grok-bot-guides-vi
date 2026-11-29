@@ -6,6 +6,7 @@
 - **Ngày đăng:** 10/09/2026
 - **Tác giả:** Lingxi Li
 - **Nguồn gốc:** https://x.ai/bot/guides/grok-bot-for-engineering
+- **Bản chuyển ngữ tiếng Việt:** [Lê Ẩn](../CREDITS.md)
 
 ---
 

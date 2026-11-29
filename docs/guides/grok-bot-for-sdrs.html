@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<html lang="vi" data-theme="dark" data-root-prefix="../">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -11,18 +11,41 @@
   <link rel="stylesheet" href="../assets/css/style.css"/>
 </head>
 <body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="../index.html">
         <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
         <span>Hướng dẫn Grok Bot</span>
       </a>
-      <nav class="nav-links" aria-label="Chuyên mục">
-        <a class="nav-link " href="../index.html">Trang chủ</a><a class="nav-link " href="../categories/getting-started.html">Bắt đầu nhanh</a><a class="nav-link " href="../categories/design.html">Thiết kế</a><a class="nav-link " href="../categories/product.html">Sản phẩm</a><a class="nav-link " href="../categories/engineering.html">Kỹ thuật</a><a class="nav-link " href="../categories/support.html">Hỗ trợ khách hàng</a><a class="nav-link " href="../categories/marketing.html">Marketing</a><a class="nav-link " href="../categories/recruiting.html">Tuyển dụng</a><a class="nav-link active" href="../categories/sales.html">Kinh doanh</a><a class="nav-link " href="../categories/legal.html">Pháp chế</a><a class="nav-link " href="../videos.html">Series Video</a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a class="nav-link " href="../index.html">Trang chủ</a>
+        <div class="nav-dropdown" data-cat-dropdown>
+          <button class="nav-link active" type="button" data-cat-trigger aria-expanded="false">Chuyên mục <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="nav-dropdown-menu" role="menu"><a class="dropdown-item " href="../categories/getting-started.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="getting-started"></span>Bắt đầu nhanh</span><span class="badge">3</span></a><a class="dropdown-item " href="../categories/design.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="design"></span>Thiết kế</span><span class="badge">1</span></a><a class="dropdown-item " href="../categories/product.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="product"></span>Sản phẩm</span><span class="badge">2</span></a><a class="dropdown-item " href="../categories/engineering.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="engineering"></span>Kỹ thuật</span><span class="badge">4</span></a><a class="dropdown-item " href="../categories/support.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="support"></span>Hỗ trợ khách hàng</span><span class="badge">1</span></a><a class="dropdown-item " href="../categories/marketing.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="marketing"></span>Marketing</span><span class="badge">2</span></a><a class="dropdown-item " href="../categories/recruiting.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="recruiting"></span>Tuyển dụng</span><span class="badge">1</span></a><a class="dropdown-item active" href="../categories/sales.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="sales"></span>Kinh doanh</span><span class="badge">5</span></a><a class="dropdown-item " href="../categories/legal.html"><span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="legal"></span>Pháp chế</span><span class="badge">1</span></a></div>
+        </div>
+        <a class="nav-link " href="../videos.html">Series Video</a>
+        <a class="nav-link " href="../credits.html">Ghi công</a>
       </nav>
       <div class="header-actions">
-        <button class="icon-btn" type="button" data-theme-toggle>☀ Sáng</button>
-        <a class="icon-btn" href="https://github.com/anlvdt/grok-bot-guides-vi" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button class="icon-btn" type="button" data-open-search aria-label="Tìm kiếm nhanh">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-trigger-label">Tìm</span><span class="kbd">⌘K</span>
+        </button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Chuyển giao diện Sáng/Tối"></button>
+        <a class="icon-btn" href="https://github.com/anlvdt/grok-bot-guides-vi" target="_blank" rel="noopener noreferrer" aria-label="Kho GitHub">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span class="github-label">GitHub</span>
+        </a>
+        <button class="icon-btn mobile-menu-btn" type="button" data-mobile-toggle aria-expanded="false" aria-label="Mở menu điều hướng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-drawer" data-mobile-drawer>
+      <div class="mobile-drawer-links">
+        <a class="" href="../index.html">Trang chủ</a>
+        <a class="" href="../videos.html">Series Video</a>
+        <a class="" href="../credits.html">Ghi công · Lê Ẩn</a>
+        <a class="" href="../categories/getting-started.html"><span class="cat-dot" data-cat-accent="getting-started"></span>Bắt đầu nhanh</a><a class="" href="../categories/design.html"><span class="cat-dot" data-cat-accent="design"></span>Thiết kế</a><a class="" href="../categories/product.html"><span class="cat-dot" data-cat-accent="product"></span>Sản phẩm</a><a class="" href="../categories/engineering.html"><span class="cat-dot" data-cat-accent="engineering"></span>Kỹ thuật</a><a class="" href="../categories/support.html"><span class="cat-dot" data-cat-accent="support"></span>Hỗ trợ khách hàng</a><a class="" href="../categories/marketing.html"><span class="cat-dot" data-cat-accent="marketing"></span>Marketing</a><a class="" href="../categories/recruiting.html"><span class="cat-dot" data-cat-accent="recruiting"></span>Tuyển dụng</a><a class="active" href="../categories/sales.html"><span class="cat-dot" data-cat-accent="sales"></span>Kinh doanh</a><a class="" href="../categories/legal.html"><span class="cat-dot" data-cat-accent="legal"></span>Pháp chế</a>
       </div>
     </div>
   </header>
@@ -38,14 +61,23 @@
           <div class="article-layout">
             <article>
               <header class="article-header">
-                <div class="article-date">24/09/2026 · Kinh doanh</div>
+                <div class="article-date">
+                  <span class="badge"><span class="cat-dot" data-cat-accent="sales"></span>Kinh doanh</span>
+                  <span>24/09/2026</span>
+                  <span>·</span>
+                  <span class="reading-time">~10 phút đọc</span>
+                </div>
                 <h1>Grok Bot cho SDR</h1>
                 <p class="article-subtitle">Cách tôi vận hành quy trình outbound cho SDR bằng Cursor và Grok Bot: gói tài liệu nghiên cứu, sàng lọc CLEAR so với FLAG, và các bot chuẩn bị sẵn công việc để tôi trực tiếp gửi.</p>
                 <div class="article-author-bar">
                   <div class="author-pill"><span>Tác giả: <strong>Stefan Markarian</strong></span></div>
-                  <a class="btn" href="https://x.ai/bot/guides/grok-bot-for-sdrs" target="_blank" rel="noopener noreferrer">Bài gốc tiếng Anh &nearr;</a>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <a class="btn btn-sm" href="../credits.html">Bản dịch: Lê Ẩn</a>
+                    <a class="btn btn-sm" href="https://x.ai/bot/guides/grok-bot-for-sdrs" target="_blank" rel="noopener noreferrer">Bài gốc tiếng Anh &nearr;</a>
+                  </div>
                 </div>
               </header>
+              <details class="mobile-toc"><summary>Mục lục bài viết (4 mục)</summary><ul class="toc-list"><li><a class="" href="#quy-tr-nh-sdr-n-m-b-c-1">Quy trình SDR năm bước</a></li><li><a class="" href="#m-i-bot-m-t-nhi-m-v-chuy-n-bi-t-2">Mỗi bot một nhiệm vụ chuyên biệt</a></li><li><a class="" href="#m-t-bu-i-s-ng-c-ng-grok-bot-3">Một buổi sáng cùng Grok Bot</a></li><li><a class="" href="#nh-ng-quy-t-c-gi-p-i-ng-v-n-h-nh-l-nh-m-nh-4">Những quy tắc giúp đội ngũ vận hành lành mạnh</a></li></ul></details>
               <div class="prose">
                 <figure><img src="../assets/images/grok-bot-for-sdrs__01_grok_bot_for_sdrs-a063c33e.png" alt="Grok Bot cho SDR" loading="lazy"/></figure><p>Tôi là SDR tại SpaceXSI. Trước đây, phần lớn thời gian trong ngày của tôi bị ngốn hết vào công việc outbound: nghiên cứu tài khoản, tìm đúng người liên hệ, viết thông điệp chạm đầu tiên, đưa mọi người vào đúng chuỗi tiếp cận, gửi lời mời kết nối LinkedIn và theo dõi những người đã đăng ký xem demo.</p><p>Không việc nào trong số đó quá khó nếu làm một lần. Cái khó là phải làm tất cả những việc đó, cho mọi tài khoản, vào mỗi buổi sáng, trước khi bất kỳ ai đặt được một cuộc gọi.</p><p>Giờ đây tôi vận hành toàn bộ quy trình đó kết hợp giữa Cursor và Grok Bot.</p><p>Cursor tạo gói tài liệu nghiên cứu và viết nội dung cho điểm chạm đầu tiên. Grok Bot đưa phần việc đó sang Nooks và LinkedIn, kiểm tra những gì đang diễn ra trên các công cụ bán hàng của tôi và vẫn tiếp tục làm việc ngay cả khi tôi đã gập laptop.</p><p>Quy trình làm việc cũ của tôi trải dài trên sáu thẻ trình duyệt.</p><p>Hex cho tôi thấy mức độ sử dụng sản phẩm. Salesforce và Gong lưu giữ lịch sử tài khoản. Amplemarket hỗ trợ gửi email. Nooks xử lý các chuỗi tiếp cận. LinkedIn dùng để gửi lời mời kết nối.</p><p>Đến lúc tôi nghiên cứu xong thì nửa buổi sáng đã trôi qua. Mà tôi vẫn còn phải viết nội dung, tạo bản ghi và chuẩn bị sẵn mọi thứ.</p><p>Giờ đây, tôi bắt đầu ngày mới với danh sách công việc đã sẵn sàng để rà soát.</p><h2 id="quy-tr-nh-sdr-n-m-b-c-1">Quy trình SDR năm bước</h2><p><strong>Nghiên cứu:</strong> Các tác tử đám mây của Cursor sử dụng Hex, Salesforce và Gong để dựng nên câu chuyện của tài khoản. Nội dung này bao gồm mức độ sử dụng sản phẩm, các cơ hội từng thua (closed-lost) và những cuộc trao đổi trước đây.</p><p><strong>Tìm kiếm khách hàng tiềm năng:</strong> Chúng tôi tìm những người có vai trò khớp với câu chuyện đó. Các liên hệ ấm và người từng tương tác lại được ưu tiên trước. Chúng tôi chỉ tiếp cận lạnh tới cấp giám đốc (director) khi trách nhiệm công việc thực tế của họ phù hợp.</p><p><strong>Soạn nháp:</strong> Cursor dùng bộ kỹ năng viết và nghiên cứu để soạn nháp các điểm chạm đầu tiên theo đúng giọng văn của tôi. Email luôn bắt đầu từ một tín hiệu thực tế của tài khoản, chứ không phải một mẫu email chung chung.</p><p><strong>Tiếp nhận &amp; sàng lọc:</strong> Khách hàng tiềm năng có thể đến từ danh sách tạo pipeline, gói tin buổi sáng của Cursor hoặc hộp thư đến ChatGTM. Grok Bot kiểm tra xem từng người có đang hoạt động trên Nooks, đang tạm dừng trong Amplemarket hay đã gắn với một cơ hội Giai đoạn 0 (Stage 0) hay chưa. Các liên hệ CLEAR có thể được đưa vào chuỗi ở trạng thái chưa gửi. Các trường hợp FLAG sẽ chờ tôi quyết định.</p><p><strong>Hoàn tất:</strong> Tôi chọn KEEP và bấm gửi từ Nooks. Các lời mời kết nối LinkedIn không kèm ghi chú được gửi riêng. Không có gì tự động gửi đi cả.</p><p>Cursor tạo ra phần nghiên cứu và nội dung. Grok Bot đảm nhiệm toàn bộ công việc vận hành phía sau.</p><h2 id="m-i-bot-m-t-nhi-m-v-chuy-n-bi-t-2">Mỗi bot một nhiệm vụ chuyên biệt</h2><p>Tôi không dùng một bot đa năng cho mọi việc. Mỗi bot chỉ làm một việc riêng.</p><p><strong>Josh Allen, bot Chánh văn phòng của tôi,</strong> phụ trách quy trình buổi sáng. Cậu ấy chuẩn bị danh sách tạo pipeline tiếp theo, bày sẵn các email hoàn chỉnh trước mặt tôi, theo dõi các yêu cầu demo chưa được phản hồi và sửa lại những liên hệ bị gán nhầm chuỗi. Bản cập nhật buổi sáng của Josh cho tôi biết điều gì đã thay đổi và việc gì cần tôi chú ý.</p><p><a href="https://x.ai/bot/yS_Mk0VEPhYnttv3GDr4C" target="_blank" rel="noopener noreferrer">Thêm Josh Allen vào Grok Bot</a></p><p><strong>Contact Man</strong> phụ trách bảng tính khách hàng tiềm năng. Bot duy trì danh sách giữ lại (keeper list), ghi nhận mọi người đã được đưa vào chuỗi và theo dõi những dòng nào đã chuẩn bị xong. Khi Josh đưa ai đó vào chuỗi, Contact Man cập nhật ngay bảng tính để chúng tôi không tiếp cận trùng cùng một người hai lần.</p><p><a href="https://x.ai/bot/hjt7WTPjZaCosdXc-LhFK" target="_blank" rel="noopener noreferrer">Thêm Contact Man vào Grok Bot</a></p><p><strong>John Ford</strong> phụ trách gửi lời mời kết nối LinkedIn. Bot gửi lời mời không kèm ghi chú và luôn kiểm tra trước cả giới hạn hằng ngày lẫn số lời mời đang chờ chấp nhận.</p><p><a href="https://x.ai/bot/LNvB2DKKvUOUadNF0r26x" target="_blank" rel="noopener noreferrer">Thêm John Ford vào Grok Bot</a></p><p><strong>SFDC Create</strong> và <strong>Sequencer</strong> xử lý việc tạo liên hệ và đổi chuỗi tiếp cận khi luồng thao tác CRM thông thường gặp rắc rối.</p><p>Thêm <a href="https://x.ai/bot/DWIjg4DKKSIKZy1sgRihx" target="_blank" rel="noopener noreferrer">SFDC Create</a> và <a href="https://x.ai/bot/9uJ3Xb3ynLTgyP0klkNZQ" target="_blank" rel="noopener noreferrer">Sequencer</a> vào Grok Bot.</p><p>Các bot phối hợp với nhau mà không cần đẩy từng bước qua tôi. Josh có thể nhờ Contact Man cập nhật bảng tính và nhờ John Ford xử lý LinkedIn ngay trong cùng một lô công việc. Tôi chỉ nhìn thấy kết quả cuối cùng và những gì cần đưa ra quyết định.</p><h2 id="m-t-bu-i-s-ng-c-ng-grok-bot-3">Một buổi sáng cùng Grok Bot</h2><p>Đây là một ví dụ gần đây về routine (tác vụ định kỳ) buổi sáng của tôi ở vai trò SDR cùng Grok Bot.</p><p>Cursor hoàn tất gói tài liệu nghiên cứu và một loạt bản nháp trước khi tôi bắt đầu ngày làm việc. Sau đó, Josh kiểm tra từng liên hệ đối chiếu với Nooks, Amplemarket và Salesforce.</p><p>Mỗi liên hệ được xếp vào một trong hai nhóm:</p><p><strong>CLEAR:</strong> An toàn để soạn nháp và đưa vào chuỗi mà chưa gửi.</p><p><strong>FLAG:</strong> Có điểm chưa rõ ràng và tôi cần quyết định hướng xử lý.</p><p>Với mỗi liên hệ CLEAR, Josh lấy bản nháp từ Cursor, kiểm tra đối chiếu với các quy tắc viết và đưa vào chuỗi ở trạng thái chưa gửi. Sáu người đã ở trạng thái đang hoạt động ở hệ thống khác, nên các bot giữ nguyên không đụng tới. Ba mươi bốn người rơi vào các trường hợp ngoại lệ và được chuyển sang danh sách rà soát FLAG của tôi. Một trường hợp hoàn toàn sạch sẽ, nên tôi xem lại và bấm gửi luôn. John Ford xử lý phần lời mời kết nối LinkedIn không kèm ghi chú.</p><p>Chính quy trình này cũng quyết định đối tượng chúng tôi tiếp cận. Bot so sánh số lượng ghế sản phẩm (product seats) với quy mô đội ngũ kỹ thuật phần mềm của khách hàng. Khi độ phủ sản phẩm đủ mạnh, chúng tôi nhắm tới cấp giám đốc trở lên trong Danh sách Vàng (Golden List). Nếu chưa, chúng tôi tiếp cận từ cấp quản lý trở lên.</p><p>Liên hệ CLEAR tiếp tục đi tiếp. Liên hệ FLAG dừng lại chờ duyệt.</p><p>Tôi chỉ dành thời gian cho các trường hợp ngoại lệ, chẳng hạn một liên hệ đang tạm dừng trong Amplemarket, một cơ hội giai đoạn đầu trong Salesforce, hoặc hai email gần như giống hệt nhau. Tôi không mất thời gian sao chép dữ liệu sạch qua lại giữa các công cụ.</p><p>Các bot cũng dọn dẹp phần việc tồn đọng mà bình thường tôi hay trì hoãn. Có thời điểm 24 liên hệ bị xếp email vào nhầm chuỗi. Josh hoàn tất các bước hiện tại trong chuỗi, chuyển các chức danh kỹ thuật sang thiết lập chỉ gửi email hoặc chỉ gọi điện tương ứng, và lên lịch các cuộc gọi đầu tiên vào chiều hôm sau.</p><p>Tôi vẫn nắm quyền với các bản nháp và phê duyệt cuối cùng. Nhưng toàn bộ 24 liên hệ đã được dọn sạch chỉ trong một lượt, và các công việc theo dõi sau đó không bị bỏ sót.</p><h2 id="nh-ng-quy-t-c-gi-p-i-ng-v-n-h-nh-l-nh-m-nh-4">Những quy tắc giúp đội ngũ vận hành lành mạnh</h2><p><strong>Không bao giờ tự động gửi.</strong> Các bot có thể nghiên cứu, soạn nháp, tạo bản ghi và chuẩn bị sẵn công việc. Tôi là người rà soát và bấm gửi.</p><p><strong>Lịch sử tương tác ấm giá trị hơn mẫu gửi lạnh.</strong> Nếu Gong ghi nhận một cuộc trò chuyện thực tế trước đó, email phải bắt đầu từ chính mạch chuyện ấy.</p><p><strong>Độ phủ sản phẩm quan trọng hơn chức danh.</strong> Mức độ sử dụng trên Hex quyết định khi nào một tài khoản đủ điều kiện để tiếp cận cấp giám đốc. Chỉ riêng chức danh cao cấp thôi là chưa đủ.</p><p><strong>Lời mời LinkedIn luôn để trống ghi chú.</strong> Nếu bot không thể xác minh URL hồ sơ chính xác, bot sẽ gắn cờ liên hệ thay vì đoán mò.</p><p><strong>Phản hồi lặp lại trở thành quy tắc.</strong> Văn phong viết, quy trình nghiên cứu, logic chia chuỗi và định dạng email của tôi đều nằm trong các kỹ năng tái sử dụng được giữa Cursor và Grok Bot. Nếu cùng một vấn đề xảy ra hai lần, tôi cập nhật lại chỉ dẫn ngay.</p><p>Công việc SDR là một danh sách dài các đầu việc nhỏ cần phải hoàn thành trọn vẹn trước khi bạn tạo ra được tác động thực sự.</p><p>Nghiên cứu tài khoản. Lập danh sách khách hàng tiềm năng. Soạn điểm chạm đầu tiên. Tạo liên hệ trên hệ thống. Đưa vào chuỗi. Gửi lời mời LinkedIn. Theo dõi yêu cầu xem demo.</p><p>Từng việc nghe có vẻ đơn giản cho đến khi bạn phải làm hết tất cả cho 20 tài khoản trước giờ ăn trưa.</p><p>Cursor đảm nhận phần nghiên cứu và viết lách. Grok Bot kiểm tra các hệ thống, tạo bản ghi, đưa liên hệ vào chuỗi, cập nhật bảng tính và xử lý các thao tác trình duyệt kết nối giữa các bước đó.</p><p>Không công cụ nào thay thế những quyết định quan trọng. Tôi vẫn tự quyết định có giữ lại một khách hàng tiềm năng bị gắn cờ hay không, cách kết nối lại khi đã có lịch sử trao đổi thực tế trên Gong, và liệu hai liên hệ gần giống nhau có thực sự bị trùng lặp hay không.</p><p>Tôi vẫn là người trực tiếp bán hàng. Cursor và các Grok Bot của tôi gánh phần chuẩn bị để tôi dành nhiều thời gian hơn cho nơi tạo ra giá trị lớn nhất.</p><p>Nếu bạn là một SDR, hãy kết nối các công cụ bạn đang sử dụng, đưa phần nghiên cứu và soạn nháp vào Cursor, giao quyền điều phối quy trình buổi sáng cho một bot và giữ bước bấm gửi cuối cùng cho chính mình.</p><p>Hãy để hệ thống chạy qua đêm. Bắt đầu buổi sáng bằng một danh sách chờ duyệt thay vì một khung chat trống rỗng.</p><p>Để bắt đầu, hãy thêm <a href="https://x.ai/bot/marketplace/bots/account-research" target="_blank" rel="noopener noreferrer">GTM Account Researcher vào Grok Bot</a>.</p>
               </div>
@@ -72,12 +104,33 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>Bản chuyển ngữ tiếng Việt toàn phần (19 hướng dẫn, 66 hình ảnh Việt hóa, 5 video minh họa) từ <a href="https://x.ai/bot/guides" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">x.ai/bot/guides</a>.</div>
-      <div>Lưu trữ tại <a href="https://github.com/anlvdt/grok-bot-guides-vi" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">anlvdt/grok-bot-guides-vi</a></div>
+      <div>Bản chuyển ngữ tiếng Việt toàn phần từ <a href="https://x.ai/bot/guides" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">x.ai/bot/guides</a> · Thực hiện bởi <strong>Lê Ẩn</strong> (5 Phút Công Nghệ &amp; AI).</div>
+      <div class="footer-links">
+        <a href="../credits.html">Ghi công &amp; Kênh chính thức</a>
+        <a href="../videos.html">Series Video</a>
+        <a href="https://github.com/anlvdt/grok-bot-guides-vi" target="_blank" rel="noopener noreferrer">anlvdt/grok-bot-guides-vi</a>
+      </div>
     </div>
   </footer>
 
-  <div id="lightbox" class="lightbox" aria-hidden="true"><img alt=""/></div>
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Cuộn lên đầu trang"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+
+  <div id="cmd-palette" class="cmd-palette" aria-hidden="true" role="dialog" aria-label="Tìm kiếm nhanh">
+    <div class="cmd-dialog">
+      <div class="cmd-input-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="cmd-input" type="search" placeholder="Tìm nhanh 19 bài hướng dẫn, 9 chuyên mục, 11 video hoặc ghi công..." autocomplete="off"/>
+        <span class="kbd">ESC</span>
+      </div>
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="Đóng ảnh">&times;</button>
+    <img alt=""/>
+    <div class="lightbox-caption"></div>
+  </div>
   <script src="../assets/js/main.js"></script>
 </body>
 </html>

@@ -6,6 +6,7 @@
 - **Ngày đăng:** 20/10/2026
 - **Tác giả:** Alex Lindahl
 - **Nguồn gốc:** https://x.ai/bot/guides/grok-bot-for-clay
+- **Bản chuyển ngữ tiếng Việt:** [Lê Ẩn](../CREDITS.md)
 
 ---
 

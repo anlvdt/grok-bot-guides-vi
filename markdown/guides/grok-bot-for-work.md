@@ -6,6 +6,7 @@
 - **Ngày đăng:** 24/09/2026
 - **Tác giả:** Josh Kim
 - **Nguồn gốc:** https://x.ai/bot/guides/grok-bot-for-work
+- **Bản chuyển ngữ tiếng Việt:** [Lê Ẩn](../CREDITS.md)
 
 ---
 

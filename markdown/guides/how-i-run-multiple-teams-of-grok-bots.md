@@ -6,6 +6,7 @@
 - **Ngày đăng:** 27/08/2026
 - **Tác giả:** Eric Zakariasson
 - **Nguồn gốc:** https://x.ai/bot/guides/how-i-run-multiple-teams-of-grok-bots
+- **Bản chuyển ngữ tiếng Việt:** [Lê Ẩn](../CREDITS.md)
 
 ---
 

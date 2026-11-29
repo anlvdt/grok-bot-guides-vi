@@ -6,6 +6,7 @@
 - **Ngày đăng:** 16/08/2026
 - **Tác giả:** Krista Letz
 - **Nguồn gốc:** https://x.ai/bot/guides/grok-bot-for-gtm
+- **Bản chuyển ngữ tiếng Việt:** [Lê Ẩn](../CREDITS.md)
 
 ---
 

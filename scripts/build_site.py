@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Build static Vietnamese website in docs/, Markdown bundle in markdown/, and root README.md."""
+"""Build static Vietnamese website in docs/, Markdown bundle in markdown/, search index, credits, and README.md."""
 
 from __future__ import annotations
 
 import html as html_lib
 import json
+import math
 import re
 from pathlib import Path
 from typing import Any
@@ -31,13 +32,43 @@ CAT_ORDER = [
     "legal",
 ]
 
+SVG_ICONS = {
+    "search": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+    "chevron": '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+    "menu": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>',
+    "up": '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>',
+    "youtube": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3v6Z"/></svg>',
+    "tiktok": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>',
+    "facebook": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>',
+    "github": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>',
+}
+
 
 def load_guides() -> dict[str, dict[str, Any]]:
+    """Load all translated Vietnamese guide JSON files indexed by slug."""
     guides = {}
     for p in sorted((CONTENT_VI / "guides").glob("*.json")):
         d = json.loads(p.read_text(encoding="utf-8"))
         guides[d["slug"]] = d
     return guides
+
+
+def estimate_reading_minutes(guide: dict[str, Any]) -> int:
+    """Estimate reading time in minutes at ~200 Vietnamese words per minute."""
+    words = len((guide.get("title") or "").split()) + len((guide.get("subtitle") or "").split())
+    for b in guide.get("blocks", []):
+        t = b.get("type")
+        if t in ("heading", "paragraph", "blockquote"):
+            words += len((b.get("text") or "").split())
+        elif t == "list":
+            for it in b.get("items", []):
+                words += len((it.get("text") or "").split())
+        elif t == "bot_grid":
+            for card in b.get("cards", []):
+                words += len((card.get("title") or "").split())
+                for p in card.get("paragraphs", []):
+                    words += len((p.get("text") or "").split())
+    return max(2, math.ceil(words / 200))
 
 
 def rewrite_links_html(raw_html: str, prefix: str, valid_slugs: set[str]) -> str:
@@ -63,7 +94,9 @@ def rewrite_links_html(raw_html: str, prefix: str, valid_slugs: set[str]) -> str
 
 
 def html_inline_to_md(raw_html: str, valid_slugs: set[str]) -> str:
+    """Convert inline HTML fragments inside guide blocks into clean Markdown."""
     s = raw_html
+
     def link_repl(m: re.Match[str]) -> str:
         href, text = m.group(1), m.group(2)
         text = re.sub(r"<[^>]+>", "", text)
@@ -90,19 +123,40 @@ def slugify_heading(text: str, idx: int) -> str:
     return f"{base or 'sec'}-{idx}"
 
 
-def render_shell(title: str, description: str, prefix: str, active_nav: str, body_html: str) -> str:
+def render_shell(
+    title: str,
+    description: str,
+    prefix: str,
+    active_nav: str,
+    body_html: str,
+    *,
+    is_article: bool = False,
+) -> str:
+    """Wrap page content in the shared responsive navigation, search palette, CTA, and footer."""
     cats = SITE_META["categories"]
-    nav_items = [
-        f'<a class="nav-link {"active" if active_nav == "index" else ""}" href="{prefix}index.html">Trang chủ</a>'
-    ]
+    cat_counts = {x["slug"]: len(x["guides"]) for x in SITE_DATA["categories"]}
+
+    dropdown_items = []
+    drawer_cats = []
     for c in CAT_ORDER:
         cm = cats[c]
         cls = "active" if active_nav == c else ""
-        nav_items.append(f'<a class="nav-link {cls}" href="{prefix}categories/{c}.html">{html_lib.escape(cm["name_vi"])}</a>')
-    nav_items.append(f'<a class="nav-link {"active" if active_nav == "videos" else ""}" href="{prefix}videos.html">Series Video</a>')
+        cnt = cat_counts.get(c, 0)
+        dropdown_items.append(
+            f'<a class="dropdown-item {cls}" href="{prefix}categories/{c}.html">'
+            f'<span class="dropdown-item-label"><span class="cat-dot" data-cat-accent="{c}"></span>{html_lib.escape(cm["name_vi"])}</span>'
+            f'<span class="badge">{cnt}</span></a>'
+        )
+        drawer_cats.append(
+            f'<a class="{cls}" href="{prefix}categories/{c}.html">'
+            f'<span class="cat-dot" data-cat-accent="{c}"></span>{html_lib.escape(cm["name_vi"])}</a>'
+        )
+
+    cat_active = "active" if active_nav in CAT_ORDER else ""
+    progress_el = '<div id="reading-progress" class="reading-progress" aria-hidden="true"></div>' if is_article else ""
 
     return f"""<!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<html lang="vi" data-theme="dark" data-root-prefix="{prefix}">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -114,18 +168,41 @@ def render_shell(title: str, description: str, prefix: str, active_nav: str, bod
   <link rel="stylesheet" href="{prefix}assets/css/style.css"/>
 </head>
 <body>
+  {progress_el}
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="{prefix}index.html">
         <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
         <span>Hướng dẫn Grok Bot</span>
       </a>
-      <nav class="nav-links" aria-label="Chuyên mục">
-        {"".join(nav_items)}
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a class="nav-link {"active" if active_nav == "index" else ""}" href="{prefix}index.html">Trang chủ</a>
+        <div class="nav-dropdown" data-cat-dropdown>
+          <button class="nav-link {cat_active}" type="button" data-cat-trigger aria-expanded="false">Chuyên mục {SVG_ICONS["chevron"]}</button>
+          <div class="nav-dropdown-menu" role="menu">{"".join(dropdown_items)}</div>
+        </div>
+        <a class="nav-link {"active" if active_nav == "videos" else ""}" href="{prefix}videos.html">Series Video</a>
+        <a class="nav-link {"active" if active_nav == "credits" else ""}" href="{prefix}credits.html">Ghi công</a>
       </nav>
       <div class="header-actions">
-        <button class="icon-btn" type="button" data-theme-toggle>☀ Sáng</button>
-        <a class="icon-btn" href="{GITHUB_REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button class="icon-btn" type="button" data-open-search aria-label="Tìm kiếm nhanh">
+          {SVG_ICONS["search"]}<span class="search-trigger-label">Tìm</span><span class="kbd">⌘K</span>
+        </button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Chuyển giao diện Sáng/Tối"></button>
+        <a class="icon-btn" href="{GITHUB_REPO_URL}" target="_blank" rel="noopener noreferrer" aria-label="Kho GitHub">
+          {SVG_ICONS["github"]}<span class="github-label">GitHub</span>
+        </a>
+        <button class="icon-btn mobile-menu-btn" type="button" data-mobile-toggle aria-expanded="false" aria-label="Mở menu điều hướng">
+          {SVG_ICONS["menu"]}
+        </button>
+      </div>
+    </div>
+    <div class="mobile-drawer" data-mobile-drawer>
+      <div class="mobile-drawer-links">
+        <a class="{"active" if active_nav == "index" else ""}" href="{prefix}index.html">Trang chủ</a>
+        <a class="{"active" if active_nav == "videos" else ""}" href="{prefix}videos.html">Series Video</a>
+        <a class="{"active" if active_nav == "credits" else ""}" href="{prefix}credits.html">Ghi công · Lê Ẩn</a>
+        {"".join(drawer_cats)}
       </div>
     </div>
   </header>
@@ -145,113 +222,216 @@ def render_shell(title: str, description: str, prefix: str, active_nav: str, bod
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>Bản chuyển ngữ tiếng Việt toàn phần (19 hướng dẫn, 66 hình ảnh Việt hóa, 5 video minh họa) từ <a href="https://x.ai/bot/guides" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">x.ai/bot/guides</a>.</div>
-      <div>Lưu trữ tại <a href="{GITHUB_REPO_URL}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">anlvdt/grok-bot-guides-vi</a></div>
+      <div>Bản chuyển ngữ tiếng Việt toàn phần từ <a href="https://x.ai/bot/guides" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">x.ai/bot/guides</a> · Thực hiện bởi <strong>Lê Ẩn</strong> (5 Phút Công Nghệ &amp; AI).</div>
+      <div class="footer-links">
+        <a href="{prefix}credits.html">Ghi công &amp; Kênh chính thức</a>
+        <a href="{prefix}videos.html">Series Video</a>
+        <a href="{GITHUB_REPO_URL}" target="_blank" rel="noopener noreferrer">anlvdt/grok-bot-guides-vi</a>
+      </div>
     </div>
   </footer>
 
-  <div id="lightbox" class="lightbox" aria-hidden="true"><img alt=""/></div>
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Cuộn lên đầu trang">{SVG_ICONS["up"]}</button>
+
+  <div id="cmd-palette" class="cmd-palette" aria-hidden="true" role="dialog" aria-label="Tìm kiếm nhanh">
+    <div class="cmd-dialog">
+      <div class="cmd-input-row">
+        {SVG_ICONS["search"]}
+        <input id="cmd-input" type="search" placeholder="Tìm nhanh 19 bài hướng dẫn, 9 chuyên mục, 11 video hoặc ghi công..." autocomplete="off"/>
+        <span class="kbd">ESC</span>
+      </div>
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="Đóng ảnh">&times;</button>
+    <img alt=""/>
+    <div class="lightbox-caption"></div>
+  </div>
   <script src="{prefix}assets/js/main.js"></script>
 </body>
 </html>"""
 
 
+def render_video_card(v: dict[str, Any], cat_slug: str, cat_name_vi: str, prefix: str, *, include_category_link: bool) -> str:
+    """Render a consistent episode card for both category pages and videos.html."""
+    spk = v.get("speaker") or "xAI / Grok Bot Team"
+    st = v.get("dub_status", "queued")
+    sched = v.get("scheduled_display", "")
+    yt = v.get("youtube_url")
+    if st == "scheduled" and yt:
+        status_cls = "scheduled"
+        status_label = f"Đã lên lịch YouTube · {sched}" if sched else "Đã lên lịch YouTube"
+        watch_btn = f'<a class="btn btn-primary btn-sm" href="{html_lib.escape(yt)}" target="_blank" rel="noopener noreferrer">Xem / Đặt nhắc YouTube &nearr;</a>'
+    elif st == "in_progress":
+        status_cls = "progress"
+        status_label = f"Đang sản xuất · Dự kiến {sched}" if sched else "Đang sản xuất lồng tiếng Việt"
+        watch_btn = ""
+    else:
+        status_cls = ""
+        status_label = f"Đã xếp hàng · Dự kiến {sched}" if sched else "Đã xếp hàng sản xuất"
+        watch_btn = ""
+
+    cat_btn = f'<a class="btn btn-sm" href="{prefix}categories/{cat_slug}.html">Xem chuyên mục</a>' if include_category_link else f'<a class="btn btn-sm" href="{prefix}videos.html#{v["ep"].lower()}">Lịch Series Video</a>'
+    return f"""
+    <div class="vs-card" id="{v['ep'].lower()}">
+      <div class="vs-head">
+        <span class="vs-ep"><span class="cat-dot" data-cat-accent="{cat_slug}"></span>{v['ep']} · {html_lib.escape(cat_name_vi)}</span>
+        <span class="badge">{v['duration']}</span>
+      </div>
+      <h3>{html_lib.escape(v['title_vi'])}</h3>
+      <div class="vs-meta">Diễn giả: <strong>{html_lib.escape(spk)}</strong></div>
+      <div class="status-pill {status_cls}">{html_lib.escape(status_label)}</div>
+      <div class="vs-actions">
+        {watch_btn}
+        {cat_btn}
+        <a class="btn btn-sm" href="{v['src']}" target="_blank" rel="noopener noreferrer">Video gốc (.webm)</a>
+      </div>
+    </div>"""
+
+
 def build_index(guides: dict[str, dict[str, Any]]) -> None:
     cats = SITE_META["categories"]
-    cat_counts = {c: 0 for c in CAT_ORDER}
-    for g in guides.values():
-        cs = g.get("category_slug", "")
-        if cs in cat_counts:
-            cat_counts[cs] += 1
+    cat_counts = {x["slug"]: len(x["guides"]) for x in SITE_DATA["categories"]}
 
-    # Featured 5
+    # Featured 5 (first spans 2 columns as horizontal bento hero)
     featured_cards = []
-    for slug in SITE_META["featured_slugs"]:
+    for idx, slug in enumerate(SITE_META["featured_slugs"]):
         g = guides[slug]
         first_img = next((b["localized_filename"] for b in g["blocks"] if b["type"] == "image"), "")
         thumb_html = f'<img class="guide-thumb" src="./assets/images/{first_img}" alt="{html_lib.escape(g["title"])}" loading="lazy"/>' if first_img else ""
+        mins = estimate_reading_minutes(g)
+        hero_cls = " featured-hero" if idx == 0 else ""
         featured_cards.append(f"""
-        <a class="guide-card" href="./guides/{slug}.html">
+        <a class="guide-card{hero_cls}" href="./guides/{slug}.html">
           {thumb_html}
           <div class="guide-card-body">
             <div class="guide-meta-row">
-              <span class="badge">{html_lib.escape(g["category_name_vi"])}</span>
+              <span class="badge"><span class="cat-dot" data-cat-accent="{g['category_slug']}"></span>{html_lib.escape(g["category_name_vi"])}</span>
               <span>{html_lib.escape(g.get("date_display", ""))}</span>
             </div>
             <h3>{html_lib.escape(g["title"])}</h3>
             <p>{html_lib.escape(g["subtitle"])}</p>
+            <div class="guide-card-foot">
+              <span>{html_lib.escape(g.get("author_name") or "xAI Team")}</span>
+              <span class="reading-time">~{mins} phút đọc</span>
+            </div>
           </div>
         </a>""")
 
-    # Categories grid
+    # Categories grid (perfect 3x3)
     cat_cards = []
     for c in CAT_ORDER:
         cm = cats[c]
         cat_cards.append(f"""
         <a class="cat-card" href="./categories/{c}.html">
           <div class="cat-card-top">
-            <h3>{html_lib.escape(cm["name_vi"])}</h3>
-            <span class="badge">{len(next(x["guides"] for x in SITE_DATA["categories"] if x["slug"] == c))} bài</span>
+            <div class="cat-title-wrap"><span class="cat-dot" data-cat-accent="{c}"></span><h3>{html_lib.escape(cm["name_vi"])}</h3></div>
+            <span class="badge">{cat_counts.get(c, 0)} bài</span>
           </div>
           <p>{html_lib.escape(cm["description_vi"])}</p>
         </a>""")
 
-    # All 19 guides (order from site_data["articles"])
+    # All 19 guides
     filter_pills = ['<button class="filter-pill active" type="button" data-filter="all">Tất cả (19)</button>']
     for c in CAT_ORDER:
-        filter_pills.append(f'<button class="filter-pill" type="button" data-filter="{c}">{html_lib.escape(cats[c]["name_vi"])}</button>')
+        filter_pills.append(
+            f'<button class="filter-pill" type="button" data-filter="{c}">'
+            f'<span class="cat-dot" data-cat-accent="{c}"></span>{html_lib.escape(cats[c]["name_vi"])}</button>'
+        )
 
     all_cards = []
     for meta in SITE_DATA["articles"]:
         slug = meta["slug"]
         g = guides[slug]
+        mins = estimate_reading_minutes(g)
         search_blob = f"{g['title']} {g['subtitle']} {g['category_name_vi']} {g.get('author_name', '')}"
         all_cards.append(f"""
         <a class="guide-card" href="./guides/{slug}.html" data-guide-card data-cat="{g['category_slug']}" data-search="{html_lib.escape(search_blob)}">
           <div class="guide-card-body">
             <div class="guide-meta-row">
-              <span class="badge">{html_lib.escape(g["category_name_vi"])}</span>
-              <span>{html_lib.escape(g.get("author_name", ""))}</span>
+              <span class="badge"><span class="cat-dot" data-cat-accent="{g['category_slug']}"></span>{html_lib.escape(g["category_name_vi"])}</span>
+              <span class="reading-time">~{mins} phút đọc</span>
             </div>
             <h3>{html_lib.escape(g["title"])}</h3>
             <p>{html_lib.escape(g["subtitle"])}</p>
+            <div class="guide-card-foot">
+              <span>{html_lib.escape(g.get("author_name") or "xAI Team")}</span>
+              <span>{html_lib.escape(g.get("date_display", ""))}</span>
+            </div>
           </div>
         </a>""")
 
+    cred = SITE_META["credits"]
     body = f"""
     <main class="container">
       <section class="hero">
-        <div class="hero-kicker">Chuyển ngữ tiếng Việt 100% từ x.ai/bot/guides · 19 bài · 66 ảnh Việt hóa</div>
+        <div class="hero-kicker"><span class="hero-kicker-dot" aria-hidden="true"></span>Chuyển ngữ tiếng Việt 100% từ x.ai/bot/guides · Đã kiểm định toàn bộ liên kết</div>
         <h1>{html_lib.escape(SITE_META["site"]["title"])}</h1>
         <p class="lead">{html_lib.escape(SITE_META["site"]["hero_description"])}</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#all-guides">Xem toàn bộ 19 hướng dẫn</a>
-          <a class="btn" href="./videos.html">Series 11 Video Lồng Tiếng Việt</a>
+          <a class="btn" href="./videos.html">Series 11 Video Lồng Tiếng</a>
+          <a class="btn" href="./credits.html">Ghi công · {html_lib.escape(cred["author_name"])}</a>
+        </div>
+        <div class="stats-strip">
+          <div class="stat-cell"><div class="stat-val">19</div><div class="stat-lbl">Bài hướng dẫn đầy đủ</div></div>
+          <div class="stat-cell"><div class="stat-val">9</div><div class="stat-lbl">Chuyên mục vai trò</div></div>
+          <div class="stat-cell"><div class="stat-val">66</div><div class="stat-lbl">Hình ảnh đã Việt hóa</div></div>
+          <div class="stat-cell"><div class="stat-val">11</div><div class="stat-lbl">Tập video lồng tiếng Việt</div></div>
         </div>
       </section>
 
       <section class="section">
-        <div class="section-head"><h2>{html_lib.escape(SITE_META["site"]["categories_heading"])}</h2></div>
+        <div class="section-head">
+          <h2>{html_lib.escape(SITE_META["site"]["categories_heading"])}</h2>
+          <span class="section-sub">Bấm vào chuyên mục để xem bài viết, video &amp; bot gợi ý</span>
+        </div>
         <div class="cat-grid">{"".join(cat_cards)}</div>
       </section>
 
       <section class="section">
-        <div class="section-head"><h2>{html_lib.escape(SITE_META["site"]["featured_heading"])}</h2></div>
+        <div class="section-head">
+          <h2>{html_lib.escape(SITE_META["site"]["featured_heading"])}</h2>
+          <span class="section-sub">5 bài tiêu biểu minh họa cách đội ngũ xAI làm việc cùng bot</span>
+        </div>
         <div class="featured-grid">{"".join(featured_cards)}</div>
       </section>
 
       <section class="section" id="all-guides">
         <div class="section-head">
           <h2>{html_lib.escape(SITE_META["site"]["all_guides_heading"])}</h2>
+          <span id="filter-status" class="filter-status">Hiển thị 19 / 19 hướng dẫn</span>
+        </div>
+        <div class="filter-controls">
           <div class="search-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            {SVG_ICONS["search"]}
             <input id="guide-search" type="search" placeholder="{html_lib.escape(SITE_META["site"]["search_placeholder"])}" aria-label="Tìm kiếm hướng dẫn"/>
           </div>
+          <button class="btn btn-sm" type="button" data-open-search>Tìm nhanh toàn trang (⌘K)</button>
         </div>
         <div class="filter-bar">
           <div class="pill-group">{"".join(filter_pills)}</div>
         </div>
         <div class="guides-grid">{"".join(all_cards)}</div>
+        <div id="filter-empty" class="empty-state">
+          <p>Không tìm thấy bài hướng dẫn nào khớp với bộ lọc hiện tại.</p>
+          <button id="filter-reset" class="btn btn-primary btn-sm" type="button">Xóa bộ lọc</button>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top:10px;">
+        <div class="attribution-strip">
+          <div class="attribution-left">
+            <div class="credits-monogram-sm">{html_lib.escape(cred["monogram"])}</div>
+            <div>
+              <strong>Dự án chuyển ngữ &amp; lồng tiếng bởi {html_lib.escape(cred["author_name"])} ({html_lib.escape(cred["author_handle"])})</strong>
+              <span>{html_lib.escape(cred["subtitle"])}</span>
+            </div>
+          </div>
+          <a class="btn" href="./credits.html">Xem trang Ghi công &amp; Kênh chính thức &rarr;</a>
+        </div>
       </section>
     </main>"""
 
@@ -269,6 +449,7 @@ def build_categories(guides: dict[str, dict[str, Any]]) -> None:
         guide_cards = []
         for g_slug in cat_raw["guides"]:
             g = guides[g_slug]
+            mins = estimate_reading_minutes(g)
             first_img = next((b["localized_filename"] for b in g["blocks"] if b["type"] == "image"), "")
             thumb_html = f'<img class="guide-thumb" src="../assets/images/{first_img}" alt="{html_lib.escape(g["title"])}" loading="lazy"/>' if first_img else ""
             guide_cards.append(f"""
@@ -276,32 +457,21 @@ def build_categories(guides: dict[str, dict[str, Any]]) -> None:
               {thumb_html}
               <div class="guide-card-body">
                 <div class="guide-meta-row">
-                  <span class="badge">{html_lib.escape(g["category_name_vi"])}</span>
+                  <span class="badge"><span class="cat-dot" data-cat-accent="{slug}"></span>{html_lib.escape(g["category_name_vi"])}</span>
                   <span>{html_lib.escape(g.get("date_display", ""))}</span>
                 </div>
                 <h3>{html_lib.escape(g["title"])}</h3>
                 <p>{html_lib.escape(g["subtitle"])}</p>
+                <div class="guide-card-foot">
+                  <span>{html_lib.escape(g.get("author_name") or "xAI Team")}</span>
+                  <span class="reading-time">~{mins} phút đọc</span>
+                </div>
               </div>
             </a>""")
 
         watch_html = ""
         if cm.get("watch_videos_vi"):
-            vcards = []
-            for v in cm["watch_videos_vi"]:
-                spk = f"Diễn giả: {html_lib.escape(v['speaker'])}" if v.get("speaker") else "xAI / Grok Bot Team"
-                vcards.append(f"""
-                <div class="vs-card">
-                  <div class="vs-head">
-                    <span class="vs-ep">{v['ep']}</span>
-                    <span class="badge">{v['duration']}</span>
-                  </div>
-                  <h3>{html_lib.escape(v['title_vi'])}</h3>
-                  <div class="vs-meta">{spk}</div>
-                  <div class="hero-actions" style="margin-top:8px;">
-                    <a class="btn" href="../videos.html#{v['ep'].lower()}">Xem thông tin Series</a>
-                    <a class="btn" href="{v['src']}" target="_blank" rel="noopener noreferrer">Video gốc (.webm)</a>
-                  </div>
-                </div>""")
+            vcards = [render_video_card(v, slug, cm["name_vi"], "../", include_category_link=False) for v in cm["watch_videos_vi"]]
             watch_html = f"""
             <section class="section">
               <div class="section-head"><h2>{html_lib.escape(SITE_META["site"]["watch_heading"])}</h2></div>
@@ -337,6 +507,7 @@ def build_categories(guides: dict[str, dict[str, Any]]) -> None:
             <a href="../index.html">Hướng dẫn</a><span>/</span><span>{html_lib.escape(cm["name_vi"])}</span>
           </nav>
           <section class="hero" style="padding-top:16px;">
+            <div class="hero-kicker"><span class="cat-dot" data-cat-accent="{slug}"></span>Chuyên mục · {len(cat_raw["guides"])} bài hướng dẫn</div>
             <h1>{html_lib.escape(cm["title_vi"])}</h1>
             <p class="lead">{html_lib.escape(cm["description_vi"])}</p>
           </section>
@@ -362,6 +533,7 @@ def build_articles(guides: dict[str, dict[str, Any]]) -> None:
         g = guides[slug]
         cat_slug = g["category_slug"]
         cat_name_vi = g["category_name_vi"]
+        mins = estimate_reading_minutes(g)
 
         toc_items = []
         blocks_html = []
@@ -463,10 +635,12 @@ def build_articles(guides: dict[str, dict[str, Any]]) -> None:
             ng = guides[next_slug]
             nav_cards.append(f'<a class="nav-card" href="./{next_slug}.html" style="text-align:right;"><small>Bài tiếp theo &rarr;</small><strong>{html_lib.escape(ng["title"])}</strong></a>')
 
+        toc_html_inner = f'<ul class="toc-list">{"".join(toc_items)}</ul>'
+        mobile_toc = f'<details class="mobile-toc"><summary>Mục lục bài viết ({len(toc_items)} mục)</summary>{toc_html_inner}</details>' if toc_items else ""
         toc_block = f"""
         <aside class="toc-aside" aria-label="Mục lục bài viết">
           <div class="toc-title">Mục lục</div>
-          <ul class="toc-list">{"".join(toc_items)}</ul>
+          {toc_html_inner}
         </aside>""" if toc_items else "<aside class='toc-aside'><div class='toc-title'>Thông tin</div><p style='font-size:13px;color:var(--text-muted);margin:0;'>Bản dịch đầy đủ từ tài liệu chính thức của xAI.</p></aside>"
 
         body = f"""
@@ -480,14 +654,23 @@ def build_articles(guides: dict[str, dict[str, Any]]) -> None:
           <div class="article-layout">
             <article>
               <header class="article-header">
-                <div class="article-date">{html_lib.escape(g.get("date_display", ""))} · {html_lib.escape(cat_name_vi)}</div>
+                <div class="article-date">
+                  <span class="badge"><span class="cat-dot" data-cat-accent="{cat_slug}"></span>{html_lib.escape(cat_name_vi)}</span>
+                  <span>{html_lib.escape(g.get("date_display", ""))}</span>
+                  <span>·</span>
+                  <span class="reading-time">~{mins} phút đọc</span>
+                </div>
                 <h1>{html_lib.escape(g["title"])}</h1>
                 <p class="article-subtitle">{html_lib.escape(g["subtitle"])}</p>
                 <div class="article-author-bar">
                   {author_line}
-                  <a class="btn" href="{html_lib.escape(g["source_url"])}" target="_blank" rel="noopener noreferrer">Bài gốc tiếng Anh &nearr;</a>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <a class="btn btn-sm" href="../credits.html">Bản dịch: Lê Ẩn</a>
+                    <a class="btn btn-sm" href="{html_lib.escape(g["source_url"])}" target="_blank" rel="noopener noreferrer">Bài gốc tiếng Anh &nearr;</a>
+                  </div>
                 </div>
               </header>
+              {mobile_toc}
               <div class="prose">
                 {"".join(blocks_html)}
               </div>
@@ -498,41 +681,36 @@ def build_articles(guides: dict[str, dict[str, Any]]) -> None:
         </div>"""
 
         (DOCS / "guides" / f"{slug}.html").write_text(
-            render_shell(g["title"], g["subtitle"], "../", cat_slug, body),
+            render_shell(g["title"], g["subtitle"], "../", cat_slug, body, is_article=True),
             encoding="utf-8",
         )
 
 
 def build_videos_page() -> None:
     rows = []
+    scheduled_cnt = 0
+    total_cnt = 0
     for c in CAT_ORDER:
         cm = SITE_META["categories"][c]
         for v in cm.get("watch_videos_vi", []):
-            spk = v.get("speaker") or "xAI / Grok Bot Team"
-            rows.append(f"""
-            <div class="vs-card" id="{v['ep'].lower()}">
-              <div class="vs-head">
-                <span class="vs-ep">{v['ep']} · {html_lib.escape(cm['name_vi'])}</span>
-                <span class="badge">{v['duration']}</span>
-              </div>
-              <h3>{html_lib.escape(v['title_vi'])}</h3>
-              <div class="vs-meta">Diễn giả: {html_lib.escape(spk)}</div>
-              <div class="vs-meta">Trạng thái lồng tiếng Việt: <span class="badge">Đã xếp hàng sản xuất (YouTube · TikTok · Facebook Reels)</span></div>
-              <div class="hero-actions" style="margin-top:8px;">
-                <a class="btn" href="./categories/{c}.html">Xem bài chuyên mục</a>
-                <a class="btn" href="{v['src']}" target="_blank" rel="noopener noreferrer">Video gốc tiếng Anh (.webm)</a>
-              </div>
-            </div>""")
+            total_cnt += 1
+            if v.get("dub_status") == "scheduled":
+                scheduled_cnt += 1
+            rows.append(render_video_card(v, c, cm["name_vi"], "./", include_category_link=True))
 
     body = f"""
     <main class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="./index.html">Hướng dẫn</a><span>/</span><span>Series 11 Video Lồng Tiếng Việt</span>
+        <a href="./index.html">Hướng dẫn</a><span>/</span><span>Series {total_cnt} Video Lồng Tiếng Việt</span>
       </nav>
       <section class="hero" style="padding-top:16px;">
-        <div class="hero-kicker">11 tập video chuyên sâu (21:07 – 45:58) · Chuẩn đăng YouTube, TikTok &amp; Facebook Reels</div>
+        <div class="hero-kicker"><span class="hero-kicker-dot" aria-hidden="true"></span>{scheduled_cnt}/{total_cnt} tập đã lên lịch YouTube · Bản ngang 16:9 &amp; dọc 9:16</div>
         <h1>Series Video Hướng dẫn Grok Bot Lồng Tiếng Việt</h1>
-        <p class="lead">Tổng hợp trọn bộ 11 video hướng dẫn chính thức từ các chuyên mục trên x.ai/bot/guides. Mỗi tập đều dưới 60 phút, được đưa vào quy trình lồng tiếng Việt (giọng Đăng Quân, phụ đề tiếng Việt, dựng cả bản ngang 16:9 và dọc 9:16) để phát hành theo lịch trên YouTube (@5phutcongnghevaai), TikTok (@namphut.congnghe) và Facebook Reels.</p>
+        <p class="lead">Tổng hợp trọn bộ {total_cnt} video hướng dẫn chính thức từ các chuyên mục trên x.ai/bot/guides. Được biên tập và sản xuất lồng tiếng Việt bởi Lê Ẩn (giọng Đăng Quân, phụ đề tiếng Việt căn chỉnh từng từ) để phát hành theo lịch trên YouTube (@5phutcongnghevaai), TikTok (@namphut.congnghe) và Facebook Reels.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://www.youtube.com/@5phutcongnghevaai" target="_blank" rel="noopener noreferrer">Kênh YouTube @5phutcongnghevaai &nearr;</a>
+          <a class="btn" href="./credits.html">Xem trang Ghi công Lê Ẩn</a>
+        </div>
       </section>
       <section class="section">
         <div class="video-series-grid">{"".join(rows)}</div>
@@ -545,11 +723,164 @@ def build_videos_page() -> None:
     )
 
 
+def build_credits_page() -> None:
+    """Build dedicated Lê Ẩn credits HTML page (docs/credits.html) and Markdown file (markdown/CREDITS.md)."""
+    cred = SITE_META["credits"]
+
+    channels_html = []
+    md_channels = []
+    for ch in cred["channels"]:
+        icon = SVG_ICONS.get(ch["id"], SVG_ICONS["github"])
+        channels_html.append(f"""
+        <a class="channel-card" href="{html_lib.escape(ch['url'])}" target="_blank" rel="noopener noreferrer">
+          <div class="channel-head">
+            <div class="channel-title-wrap">
+              <div class="channel-icon">{icon}</div>
+              <div>
+                <div class="channel-platform">{html_lib.escape(ch['platform'])}</div>
+                <div class="channel-handle">{html_lib.escape(ch['label'])}</div>
+              </div>
+            </div>
+            <span class="badge">Mở liên kết &nearr;</span>
+          </div>
+          <p>{html_lib.escape(ch['description'])}</p>
+        </a>""")
+        md_channels.append(f"- **{ch['platform']} — [{ch['label']}]({ch['url']})**: {ch['description']}")
+
+    pillars_html = []
+    md_pillars = []
+    for p in cred["pillars"]:
+        pillars_html.append(f"""
+        <div class="pillar-card">
+          <div class="pillar-kicker">{html_lib.escape(p['kicker'])}</div>
+          <h3>{html_lib.escape(p['title'])}</h3>
+          <p>{html_lib.escape(p['detail'])}</p>
+        </div>""")
+        md_pillars.append(f"### {p['kicker']} — {p['title']}\n\n{p['detail']}\n")
+
+    notes_li = "".join(f"<li>{html_lib.escape(n)}</li>" for n in cred["pipeline_notes"])
+    md_notes = "\n".join(f"- {n}" for n in cred["pipeline_notes"])
+
+    body = f"""
+    <main class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="./index.html">Hướng dẫn</a><span>/</span><span>Ghi công · {html_lib.escape(cred['author_name'])}</span>
+      </nav>
+
+      <section class="credits-hero">
+        <div class="credits-monogram" aria-hidden="true">{html_lib.escape(cred['monogram'])}</div>
+        <div>
+          <div class="hero-kicker" style="margin-bottom:12px;"><span class="hero-kicker-dot" aria-hidden="true"></span>Biên tập · Chuyển ngữ · Sản xuất Video AI</div>
+          <h1>{html_lib.escape(cred['author_name'])} <span style="font-weight:400;color:var(--text-dim);">({html_lib.escape(cred['author_handle'])})</span></h1>
+          <p class="credits-role">{html_lib.escape(cred['subtitle'])}</p>
+          <p class="credits-bio">{html_lib.escape(cred['bio'])}</p>
+          <div class="hero-actions" style="margin-top:20px;">
+            <a class="btn btn-primary" href="./index.html#all-guides">Đọc 19 hướng dẫn tiếng Việt</a>
+            <a class="btn" href="./videos.html">Xem Series 11 Video</a>
+            <a class="btn" href="{GITHUB_REPO_URL}" target="_blank" rel="noopener noreferrer">Mã nguồn trên GitHub &nearr;</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Kênh chính thức &amp; Phát hành</h2>
+          <span class="section-sub">Theo dõi cập nhật tài liệu và series video lồng tiếng</span>
+        </div>
+        <div class="channels-grid">{"".join(channels_html)}</div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Phạm vi thực hiện dự án</h2>
+          <span class="section-sub">Quy trình đồng bộ văn bản, hình ảnh minh họa và âm thanh</span>
+        </div>
+        <div class="pillars-grid">{"".join(pillars_html)}</div>
+      </section>
+
+      <section class="section" style="padding-top:10px;">
+        <div class="notice-box">
+          <h3>Ghi nhận bản quyền &amp; Nguồn gốc tài liệu</h3>
+          <ul>{notes_li}</ul>
+        </div>
+      </section>
+    </main>"""
+
+    (DOCS / "credits.html").write_text(
+        render_shell(f"Ghi công · {cred['author_name']}", cred["subtitle"], "./", "credits", body),
+        encoding="utf-8",
+    )
+
+    md_content = "\n".join([
+        f"# Ghi công — {cred['author_name']} ({cred['author_handle']})",
+        "",
+        f"> {cred['subtitle']}",
+        "",
+        cred["bio"],
+        "",
+        "## Kênh chính thức & Phát hành",
+        "",
+        *md_channels,
+        "",
+        "## Phạm vi thực hiện dự án",
+        "",
+        *md_pillars,
+        "## Ghi nhận bản quyền & Nguồn gốc",
+        "",
+        md_notes,
+        "",
+    ])
+    (MD_DIR / "CREDITS.md").write_text(md_content, encoding="utf-8")
+
+
+def build_search_index(guides: dict[str, dict[str, Any]]) -> None:
+    """Build docs/assets/js/search-index.json for the global Cmd/Ctrl+K command palette."""
+    items: list[dict[str, str]] = []
+    for meta in SITE_DATA["articles"]:
+        slug = meta["slug"]
+        g = guides[slug]
+        items.append({
+            "kind": "Hướng dẫn",
+            "title": g["title"],
+            "subtitle": f"{g['category_name_vi']} · {g.get('author_name') or 'xAI'}",
+            "meta": g.get("subtitle", ""),
+            "url": f"guides/{slug}.html",
+        })
+    for c in CAT_ORDER:
+        cm = SITE_META["categories"][c]
+        items.append({
+            "kind": "Chuyên mục",
+            "title": cm["title_vi"],
+            "subtitle": cm["description_vi"][:110] + "...",
+            "meta": cm["name_vi"],
+            "url": f"categories/{c}.html",
+        })
+        for v in cm.get("watch_videos_vi", []):
+            items.append({
+                "kind": f"Video {v['ep']}",
+                "title": f"{v['ep']}: {v['title_vi']}",
+                "subtitle": f"{cm['name_vi']} · {v.get('speaker') or 'xAI'} · {v['duration']}",
+                "meta": v.get("scheduled_display", ""),
+                "url": f"videos.html#{v['ep'].lower()}",
+            })
+    cred = SITE_META["credits"]
+    items.append({
+        "kind": "Ghi công",
+        "title": f"{cred['author_name']} ({cred['author_handle']}) — Ghi công & Kênh phát hành",
+        "subtitle": cred["subtitle"],
+        "meta": "5 Phút Công Nghệ & AI, TikTok, Facebook, GitHub",
+        "url": "credits.html",
+    })
+    (DOCS / "assets" / "js" / "search-index.json").write_text(
+        json.dumps(items, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+
+
 def build_markdown(guides: dict[str, dict[str, Any]]) -> None:
     valid_slugs = set(guides.keys())
     cats = SITE_META["categories"]
 
-    # 19 individual markdown files
     for meta in SITE_DATA["articles"]:
         slug = meta["slug"]
         g = guides[slug]
@@ -564,6 +895,7 @@ def build_markdown(guides: dict[str, dict[str, Any]]) -> None:
         if g.get("author_name"):
             lines.append(f"- **Tác giả:** {g['author_name']}")
         lines.append(f"- **Nguồn gốc:** {g['source_url']}")
+        lines.append("- **Bản chuyển ngữ tiếng Việt:** [Lê Ẩn](../CREDITS.md)")
         lines.append("")
         lines.append("---")
         lines.append("")
@@ -625,11 +957,11 @@ def build_markdown(guides: dict[str, dict[str, Any]]) -> None:
 
         (MD_DIR / "guides" / f"{slug}.md").write_text("\n".join(lines), encoding="utf-8")
 
-    # markdown/README.md
     md_idx = [
         "# Hướng dẫn Grok Bot (Tiếng Việt — Bộ Markdown)",
         "",
-        f"Trang web tương tác (GitHub Pages): [{PAGES_URL}]({PAGES_URL})",
+        f"Trang web tương tác (GitHub Pages): [{PAGES_URL}]({PAGES_URL})  ",
+        "Trang ghi công thực hiện: [Lê Ẩn (CREDITS.md)](./CREDITS.md)",
         "",
         "## Mục lục theo 9 chuyên mục",
         "",
@@ -656,6 +988,7 @@ def build_root_readme_and_gitignore(guides: dict[str, dict[str, Any]]) -> None:
         "Kho lưu trữ này chuyển ngữ **100% nội dung và hình ảnh** từ bộ hướng dẫn chính thức [x.ai/bot/guides](https://x.ai/bot/guides) sang tiếng Việt:",
         "",
         f"- **Website tiếng Việt (GitHub Pages):** [{PAGES_URL}]({PAGES_URL})",
+        f"- **Trang ghi công (Lê Ẩn):** [{PAGES_URL}credits.html]({PAGES_URL}credits.html) · [markdown/CREDITS.md](./markdown/CREDITS.md)",
         "- **Bộ tài liệu Markdown (19 bài):** [markdown/README.md](./markdown/README.md)",
         "- **66/66 hình ảnh Việt hóa:** [docs/assets/images/](./docs/assets/images/) (gồm 14 ảnh bìa Hero, các sơ đồ luồng, thẻ tổng hợp và 40 ảnh chụp giao diện ứng dụng đã Việt hóa)",
         "- **5 clip minh họa UI (không tiếng):** [docs/assets/videos/](./docs/assets/videos/) kèm mô tả tiếng Việt",
@@ -687,6 +1020,13 @@ def build_root_readme_and_gitignore(guides: dict[str, dict[str, Any]]) -> None:
         for v in cm.get("watch_videos_vi", []):
             lines.append(f"| {v['ep']} | {v['title_vi']} | {v.get('speaker') or 'xAI'} | {v['duration']} | {cm['name_vi']} |")
 
+    lines.extend([
+        "",
+        "## Ghi công",
+        "",
+        f"Biên tập, chuyển ngữ, Việt hóa hình ảnh và sản xuất series video lồng tiếng Việt bởi **Lê Ẩn (`@anlvdt`)** — [Trang ghi công]({PAGES_URL}credits.html).",
+    ])
+
     (ROOT / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     (DOCS / ".nojekyll").write_text("", encoding="utf-8")
     (ROOT / ".gitignore").write_text("source/\n__pycache__/\n*.pyc\n.DS_Store\n*.log\n", encoding="utf-8")
@@ -699,9 +1039,11 @@ def main() -> None:
     build_categories(guides)
     build_articles(guides)
     build_videos_page()
+    build_credits_page()
+    build_search_index(guides)
     build_markdown(guides)
     build_root_readme_and_gitignore(guides)
-    print("Built docs/ (index + 9 categories + 19 guides + videos.html) and markdown/ (README + 19 guides) + root README.md.")
+    print("Built docs/ (index + 9 categories + 19 guides + videos.html + credits.html + search-index.json) and markdown/ (README + CREDITS + 19 guides) + root README.md.")
 
 
 if __name__ == "__main__":

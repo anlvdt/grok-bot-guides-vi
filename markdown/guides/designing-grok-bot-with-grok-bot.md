@@ -6,6 +6,7 @@
 - **Ngày đăng:** 24/08/2026
 - **Tác giả:** John Bai
 - **Nguồn gốc:** https://x.ai/bot/guides/designing-grok-bot-with-grok-bot
+- **Bản chuyển ngữ tiếng Việt:** [Lê Ẩn](../CREDITS.md)
 
 ---
 

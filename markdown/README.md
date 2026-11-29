@@ -1,6 +1,7 @@
 # Hướng dẫn Grok Bot (Tiếng Việt — Bộ Markdown)
 
-Trang web tương tác (GitHub Pages): [https://anlvdt.github.io/grok-bot-guides-vi/](https://anlvdt.github.io/grok-bot-guides-vi/)
+Trang web tương tác (GitHub Pages): [https://anlvdt.github.io/grok-bot-guides-vi/](https://anlvdt.github.io/grok-bot-guides-vi/)  
+Trang ghi công thực hiện: [Lê Ẩn (CREDITS.md)](./CREDITS.md)
 
 ## Mục lục theo 9 chuyên mục
 

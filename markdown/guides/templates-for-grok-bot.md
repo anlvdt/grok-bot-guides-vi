@@ -6,6 +6,7 @@
 - **Ngày đăng:** 08/09/2026
 - **Tác giả:** Matt Palmer
 - **Nguồn gốc:** https://x.ai/bot/guides/templates-for-grok-bot
+- **Bản chuyển ngữ tiếng Việt:** [Lê Ẩn](../CREDITS.md)
 
 ---
 

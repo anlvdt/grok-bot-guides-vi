@@ -6,6 +6,7 @@
 - **Ngày đăng:** 25/08/2026
 - **Tác giả:** Ryan Perry
 - **Nguồn gốc:** https://x.ai/bot/guides/grok-bot-for-mobile-app-development
+- **Bản chuyển ngữ tiếng Việt:** [Lê Ẩn](../CREDITS.md)
 
 ---
 
