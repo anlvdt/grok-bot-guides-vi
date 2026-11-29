@@ -256,7 +256,8 @@
           "speaker": "David Gan",
           "duration": "31:24",
           "src": "https://media.x.ai/v1/website/grok-bot-for-cs-cf7b8f35.webm",
-          "dub_status": "queued",
+          "dub_status": "scheduled",
+          "youtube_url": "https://youtu.be/b0Uoxkyq2tI",
           "scheduled_display": "16/01/2027 · 12:00",
           "job_id": "c8324d9ac4b56fa4ef7c38f3"
         }
@@ -312,7 +313,8 @@
           "speaker": "Josh Kim",
           "duration": "30:11",
           "src": "https://media.x.ai/v1/website/grok-bot-for-marketing-15a57195.webm",
-          "dub_status": "queued",
+          "dub_status": "scheduled",
+          "youtube_url": "https://youtu.be/ZJWfZnyu5WU",
           "scheduled_display": "17/01/2027 · 10:00",
           "job_id": "475876e1782cb965231cf84b"
         },
@@ -323,7 +325,8 @@
           "speaker": "Matthew Silberman và Teresa Hsu",
           "duration": "21:45",
           "src": "https://media.x.ai/v1/website/grok-bot-for-marketing-operations-57f2e5fd.webm",
-          "dub_status": "queued",
+          "dub_status": "scheduled",
+          "youtube_url": "https://youtu.be/VcjR2NFonMg",
           "scheduled_display": "18/01/2027 · 09:00",
           "job_id": "09fe9f77d397dcc3aed137c0"
         }
