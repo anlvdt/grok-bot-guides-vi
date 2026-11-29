@@ -847,7 +847,7 @@ def build_articles(guides: dict[str, dict[str, Any]]) -> None:
                 alt = html_lib.escape(b.get("alt", ""))
                 cap = b.get("caption") or ""
                 cap_html = f"<figcaption>{html_lib.escape(cap)}</figcaption>" if cap else ""
-                blocks_html.append(f'<figure>{picture(fn, "../", alt, lazy=not first_fig_done)}{cap_html}</figure>')
+                blocks_html.append(f'<figure>{picture(fn, "../", alt, lazy=first_fig_done)}{cap_html}</figure>')
             elif t == "video":
                 fn = b["local_filename"]
                 cap_vi = html_lib.escape(b.get("caption_vi", "Video minh họa"))
