@@ -204,7 +204,7 @@ def render_shell(
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>{html_lib.escape(title)} · Hướng dẫn Grok Bot</title>
   <meta name="description" content="{html_lib.escape(description)}"/>
-  <meta name="theme-color" content="#FAF8F4"/>
+  <meta name="theme-color" content="#FAF9F6"/>
   <meta property="og:type" content="{"article" if is_article else "website"}"/>
   <meta property="og:locale" content="vi_VN"/>
   <meta property="og:site_name" content="Hướng dẫn Grok Bot tiếng Việt"/>
@@ -502,7 +502,7 @@ def build_index(guides: dict[str, dict[str, Any]]) -> None:
               </div>
             </div>
 
-            <div class="path-step" data-cat-accent="marketing">
+            <div class="path-step" data-cat-accent="product">
               <div class="path-step-head">
                 <span class="path-step-num">Bước 03</span>
                 <span class="badge">11 tập · Thực chiến</span>

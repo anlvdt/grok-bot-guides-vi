@@ -10,19 +10,19 @@
   --text: #15130F;
   --text-muted: #544E46;
   --text-dim: #6B655B;
-  --accent: #1D4ED8;
-  --accent-hover: #1E40AF;
-  --accent-soft: #EEF3FF;
-  --accent-border: #C7D6FB;
+  --accent: #A63F18;
+  --accent-hover: #8A3212;
+  --accent-soft: #FBEFE8;
+  --accent-border: #F0CBB8;
   --accent-contrast: #FFFFFF;
-  --link: #1D4ED8;
+  --link: #A63F18;
   --code-bg: #F5F3EE;
   --badge-bg: #F1EEE8;
   --img-outline: rgba(24, 22, 20, 0.08);
-  --glow: radial-gradient(70% 40% at 50% -6%, rgba(251, 191, 36, 0.12), rgba(29, 78, 216, 0.05) 50%, transparent 78%);
+  --glow: radial-gradient(70% 40% at 50% -6%, rgba(251, 191, 36, 0.12), rgba(166, 63, 24, 0.05) 50%, transparent 78%);
   --shadow: 0 12px 32px rgba(28, 24, 18, 0.08), 0 2px 6px rgba(28, 24, 18, 0.04);
   --shadow-sm: 0 2px 10px rgba(28, 24, 18, 0.045), 0 1px 2px rgba(28, 24, 18, 0.03);
-  --ring: 0 0 0 2px #FFFFFF, 0 0 0 4px #2563EB;
+  --ring: 0 0 0 2px #FFFFFF, 0 0 0 4px #A63F18;
   --emerald: #047857;
   --emerald-bg: rgba(16, 185, 129, 0.12);
   --emerald-border: rgba(5, 150, 105, 0.30);
@@ -39,8 +39,8 @@
   --prose-size: 17px;
 
   /* Category semantic dot & icon accents */
-  --cat-getting-started: #2563EB;
-  --cat-getting-started-tint: rgba(37, 99, 235, 0.10);
+  --cat-getting-started: #A63F18;
+  --cat-getting-started-tint: rgba(166, 63, 24, 0.10);
   --cat-design: #DB2777;
   --cat-design-tint: rgba(219, 39, 119, 0.10);
   --cat-product: #7C3AED;
@@ -71,19 +71,19 @@
   --text: #F2F0EA;
   --text-muted: #A7A39B;
   --text-dim: #8C887F;
-  --accent: #7CA8FF;
-  --accent-hover: #A5C3FF;
-  --accent-soft: rgba(124, 168, 255, 0.13);
-  --accent-border: rgba(124, 168, 255, 0.32);
-  --accent-contrast: #0B1120;
-  --link: #A5C3FF;
+  --accent: #F08A5D;
+  --accent-hover: #F5A47F;
+  --accent-soft: rgba(240, 138, 93, 0.13);
+  --accent-border: rgba(240, 138, 93, 0.32);
+  --accent-contrast: #1A0E08;
+  --link: #F5A47F;
   --code-bg: #12151B;
   --badge-bg: #1F232C;
   --img-outline: rgba(255, 255, 255, 0.08);
-  --glow: radial-gradient(64% 42% at 50% -4%, rgba(124, 168, 255, 0.09), transparent 72%);
+  --glow: radial-gradient(64% 42% at 50% -4%, rgba(240, 138, 93, 0.08), transparent 72%);
   --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
   --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
-  --ring: 0 0 0 2px #0E1014, 0 0 0 4px #7CA8FF;
+  --ring: 0 0 0 2px #0E1014, 0 0 0 4px #F08A5D;
   --emerald: #34d399;
   --emerald-bg: rgba(16, 185, 129, 0.14);
   --emerald-border: rgba(52, 211, 153, 0.35);
@@ -95,8 +95,8 @@
   --tip-bg: rgba(251, 191, 36, 0.07);
   --tip-border: rgba(251, 191, 36, 0.28);
 
-  --cat-getting-started: #60A5FA;
-  --cat-getting-started-tint: rgba(96, 165, 250, 0.15);
+  --cat-getting-started: #F08A5D;
+  --cat-getting-started-tint: rgba(240, 138, 93, 0.15);
   --cat-design: #F472B6;
   --cat-design-tint: rgba(244, 114, 182, 0.15);
   --cat-product: #A78BFA;
@@ -1786,7 +1786,7 @@ h1, h2, h3 { text-wrap: balance; }
 
 /* ── Typography & reading system v3 (2026-11-29) ───────────────── */
 ::selection { background: var(--accent-soft); color: var(--text); }
-[data-theme="dark"] ::selection { background: rgba(124, 168, 255, 0.30); }
+[data-theme="dark"] ::selection { background: rgba(240, 138, 93, 0.28); }
 
 h1, h2, h3, h4 { color: var(--text); font-feature-settings: 'kern', 'liga', 'ss01'; }
 .hero h1 { font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; }
